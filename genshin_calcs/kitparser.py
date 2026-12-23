@@ -217,11 +217,11 @@ def parse_effect_text(text: str) -> list[dict]:
         for r in ("lunar-bloom", "lunar-charged", "lunar-crystallize", "lunar bloom", "lunar charged", "lunar crystallize"):
             if r in ctx:
                 key = r.replace("lunar ", "lunar").replace("-", "")
-                out.append({"stat": f"{key}_base_em", "value": float(m.group(1)) / 100.0,
+                out.append({"stat": f"{key}_base_em", "value": float(m.group(1)) / 10000.0,  # "60% of EM" = 0.006*EM
                             "note": "text: lunar base DMG +X% of EM (added to talent mult)"})
                 break
         else:
-            out.append({"stat": "all_base_em", "value": float(m.group(1)) / 100.0,
+            out.append({"stat": "all_base_em", "value": float(m.group(1)) / 10000.0,
                         "note": "text: base DMG +X% of EM (added to talent mult)"})
 
     # --- special derived passives ---

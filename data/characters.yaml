@@ -22017,7 +22017,7 @@ nefer:
     effects:
     - note: 'text: lunar base DMG +X% of EM (added to talent mult)'
       stat: lunarbloom_base_em
-      value: 0.6
+      value: 0.006
     name: Planning Breeds Success
   - desc: 'Enhances the effects of the Ascension Talent {LINK#P1222101}A Wager of
       Moonlight{/LINK}: Extends {LINK#N11220003}Veil of Falsehood{/LINK}''s duration

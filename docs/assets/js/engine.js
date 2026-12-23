@@ -197,11 +197,11 @@
       let done = false;
       for (const r of ["lunar-bloom", "lunar-charged", "lunar-crystallize", "lunar bloom", "lunar charged", "lunar crystallize"]) {
         if (ctx.includes(r)) {
-          out.push({ stat: r.replace("lunar ", "lunar").replace("-", "") + "_base_em", value: parseFloat(m[1]) / 100, note: "text: lunar base DMG +X% of EM (added to talent mult)" });
+          out.push({ stat: r.replace("lunar ", "lunar").replace("-", "") + "_base_em", value: parseFloat(m[1]) / 10000, note: "text: lunar base DMG +X% of EM (added to talent mult)" });
           done = true; break;
         }
       }
-      if (!done) out.push({ stat: "all_base_em", value: parseFloat(m[1]) / 100, note: "text: base DMG +X% of EM (added to talent mult)" });
+      if (!done) out.push({ stat: "all_base_em", value: parseFloat(m[1]) / 10000, note: "text: base DMG +X% of EM (added to talent mult)" });
     }
 
     const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");

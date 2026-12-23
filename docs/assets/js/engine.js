@@ -1,0 +1,508 @@
+/* genshin_calcs web engine — JS port of the Python package.
+ * Exposes globalThis.GC with: loadTeam(rawObj, db), run(rawObj) -> {text, json, result,...}
+ * Depends on globalThis.GC_DATA / GC_EXAMPLES (data.js) for the bundled databases.
+ */
+(function () {
+  "use strict";
+  const GC = {};
+
+  // ---------------- constants ----------------
+  GC.SUBSTAT_ROLL_AVG = {
+    hp: 253.94, atk: 16.54, def: 19.68,
+    "hp%": 0.0495, "atk%": 0.0495, "def%": 0.0620,
+    em: 19.82, er: 0.0551, cr: 0.0331, cd: 0.0662,
+  };
+  GC.SUBSTAT_TYPES = Object.keys(GC.SUBSTAT_ROLL_AVG);
+  GC.KQM_FIXED_ROLLS = 2;
+  GC.KQM_LIQUID_ROLLS = 20;
+  GC.KQM_DEFAULT_LIQUID = { cd: 8, cr: 4, "atk%": 4, er: 2, em: 2 };
+  GC.BASE_CRIT_RATE = 0.05;
+  GC.BASE_CRIT_DMG = 0.50;
+  GC.ELEMENTS = ["physical", "anemo", "geo", "electro", "hydro", "pyro", "cryo", "dendro"];
+  GC.DEFAULT_ENEMY_LEVEL = 90;
+  GC.DEFAULT_ENEMY_RES = 0.10;
+  GC.REACTION_LEVEL_MULT = { 90: 1446.85 };
+  GC.TRANSFORMATIVE_COEF = {
+    superconduct: 0.5, swirl: 1.2, electrocharged: 2.4, shattered: 3.0,
+    overload: 4.0, bloom: 2.0, hyperbloom: 3.0, burgeon: 3.0, burning: 0.5,
+  };
+  GC.AMPLIFYING = { vaporize: { hydro: 2.0, pyro: 1.5 }, melt: { pyro: 2.0, cryo: 1.5 } };
+  GC.ADDITIVE_COEF = { aggravate: 1.75, spread: 1.25 };
+  GC.emBonusTransformative = (em) => 16.0 * em / (em + 2000.0);
+  GC.emBonusAmplifying = (em) => 2.78 * em / (1400.0 + em);
+  GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);
+  GC.reactionBonusStat = (r) => r + "_dmg%";
+
+  GC.resonanceEffects = function (elements) {
+    const counts = {};
+    elements.forEach((e) => (counts[e] = (counts[e] || 0) + 1));
+    const out = [];
+    const eff = (stat, value, scope, note) => out.push({ stat, value, scope, target: null, uptime: 1.0, note });
+    if ((counts.pyro || 0) >= 2) eff("atk%", 0.25, "team", "Pyro resonance");
+    if ((counts.hydro || 0) >= 2) eff("hp%", 0.25, "team", "Hydro resonance");
+    if ((counts.cryo || 0) >= 2) eff("cr", 0.15, "team", "Cryo resonance (vs cryo-affected enemies)");
+    if ((counts.dendro || 0) >= 2) eff("em", 50.0, "team", "Dendro resonance");
+    if ((counts.geo || 0) >= 2) {
+      eff("all_dmg%", 0.15, "team", "Geo resonance");
+      eff("enemy_res_shred:geo", 0.20, "enemy", "Geo resonance");
+    }
+    return out;
+  };
+
+  // ---------------- kit / effect text parser ----------------
+  const KIT_LINE = /^\s*([A-Za-z0-9][A-Za-z0-9 \-'()/]*?)\s*[:-]?\s*(\d+(?:\.\d+)?)\s*%\s*(?:[x×]\s*(\d+))?\s*$/;
+  const SKIP = /^(lv|level|talent|no\.?|#|\s)*$/i;
+
+  GC.parseKitText = function (text) {
+    const out = {};
+    String(text).split(/\r?\n/).forEach((line) => {
+      if (SKIP.test(line)) return;
+      const m = line.match(KIT_LINE);
+      if (!m) return;
+      const label = m[1].replace(/[:\-\s]+$/, "");
+      if (!label || !/dmg/i.test(label)) return;
+      const mult = parseFloat(m[2]) / 100.0;
+      const count = parseInt(m[3] || "1", 10);
+      out[label] = (out[label] || 0) + mult * count;
+    });
+    return out;
+  };
+
+  const REACTION_WORDS = {
+    vaporize: "vaporize", vape: "vaporize", melt: "melt", overload: "overload",
+    overloaded: "overload", "electro-charged": "electrocharged", "electro charged": "electrocharged",
+    superconduct: "superconduct", swirl: "swirl", shattered: "shattered", bloom: "bloom",
+    hyperbloom: "hyperbloom", burgeon: "burgeon", burning: "burning",
+    aggravate: "aggravate", spread: "spread",
+  };
+  const TYPE_WORDS = {
+    "normal attack": "na_dmg%", "charged attack": "ca_dmg%", plunge: "plunge_dmg%",
+    "plunge attack": "plunge_dmg%", "elemental skill": "skill_dmg%", skill: "skill_dmg%",
+    "elemental burst": "burst_dmg%", burst: "burst_dmg%",
+  };
+  const STAT_WORDS = {
+    "max hp": "hp%", hp: "hp%", "max atk": "atk%", atk: "atk%", attack: "atk%",
+    def: "def%", defense: "def%", "elemental mastery": "em", "energy recharge": "er",
+    "crit rate": "cr", "crit dmg": "cd", "crit dmg bonus": "cd",
+    "healing bonus": "healing%", "shield strength": "shield%",
+  };
+  const STAT_WORDS_RE = "(max\\s+hp|max\\s+atk|hp|atk|attack|defense|def|elemental\\s+mastery|energy\\s+recharge|crit\\s+rate|crit\\s+dmg(?:\\s+bonus)?|healing\\s+bonus|shield\\s+strength)";
+  const ELEM_RE = "(pyro|hydro|anemo|electro|cryo|geo|dendro|physical|all)";
+  const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+  GC.parseEffectText = function (text) {
+    const out = [];
+    const t = String(text);
+    const addStat = (word, raw, hasPct, note) => {
+      const stat = STAT_WORDS[norm(word)];
+      if (!stat) return;
+      if (stat === "em" || !hasPct) out.push({ stat: stat === "em" ? "em" : stat.replace("%", ""), value: raw, note });
+      else out.push({ stat, value: raw / 100.0, note });
+    };
+
+    let m;
+    const re1 = new RegExp("elemental\\s+burst\\s+dmg\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*energy\\s+recharge", "gi");
+    while ((m = re1.exec(t))) out.push({ stat: "burst_dmg_from_er", value: parseFloat(m[1]) / 100, note: "text: burst DMG from ER" });
+    const re2 = new RegExp("atk(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increased\\s+by|based\\s+on)\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s+(?:the\\s+wielder'?s\\s+)?max\\s*hp", "gi");
+    while ((m = re2.exec(t))) out.push({ stat: "atk_from_hp", value: parseFloat(m[1]) / 100, note: "text: ATK from Max HP" });
+    const re3 = new RegExp("atk\\s+(?:is\\s+)?increased\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*(?:energy\\s+recharge|er)\\b", "gi");
+    while ((m = re3.exec(t))) out.push({ stat: "atk_from_er", value: parseFloat(m[1]) / 100, note: "text: ATK from ER" });
+
+    const re4 = new RegExp("(\\d+(?:\\.\\d+)?)\\s*%\\s*" + ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\b", "gi");
+    while ((m = re4.exec(t))) out.push({ stat: m[2].toLowerCase() + "_dmg%", value: parseFloat(m[1]) / 100, note: "text: DMG bonus" });
+    const re5 = new RegExp(ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increas\\w*\\s+)?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = re5.exec(t))) out.push({ stat: m[1].toLowerCase() + "_dmg%", value: parseFloat(m[2]) / 100, note: "text: DMG bonus" });
+    const re6 = /(?:\+(\d+(?:\.\d+)?)\s*%\s*dmg(?:\s+bonus)?\b|dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?))\s*%/gi;
+    while ((m = re6.exec(t))) out.push({ stat: "all_dmg%", value: parseFloat(m[1] || m[2]) / 100, note: "text: DMG bonus" });
+
+    const re7 = /increas\w*\s+((?:[a-z\-]+(?:\s+and\s+|,\s*|\s*\/\s*))*[a-z\-]+?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    while ((m = re7.exec(t))) {
+      const names = m[1].toLowerCase().split(/\s+and\s+|,\s*|\s*\/\s*/);
+      const val = parseFloat(m[2]) / 100;
+      names.forEach((n) => {
+        n = norm(n);
+        if (REACTION_WORDS[n]) out.push({ stat: REACTION_WORDS[n] + "_dmg%", value: val, note: "text: reaction DMG" });
+        else if (TYPE_WORDS[n]) out.push({ stat: TYPE_WORDS[n], value: val, note: "text: typed DMG" });
+      });
+    }
+
+    const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = re8.exec(t))) addStat(m[1], parseFloat(m[2]), true, "text: stat buff");
+    const re9 = new RegExp(STAT_WORDS_RE + "\\s*\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%?", "gi");
+    while ((m = re9.exec(t))) addStat(m[1], parseFloat(m[2]), true, "text: stat buff");
+    const re10 = new RegExp("\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*" + STAT_WORDS_RE + "\\b", "gi");
+    while ((m = re10.exec(t))) addStat(m[2], parseFloat(m[1]), true, "text: stat buff");
+    const re11 = /\+\s*(\d+(?:\.\d+)?)\s*(elemental\s+mastery|hp|atk|def)\b/gi;
+    while ((m = re11.exec(t))) {
+      const stat = STAT_WORDS[norm(m[2])] || m[2].toLowerCase();
+      out.push({ stat: stat === "em" ? "em" : stat.replace("%", ""), value: parseFloat(m[1]), note: "text: flat stat" });
+    }
+    return out;
+  };
+
+  // ---------------- models ----------------
+  const effectFromDict = (d) => ({
+    stat: String(d.stat), value: Number(d.value), scope: d.scope || "self",
+    target: d.target ?? null, uptime: d.uptime ?? 1.0, note: d.note || "",
+  });
+  const weaponFromDict = (d, level) => {
+    d = d || {};
+    const sub = d.substat || {};
+    return {
+      name: String(d.name || "Unknown weapon"), base_atk: Number(d.base_atk || 0),
+      substat_stat: String(sub.stat || ""), substat_value: Number(sub.value || 0),
+      effects: (d.effects || []).map(effectFromDict), text: String(d.text || ""),
+      refine: Number(d.refine || 1), level: Number(d.level || level || 90),
+    };
+  };
+  const artifactPieceFromDict = (d) => {
+    const main = d.main || {};
+    const subs = {};
+    Object.entries(d.substats || {}).forEach(([k, v]) => (subs[String(k)] = Number(v)));
+    return {
+      set_name: String(d.set || ""), slot: String(d.slot || "").toLowerCase(),
+      main_stat: String(main.stat || ""), main_value: Number(main.value || 0), substats: subs,
+    };
+  };
+  const artifactsFromDict = (d) => {
+    d = d || {};
+    const liquid = {};
+    Object.entries(d.liquid || {}).forEach(([k, v]) => (liquid[String(k)] = Number(v)));
+    const set_texts = {};
+    Object.entries(d.set_texts || {}).forEach(([k, v]) => (set_texts[String(k)] = String(v)));
+    return {
+      pieces: (d.pieces || []).map(artifactPieceFromDict),
+      use_kqm_standard: d.kqm_standard ?? true, liquid, set_texts,
+    };
+  };
+  const hitFromDict = (d) => ({
+    label: String(d.label || d.kit || "hit"), kit: d.kit ?? null, mult: Number(d.mult || 0),
+    element: String(d.element || "physical").toLowerCase(),
+    scaling: String(d.scaling || "atk").toLowerCase(),
+    dmg_type: String(d.dmg_type || "other").toLowerCase(),
+    reaction: d.reaction ? String(d.reaction).toLowerCase() : null,
+    reaction_uptime: Number(d.reaction_uptime ?? d.uptime ?? 1.0),
+  });
+  const actionFromDict = (d) => ({
+    name: String(d.name || "action"), time: Number(d.time || 0),
+    hits: (d.hits || []).map(hitFromDict),
+  });
+  const characterFromDict = (d, defLevel, defTalents) => {
+    const talents = d.talents || {};
+    const dt = defTalents || [10, 10, 10];
+    const asc = d.ascension || {};
+    const rot = d.rotation || {};
+    const liquid = {};
+    Object.entries(d.kqm_liquid || {}).forEach(([k, v]) => (liquid[String(k)] = Number(v)));
+    return {
+      name: String(d.name || "Unknown"), element: String(d.element || "physical").toLowerCase(),
+      level: Number(d.level ?? defLevel), base_atk: Number(d.base_atk || 0),
+      base_hp: Number(d.base_hp || 0), base_def: Number(d.base_def || 0),
+      ascension_stat: String(asc.stat || ""), ascension_value: Number(asc.value || 0),
+      weapon: weaponFromDict(d.weapon, defLevel),
+      talents: { na: Number(talents.na ?? dt[0]), skill: Number(talents.skill ?? dt[1]), burst: Number(talents.burst ?? dt[2]) },
+      kit: d.kit || {}, kit_text: String(d.kit_text || ""),
+      rotation: (rot.actions || []).map(actionFromDict), rotation_time: Number(rot.time || 0),
+      buffs: (d.buffs || []).map(effectFromDict), artifacts: artifactsFromDict(d.artifacts),
+      kqm_liquid: liquid,
+    };
+  };
+  const enemyFromDict = (d) => {
+    d = d || {};
+    let res = d.res ?? 0.10;
+    if (typeof res !== "object") res = { all: Number(res) };
+    else { const r = { all: 0.10 }; Object.entries(res).forEach(([k, v]) => (r[String(k)] = Number(v))); res = r; }
+    return { level: Number(d.level ?? 90), res, res_shred: Number(d.res_shred || 0), def_shred: Number(d.def_shred || 0) };
+  };
+  const settingsFromDict = (d) => {
+    d = d || {};
+    return {
+      standard: String(d.standard || "kqm").toLowerCase(),
+      character_level: Number(d.character_level || 90),
+      default_talents: (d.default_talents || [10, 10, 10]).map(Number),
+      weapon_level: Number(d.weapon_level || 90),
+      enemy: enemyFromDict(d.enemy),
+    };
+  };
+
+  // ---------------- stats ----------------
+  const baseStats = () => {
+    const s = {};
+    Object.keys(GC.SUBSTAT_ROLL_AVG).forEach((k) => (s[k] = 0));
+    ["hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%", "all_dmg%",
+      "na_dmg%", "ca_dmg%", "plunge_dmg%", "skill_dmg%", "burst_dmg%",
+      ...GC.ELEMENTS.map((e) => e + "_dmg%"),
+      ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_dmg%"),
+      ...Object.keys(GC.AMPLIFYING).map((r) => r + "_dmg%"),
+      ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
+    ].forEach((k) => (s[k] = s[k] || 0));
+    s.cr = GC.BASE_CRIT_RATE; s.cd = GC.BASE_CRIT_DMG;
+    return s;
+  };
+  const add = (s, stat, value) => { s[stat] = (s[stat] || 0) + value; };
+
+  GC.kqmStandardSubstats = function (liquid) {
+    const subs = {};
+    GC.SUBSTAT_TYPES.forEach((t) => (subs[t] = GC.KQM_FIXED_ROLLS * GC.SUBSTAT_ROLL_AVG[t]));
+    const alloc = liquid && Object.keys(liquid).length ? liquid : GC.KQM_DEFAULT_LIQUID;
+    const total = Object.values(alloc).reduce((a, b) => a + b, 0);
+    if (total > GC.KQM_LIQUID_ROLLS + 1e-9) throw new Error(`kqm liquid allocation has ${total} rolls, KQM standard allows ${GC.KQM_LIQUID_ROLLS}`);
+    Object.entries(alloc).forEach(([stat, rolls]) => {
+      if (!(stat in GC.SUBSTAT_ROLL_AVG)) throw new Error(`unknown substat in kqm_liquid: ${stat}`);
+      subs[stat] = (subs[stat] || 0) + rolls * GC.SUBSTAT_ROLL_AVG[stat];
+    });
+    return subs;
+  };
+
+  const artifactStats = (artifacts) => {
+    const s = baseStats();
+    artifacts.pieces.forEach((p) => {
+      if (p.main_stat) add(s, p.main_stat, p.main_value);
+      Object.entries(p.substats).forEach(([k, v]) => add(s, k, v));
+    });
+    if (artifacts.use_kqm_standard) {
+      const subs = GC.kqmStandardSubstats(Object.keys(artifacts.liquid).length ? artifacts.liquid : null);
+      Object.entries(subs).forEach(([k, v]) => add(s, k, v));
+    }
+    return s;
+  };
+
+  const applyEffect = (s, eff, enemyMods) => {
+    const v = eff.value * eff.uptime;
+    if (eff.scope === "enemy" || eff.stat.startsWith("enemy_")) {
+      if (enemyMods) enemyMods[eff.stat] = (enemyMods[eff.stat] || 0) + v;
+      return;
+    }
+    if (eff.stat === "burst_dmg_from_er") {
+      add(s, "burst_dmg%", Math.min(0.75, eff.value * eff.uptime * (s.er || 0)));
+      return;
+    }
+    add(s, eff.stat, v);
+  };
+
+  const collectSetEffects = (char, setDb) => {
+    const counts = {};
+    char.artifacts.pieces.forEach((p) => (counts[p.set_name] = (counts[p.set_name] || 0) + 1));
+    const out = [];
+    Object.entries(counts).forEach(([setName, n]) => {
+      const entry = setDb[String(setName).toLowerCase()];
+      if (!entry) return;
+      Object.entries(entry.effects || {}).forEach(([req, effects]) => {
+        if (n >= Number(req)) effects.forEach((e) => out.push(effectFromDict({ ...e, note: e.note || `${setName} ${req}pc` })));
+      });
+    });
+    return out;
+  };
+
+  const computeStats = (team, char, setDb) => {
+    const enemyMods = {};
+    const selfEffects = [];
+    const w = char.weapon;
+    if (w.substat_stat) selfEffects.push(effectFromDict({ stat: w.substat_stat, value: w.substat_value, note: w.name + " substat" }));
+    selfEffects.push(...w.effects);
+    selfEffects.push(...collectSetEffects(char, setDb));
+    char.buffs.filter((b) => b.scope === "self").forEach((b) => selfEffects.push(b));
+    team.characters.forEach((other) => {
+      if (other.name === char.name) return;
+      other.buffs.forEach((b) => {
+        if (b.scope === "enemy") { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; return; }
+        if (b.scope === "team" && (b.target == null || b.target === char.name)) selfEffects.push(b);
+      });
+    });
+    GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
+      if (r.scope === "enemy") enemyMods[r.stat] = (enemyMods[r.stat] || 0) + r.value * r.uptime;
+      else selfEffects.push(r);
+    });
+    char.buffs.filter((b) => b.scope === "enemy").forEach((b) => { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; });
+
+    const s = artifactStats(char.artifacts);
+    selfEffects.forEach((e) => applyEffect(s, e));
+    if (char.ascension_stat) add(s, char.ascension_stat, char.ascension_value);
+
+    const baseAtkTotal = char.base_atk + char.weapon.base_atk;
+    const hp = char.base_hp * (1 + (s["hp%"] || 0)) + (s.hp || 0);
+    const def = char.base_def * (1 + (s["def%"] || 0)) + (s.def || 0);
+    let atk = baseAtkTotal * (1 + (s["atk%"] || 0)) + (s.atk || 0);
+    if (s.atk_from_hp) atk += Math.min(s.atk_from_hp * hp, 4.0 * baseAtkTotal);
+    if (s.atk_from_er) atk += Math.min(s.atk_from_er * Math.max(0, (s.er || 0) - 1.0), 0.80) * baseAtkTotal;
+    s.hp = hp; s.def = def; s.atk = atk; s.base_atk = baseAtkTotal;
+    s.cr = Math.min(1, s.cr || 0);
+    return [s, enemyMods];
+  };
+
+  const computeAllStats = (team, setDb) => {
+    const statsMap = {};
+    team.characters.forEach((c) => { statsMap[c.name] = computeStats(team, c, setDb)[0]; });
+    const enemyMods = {};
+    team.characters.forEach((c) => c.buffs.forEach((b) => {
+      if (b.scope === "enemy" || b.stat.startsWith("enemy_")) enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime;
+    }));
+    GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
+      if (r.scope === "enemy") enemyMods[r.stat] = (enemyMods[r.stat] || 0) + r.value * r.uptime;
+    });
+    return [statsMap, enemyMods];
+  };
+
+  // ---------------- damage ----------------
+  const defMultiplier = (cl, el, shred) => {
+    shred = Math.max(0, Math.min(0.9, shred || 0));
+    return (cl + 100) / ((cl + 100) + (el + 100) * (1 - shred));
+  };
+  const resMultiplier = (res, shred) => {
+    const r = res - (shred || 0);
+    if (r < 0) return 1 - r / 2;
+    if (r < 0.75) return 1 - r;
+    return 1 / (4 * r + 1);
+  };
+  const critExpectation = (cr, cd) => 1 + Math.max(0, Math.min(1, cr)) * Math.max(0, cd);
+  const levelMult = (level) => GC.REACTION_LEVEL_MULT[level] ?? GC.REACTION_LEVEL_MULT[90];
+  const amplifyingMultiplier = (reaction, elem, em, rb) =>
+    GC.AMPLIFYING[reaction][elem] * (1 + GC.emBonusAmplifying(em) + (rb || 0));
+  const additiveFlat = (reaction, em, level, rb) =>
+    GC.ADDITIVE_COEF[reaction] * levelMult(level) * (1 + GC.emBonusAdditive(em) + (rb || 0));
+  const transformativeDamage = (reaction, em, resM, level, rb) =>
+    GC.TRANSFORMATIVE_COEF[reaction] * levelMult(level) * (1 + GC.emBonusTransformative(em) + (rb || 0)) * resM;
+
+  const hitDamage = (p) => {
+    const raw = p.scalingStat * p.mult * (1 + p.dmgBonus);
+    const crit = critExpectation(p.cr, p.cd);
+    const body = raw * crit * p.defM * p.resM;
+    let reactionMult = 1, reactionAdd = 0, total;
+    if (p.reaction && GC.AMPLIFYING[p.reaction]) {
+      const amp = amplifyingMultiplier(p.reaction, p.triggerElement, p.em, p.rb);
+      reactionMult = (1 - p.uptime) + p.uptime * amp;
+      total = body * reactionMult;
+    } else if (p.reaction && GC.ADDITIVE_COEF[p.reaction]) {
+      const a = additiveFlat(p.reaction, p.em, p.level, p.rb);
+      reactionAdd = a * (1 + p.dmgBonus) * crit * p.defM * p.resM * p.uptime;
+      total = body + reactionAdd;
+    } else if (p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
+      reactionAdd = transformativeDamage(p.reaction, p.em, p.resM, p.level, p.rb) * p.uptime;
+      total = body + reactionAdd;
+    } else total = body;
+    return { raw, crit, def: p.defM, res: p.resM, reaction_mult: reactionMult, reaction_add: reactionAdd, total };
+  };
+
+  // ---------------- rotation ----------------
+  const dmgBonus = (stats, element, dmgType) =>
+    (stats["all_dmg%"] || 0) + (stats[element + "_dmg%"] || 0) + (dmgType !== "other" ? stats[dmgType + "_dmg%"] || 0 : 0);
+
+  const evaluateHit = (char, stats, enemy, enemyMods, hit) => {
+    let mult;
+    if (hit.kit) {
+      if (!(hit.kit in char.kit)) throw new Error(`${char.name}: rotation references kit label '${hit.kit}' but parsed kit has ${Object.keys(char.kit).sort()}`);
+      mult = char.kit[hit.kit] * (hit.mult || 1);
+    } else mult = hit.mult;
+    if (!(mult > 0)) return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: 0, detail: null };
+    const scalingStat = { atk: stats.atk, hp: stats.hp, def: stats.def }[hit.scaling];
+    const db = dmgBonus(stats, hit.element, hit.dmg_type);
+    const defM = defMultiplier(char.level, enemy.level, enemy.def_shred + (enemyMods.enemy_def_shred || 0));
+    const baseRes = enemy.res[hit.element] ?? enemy.res.all ?? 0.10;
+    const resShred = enemy.res_shred + (enemyMods.enemy_res_shred || 0) + (enemyMods["enemy_res_shred:" + hit.element] || 0);
+    const resM = resMultiplier(baseRes, resShred);
+    const rb = hit.reaction ? stats[GC.reactionBonusStat(hit.reaction)] || 0 : 0;
+    const detail = hitDamage({
+      scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
+      reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
+      em: stats.em || 0, rb, level: char.level,
+    });
+    return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
+  };
+
+  const evaluateCharacter = (char, stats, enemy, enemyMods) => {
+    const actions = [];
+    let totalDamage = 0, totalTime = 0;
+    char.rotation.forEach((a) => {
+      const hits = [];
+      let ad = 0;
+      a.hits.forEach((h) => { const r = evaluateHit(char, stats, enemy, enemyMods, h); hits.push(r); ad += r.total; });
+      totalDamage += ad; totalTime += a.time;
+      actions.push({ name: a.name, time: a.time, damage: ad, hits });
+    });
+    const rotTime = char.rotation_time || totalTime;
+    return { character: char.name, element: char.element, rotation_time: rotTime,
+             rotation_damage: totalDamage, dps: rotTime > 0 ? totalDamage / rotTime : 0, actions };
+  };
+
+  const evaluateTeam = (team, statsMap, enemyMods) => {
+    const chars = team.characters.map((c) => evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods));
+    return { team: team.name, team_dps: chars.reduce((a, c) => a + c.dps, 0), characters: chars };
+  };
+
+  // ---------------- loader ----------------
+  GC.loadTeam = function (raw, db) {
+    db = db || globalThis.GC_DATA || { characters: {}, weapons: {}, sets: {} };
+    db.characters = db.characters || {}; db.weapons = db.weapons || {}; db.sets = db.sets || {};
+    const settings = settingsFromDict(raw.settings);
+    const chars = (raw.characters || []).map((cd) => {
+      cd = { ...cd };
+      const ce = db.characters[String(cd.name || "").toLowerCase()];
+      if (ce) {
+        cd.element = cd.element ?? ce.element;
+        cd.base_atk = cd.base_atk ?? ce.base_atk;
+        cd.base_hp = cd.base_hp ?? ce.base_hp;
+        cd.base_def = cd.base_def ?? ce.base_def;
+        cd.ascension = cd.ascension ?? ce.ascension;
+      }
+      const we = cd.weapon && db.weapons[String(cd.weapon.name || "").toLowerCase()];
+      if (we && cd.weapon) {
+        cd.weapon = { ...cd.weapon };
+        cd.weapon.base_atk = cd.weapon.base_atk ?? we.base_atk;
+        cd.weapon.substat = cd.weapon.substat ?? we.substat;
+        if (!cd.weapon.effects && we.effects) cd.weapon.effects = we.effects;
+        cd.weapon.text = cd.weapon.text ?? we.text ?? "";
+      }
+      const char = characterFromDict(cd, settings.character_level, settings.default_talents);
+      if (!(cd.weapon && cd.weapon.level)) char.weapon.level = settings.weapon_level;
+      if (char.kit_text && !Object.keys(char.kit).length) char.kit = GC.parseKitText(char.kit_text);
+      if (char.weapon.text && !char.weapon.effects.length)
+        char.weapon.effects = GC.parseEffectText(char.weapon.text).map((e) => effectFromDict(e));
+      Object.entries(char.artifacts.set_texts).forEach(([sn, text]) => {
+        if (db.sets[sn.toLowerCase()]) return;
+        GC.parseEffectText(text).forEach((e) => char.buffs.push(effectFromDict({ ...e, scope: "self", note: e.note || sn })));
+      });
+      return char;
+    });
+    return { name: String(raw.name || "team"), characters: chars, settings };
+  };
+
+  // ---------------- report ----------------
+  const fmtPct = (x) => (x * 100).toFixed(1) + "%";
+  GC.formatText = function (team, statsMap, enemyMods, result) {
+    const enemy = team.settings.enemy;
+    const L = [];
+    L.push(`=== Team: ${team.name} (standard: ${team.settings.standard}) ===`);
+    L.push(`Enemy: level ${enemy.level}, res ${JSON.stringify(enemy.res)}, res shred ${fmtPct((enemyMods.enemy_res_shred || 0) + enemy.res_shred)}, def shred ${fmtPct((enemyMods.enemy_def_shred || 0) + enemy.def_shred)}`);
+    L.push("");
+    team.characters.forEach((c) => {
+      const s = statsMap[c.name];
+      L.push(`--- ${c.name} (${c.element}, Lv${c.level}) w/ ${c.weapon.name} ---`);
+      L.push(`  ATK ${s.atk.toFixed(0)} (base ${s.base_atk.toFixed(0)}) | HP ${s.hp.toFixed(0)} | DEF ${s.def.toFixed(0)}`);
+      L.push(`  CR ${fmtPct(s.cr)} | CD ${fmtPct(s.cd)} | EM ${(s.em || 0).toFixed(0)} | ER ${fmtPct(s.er || 0)}`);
+      const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0).map(([k, v]) => `${k}=${fmtPct(v)}`);
+      if (dmg.length) L.push("  DMG bonuses: " + dmg.join(", "));
+    });
+    L.push(""); L.push("=== Rotation DPS ===");
+    result.characters.forEach((c) => {
+      L.push(`${c.character}: ${c.dps.toFixed(0)} DPS (rotation ${c.rotation_time.toFixed(1)}s, dmg/rot ${c.rotation_damage.toFixed(0)})`);
+      c.actions.forEach((a) => {
+        const hits = a.hits.map((h) => `${h.label} ${(h.mult * 100).toFixed(1)}%${h.reaction ? " [" + h.reaction + "]" : ""} -> ${h.total.toFixed(0)}`).join(", ");
+        L.push(`    ${a.name.padEnd(18)} ${a.time.toFixed(2)}s  ${a.damage.toFixed(0)}  (${hits})`);
+      });
+    });
+    L.push(""); L.push(`TEAM DPS: ${result.team_dps.toFixed(0)}`);
+    return L.join("\n");
+  };
+
+  // Full pipeline: raw YAML object -> everything
+  GC.run = function (raw, db) {
+    const team = GC.loadTeam(raw, db);
+    const setDb = (db || globalThis.GC_DATA || {}).sets || {};
+    const [statsMap, enemyMods] = computeAllStats(team, setDb);
+    const result = evaluateTeam(team, statsMap, enemyMods);
+    return { team, statsMap, enemyMods, result, text: GC.formatText(team, statsMap, enemyMods, result) };
+  };
+
+  globalThis.GC = GC;
+  if (typeof module !== "undefined" && module.exports) module.exports = GC;
+})();

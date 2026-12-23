@@ -3,17 +3,21 @@ layout: default
 title: genshin_calcs
 ---
 
-[Home](index.md) · [Usage](usage.md) · [Damage model](model.md) · [Example](examples.md) · [GitHub](https://github.com/claderino/genshin_calcs)
+[Home](index.md) · **[Calculator](calculator.md)** · [Usage](usage.md) · [Damage model](model.md) · [Example](examples.md) · [GitHub](https://github.com/claderino/genshin_calcs)
 
 # genshin_calcs
 
 A Genshin Impact **theorycrafting DPS calculator** that uses the
 [KQM (KeqingMains) standard](https://compendium.keqingmains.com/) for stats.
 
+👉 **Use it right in your browser: [open the web calculator](calculator.md)** —
+no install needed, it runs entirely client-side on this site.
+
 Feed it a YAML description of a team — character kits (pasted talent text),
 weapons, artifacts, and team buffs — and it computes the approximate expected
 **damage per second** of a rotation, using the full damage formula with
-elemental reactions.
+elemental reactions. The same engine also runs as a Python CLI for scripting
+and `--json` output.
 
 ## Features
 

@@ -3,7 +3,7 @@ layout: default
 title: Damage model
 ---
 
-[Home](index.md) · [Usage](usage.md) · [Damage model](model.md) · [Example](examples.md) · [GitHub](https://github.com/claderino/genshin_calcs)
+[Home](index.md) · **[Calculator](calculator.md)** · [Usage](usage.md) · [Damage model](model.md) · [Example](examples.md) · [GitHub](https://github.com/claderino/genshin_calcs)
 
 # Damage model
 

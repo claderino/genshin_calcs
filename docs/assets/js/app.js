@@ -47,6 +47,7 @@
         <label class="f" style="min-width:200px">Load .yaml file
           <input type="file" id="gc-file" accept=".yaml,.yml,.txt" style="padding:3px"></label>
         <button class="ghost small" id="gc-addchar" data-act="add-char">+ add character</button>
+        <button class="ghost small" id="gc-share" title="copy share link">share link</button>
       </div>
       <details class="teamrot-box" ${state.team_rotation.steps.length ? "open" : ""}>
         <summary>Team rotation (optional — one shared timeline across characters; overrides per-character rotation timing)</summary>
@@ -76,6 +77,7 @@
 
   function mainsHtml(c, i) {
     return F.SLOTS.map((slot) => `
+      <label class="f">${slot} set<input data-path="characters.${i}.artifacts.sets.${slot}" list="setlist" value="${esc((c.artifacts.sets && c.artifacts.sets[slot]) || c.artifacts.set || "")}" placeholder="set" style="max-width:150px"></label>
       <label class="f">${slot}
         <select data-path="characters.${i}.artifacts.mains.${slot}.stat">
           ${F.SLOT_MAINS[slot].map((s) => `<option value="${s}" ${c.artifacts.mains[slot].stat === s ? "selected" : ""}>${s}${F.MAIN_STAT_VALUE[s] != null ? " (" + (F.MAIN_STAT_VALUE[s] < 1 ? pct(F.MAIN_STAT_VALUE[s]) : F.MAIN_STAT_VALUE[s]) + ")" : ""}</option>`).join("")}
@@ -162,6 +164,7 @@
       <div class="char-head">
         ${avatarHtml(ce && ce.icon, (c.name || "?")[0] || "?", "avatar")}
         <input class="name" data-path="characters.${i}.name" list="charlist" value="${esc(c.name)}" placeholder="character name">
+        <label class="f" style="max-width:70px">Lv<input data-path="characters.${i}.level" type="number" min="1" max="90" value="${c.level || 90}"></label>
         <label class="f" style="max-width:86px">constellation
           <select data-path="characters.${i}.constellation">${[0,1,2,3,4,5,6].map((n) => `<option value="${n}" ${Number(c.constellation) === n ? "selected" : ""}>C${n}</option>`).join("")}</select>
         </label>
@@ -409,13 +412,23 @@
       r.onload = () => { el("gc-yaml").value = String(r.result); loadYamlIntoForm(); };
       r.readAsText(f);
     });
+    el("gc-share").addEventListener("click", () => {
+      const yaml = dumpYaml(F.formStateToYaml(state, DB()));
+      const url = location.origin + location.pathname + "#y=" + encodeURIComponent(btoa(unescape(encodeURIComponent(yaml))));
+      navigator.clipboard.writeText(url).then(() => { el("gc-share").textContent = "copied!"; setTimeout(() => el("gc-share").textContent = "share link", 1500); });
+    });
+    if (location.hash.startsWith("#y=")) {
+      try { el("gc-yaml").value = decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(3))))); loadYamlIntoForm(); } catch (e) {}
+    }
     el("gc-load-yaml").addEventListener("click", loadYamlIntoForm);
     el("gc-sync-yaml").addEventListener("click", syncYaml);
     el("gc-calc").addEventListener("click", () => {
       el("gc-output").innerHTML = ""; el("gc-raw").textContent = "";
       try {
-        const yaml = F.formStateToYaml(state, DB());
-        el("gc-yaml").value = dumpYaml(yaml);
+        let yaml;
+        const ta = el("gc-yaml").value.trim();
+        if (ta && globalThis.jsYaml) { yaml = globalThis.jsYaml.load(ta); }  // pasted YAML wins
+        else { yaml = F.formStateToYaml(state, DB()); el("gc-yaml").value = dumpYaml(yaml); }
         const out = globalThis.GC.run(yaml);
         renderResults(out);
         buildReportCard(out);
@@ -428,6 +441,14 @@
       if (!card.innerHTML) { el("gc-calc").click(); }
       if (!card.innerHTML) return;
       try {
+        if (!globalThis.html2canvas) {
+          await new Promise((res, rej) => {
+            const sc = document.createElement("script");
+            sc.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+            sc.onload = res; sc.onerror = () => rej(new Error("html2canvas CDN unreachable"));
+            document.head.appendChild(sc);
+          });
+        }
         const canvas = await globalThis.html2canvas(card, { scale: 2, backgroundColor: "#14171f", useCORS: true });
         const a = document.createElement("a");
         a.download = `${(state.name || "team").replace(/[^\w-]+/g, "_")}_report.png`;

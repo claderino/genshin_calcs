@@ -2,6 +2,7 @@
 layout: default
 title: Calculator
 ---
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 # Calculator
 
@@ -34,11 +35,10 @@ Fill in the form (or paste/load a team YAML below) and hit **Calculate DPS**. Ev
   </div>
 </div>
 
-<script src="assets/js/vendor/js-yaml.min.js"></script>
-<script src="assets/js/vendor/html2canvas.min.js"></script>
+<script defer src="assets/js/vendor/js-yaml.min.js"></script>
 <div id="gc-report-card"></div>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/engine.js"></script>
-<script src="assets/js/form.js"></script>
-<script src="assets/js/app.js"></script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/engine.js"></script>
+<script defer src="assets/js/form.js"></script>
+<script defer src="assets/js/app.js"></script>

@@ -179,7 +179,7 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
                 self_effects.append(b)
     for r in C.resonance_effects([c.element for c in team.characters]):
         if r.scope == "enemy":
-            enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime
+            pass  # applied once globally in compute_all_stats
         else:
             self_effects.append(r)
     # own enemy-scope buffs (e.g. VV on the anemo char)
@@ -241,6 +241,9 @@ def compute_all_stats(team: Team, set_db: dict) -> tuple[dict, dict]:
     character's enemy-scope buffs and from team resonance."""
     stats_map: dict[str, dict] = {}
     enemy_mods: dict = {}
+    for r in C.resonance_effects([c.element for c in team.characters]):
+        if r.scope == "enemy":
+            enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime
     for char in team.characters:
         collect_team_effects(char, set_db)  # pre-cache so every char sees them
     for char in team.characters:

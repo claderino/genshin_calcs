@@ -29,7 +29,7 @@
     circlet: ["hp%", "atk%", "def%", "em", "cr", "cd", "healing%"],
   };
   F.LIQUID_STATS = ["cr", "cd", "atk%", "hp%", "def%", "er", "em", "hp", "atk", "def"];
-  F.REACTIONS = ["", "vaporize", "melt", "overload", "electrocharged", "superconduct", "swirl", "shattered", "bloom", "hyperbloom", "burgeon", "burning", "aggravate", "spread"];
+  F.REACTIONS = ["", "vaporize", "melt", "overload", "electrocharged", "superconduct", "swirl", "shattered", "bloom", "hyperbloom", "burgeon", "burning", "aggravate", "spread", "lunarbloom", "lunarcharged", "lunarcrystallize"];
   F.SCOPES = ["self", "team", "enemy"];
   F.STAT_OPTIONS = [
     "atk%", "hp%", "def%", "atk", "hp", "def", "em", "er", "cr", "cd",
@@ -37,7 +37,18 @@
     "na_dmg%", "ca_dmg%", "plunge_dmg%", "skill_dmg%", "burst_dmg%",
     "vaporize_dmg%", "melt_dmg%", "overload_dmg%", "electrocharged_dmg%", "superconduct_dmg%", "swirl_dmg%",
     "shattered_dmg%", "bloom_dmg%", "hyperbloom_dmg%", "burgeon_dmg%", "burning_dmg%", "aggravate_dmg%", "spread_dmg%",
-    "atk_from_hp", "atk_from_er", "burst_dmg_from_er", "shield%", "healing%", "enemy_res_shred", "enemy_def_shred",
+    "lunarbloom_dmg%", "lunarcharged_dmg%", "lunarcrystallize_dmg%",
+    "lunarbloom_cr", "lunarbloom_cd", "lunarcharged_cr", "lunarcharged_cd", "lunarcrystallize_cr", "lunarcrystallize_cd",
+    "lunarbloom_elevation", "lunarcharged_elevation", "lunarcrystallize_elevation",
+    "lunarbloom_additive", "lunarcharged_additive", "lunarcrystallize_additive",
+    "lunarbloom_base%", "lunarcharged_base%", "lunarcrystallize_base%",
+    "lunarbloom_base_em", "lunarcharged_base_em", "lunarcrystallize_base_em",
+    "atk_from_hp", "atk_from_er", "atk_from_em", "er_from_em", "em_from_hp", "burst_dmg_from_er",
+    "all_dmg_from_em", "all_dmg_from_atk", "all_dmg_from_hp", "all_dmg_from_def",
+    "skill_cr", "burst_cr",
+    "shield%", "healing%", "enemy_res_shred", "enemy_def_shred",
+    "enemy_res_shred:pyro", "enemy_res_shred:hydro", "enemy_res_shred:anemo", "enemy_res_shred:electro",
+    "enemy_res_shred:cryo", "enemy_res_shred:geo", "enemy_res_shred:dendro", "enemy_res_shred:physical",
   ];
 
   F.defaultCharForm = function (name) {
@@ -65,6 +76,7 @@
 
   function charToYaml(c, db) {
     const out = { name: c.name };
+    if (Number(c.level) && Number(c.level) !== 90) out.level = Number(c.level);
     if (Number(c.constellation) > 0) out.constellation = Number(c.constellation);
     const inDb = db && db.characters && db.characters[String(c.name).toLowerCase()];
     if (!inDb) {
@@ -76,6 +88,7 @@
     }
     out.weapon = { name: c.weapon.name, refine: Number(c.weapon.refine) || 1 };
     const arts = { kqm_standard: !!c.artifacts.kqm_standard, pieces: [] };
+    if (c.artifacts.sets) arts.sets = c.artifacts.sets;
     if (c.artifacts.kqm_standard && c.artifacts.liquid && Object.keys(c.artifacts.liquid).length)
       arts.liquid = c.artifacts.liquid;
     F.SLOTS.forEach((slot) => {
@@ -83,7 +96,7 @@
       if (!st) return;
       const val = c.artifacts.mains[slot].value != null && c.artifacts.mains[slot].value !== ""
         ? Number(c.artifacts.mains[slot].value) : F.MAIN_STAT_VALUE[st];
-      arts.pieces.push({ set: c.artifacts.set, slot, main: { stat: st, value: val } });
+      arts.pieces.push({ set: (c.artifacts.sets && c.artifacts.sets[slot]) || c.artifacts.set, slot, main: { stat: st, value: val } });
     });
     out.artifacts = arts;
     if (c.kit_text && c.kit_text.trim()) out.kit_text = c.kit_text;
@@ -157,6 +170,8 @@
     cf.artifacts.kqm_standard = arts.kqm_standard ?? true;
     cf.artifacts.liquid = { ...(arts.liquid || {}) };
     cf.artifacts.set = (arts.pieces && arts.pieces[0] && arts.pieces[0].set) || "";
+    cf.artifacts.sets = {};
+    (arts.pieces || []).forEach((p) => { cf.artifacts.sets[p.slot] = p.set; });
     (arts.pieces || []).forEach((p) => {
       if (p.slot) cf.artifacts.mains[p.slot] = { stat: (p.main && p.main.stat) || "", value: p.main ? p.main.value : "" };
     });

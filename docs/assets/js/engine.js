@@ -496,7 +496,7 @@
       });
     });
     GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
-      if (r.scope === "enemy") enemyMods[r.stat] = (enemyMods[r.stat] || 0) + r.value * r.uptime;
+      if (r.scope === "enemy") { /* applied once in computeAllStats */ }
       else selfEffects.push(r);
     });
     char.buffs.filter((b) => b.scope === "enemy").forEach((b) => { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; });

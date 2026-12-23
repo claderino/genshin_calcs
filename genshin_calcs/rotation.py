@@ -84,9 +84,8 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, ele
     reaction_crit = None
     if hit.reaction:
         cr_key, cd_key = C.reaction_crit_stats(hit.reaction)
-        if stats.get(cr_key):
-            reaction_crit = (min(1.0, stats["cr"] + stats[cr_key]),
-                             stats["cd"] + stats.get(cd_key, 0.0))
+        reaction_crit = (min(1.0, stats["cr"] + stats.get(cr_key, 0.0)),
+                         stats["cd"] + stats.get(cd_key, 0.0))
     cr = stats["cr"] + (stats.get("plunge_cr", 0.0) if hit.dmg_type == "plunge" else 0.0)
     cd = stats["cd"] + (stats.get("plunge_cd", 0.0) if hit.dmg_type == "plunge" else 0.0)
     detail = D.hit_damage(
@@ -196,7 +195,7 @@ def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
                 ev = {"time": 0.5, "damage": 0.0, "hits": []}
             else:
                 ev = evals[char.name]["actions"][cursors[char.name]]
-                cursors[char.name] += 1
+                cursors[char.name] += count
             # infusion: granted by this step's action?
             if step.action.lower() not in SPECIAL:
                 action = next((a for a in char.rotation if a.name == step.action), None)

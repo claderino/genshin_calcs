@@ -2133,7 +2133,7 @@ const REACTION_WORDS = {
       const [crKey, cdKey] = GC.reactionCritStats(hit.reaction);
 
 
-      if (stats[crKey]) reactionCrit = [Math.min(1, stats.cr + stats[crKey]), stats.cd + (stats[cdKey] || 0)];
+      reactionCrit = [Math.min(1, stats.cr + (stats[crKey] || 0)), stats.cd + (stats[cdKey] || 0)];
 
 
     }
@@ -2297,7 +2297,11 @@ const REACTION_WORDS = {
         const isSpecial = SPECIAL.has(String(step.action || "").toLowerCase());
         let ev;
         if (isSpecial) ev = { time: 0.5, damage: 0, hits: [] };
-        else { ev = evals[char.name].actions[cursors[char.name]]; cursors[char.name] += 1; }
+        else {
+          const cnt0 = Math.max(1, parseInt(step.count || 1, 10) || 1);
+          ev = evals[char.name].actions[cursors[char.name]];
+          cursors[char.name] += cnt0;
+        }
         if (!isSpecial) {
           const action = char.rotation.find((a) => a.name === step.action);
           const inf = action && infusionFor(char, action);

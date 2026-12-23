@@ -324,3 +324,9 @@ details summary:hover { color: var(--text); }
 }
 .sub-row { display: flex; gap: 6px; align-items: end; flex-wrap: wrap; }
 .sub-row .sub-slot { font-size: 11px; color: var(--text-dim); width: 50px; flex: none; text-transform: capitalize; }
+
+/* ---------- PNG report card: html2canvas cannot parse color-mix(), use plain fallbacks ---------- */
+#gc-report-card .rep-avatar { box-shadow: 0 0 14px var(--elem, #5b8def); }
+#gc-report-card .result-char > summary { background: linear-gradient(90deg, var(--elem, #5b8def), transparent 78%); }
+#gc-report-card .chip.dmg { border-color: var(--elem, #5b8def); }
+#gc-report-card .chip { border-color: #2a3350; }

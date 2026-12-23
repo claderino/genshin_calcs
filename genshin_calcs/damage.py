@@ -95,6 +95,16 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
     crit = crit_expectation(cr, cd)
     reaction_mult = 1.0
     reaction_add = 0.0
+    if reaction in C.LUNAR_REACTIONS or (em_scaling and reaction in C.TRANSFORMATIVE_COEF):
+        # direct lunar damage (KQM lunar guide): Talent% x scaling x (1+base bonus)
+        # x (1 + EM bonus + reaction dmg%) x RES (x CRIT if the reaction can crit).
+        # No DEF, no level multiplier, regular dmg% does not apply.
+        t = (scaling_stat * mult * (1.0 + base_bonus)
+             * (1.0 + C.em_bonus_transformative(em) + reaction_bonus) * res_m * reaction_uptime)
+        if reaction_crit:
+            t *= crit_expectation(reaction_crit[0], reaction_crit[1])
+        return {"raw": scaling_stat * mult, "crit": 1.0, "def": 1.0, "res": res_m,
+                "reaction_mult": 1.0, "reaction_add": t, "total": t}
     if em_scaling and reaction in C.TRANSFORMATIVE_COEF:
         # flat EM damage that is considered transformative reaction DMG
         reaction_add = (mult * em * (1.0 + base_bonus) * (1.0 + reaction_bonus)

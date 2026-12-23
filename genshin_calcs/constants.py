@@ -84,6 +84,14 @@ def em_bonus_additive(em: float) -> float:
 
 
 # Reaction -> stat key that boosts that reaction's damage (e.g. VV swirl+60%).
+# Lunar reactions (KQM lunar guide): the reaction itself deals no damage;
+# lunar damage comes from abilities as DIRECT damage:
+#   dmg = Talent% x scaling stat (EM for LB/LC users) x (1 + base bonus)
+#         x (1 + EM bonus + lunar reaction dmg%) x RES (x CRIT if enabled)
+# no DEF, no level multiplier, regular dmg% does NOT apply.
+LUNAR_REACTIONS = {"lunarbloom", "lunarcharged", "lunarcrystallize"}
+
+
 def reaction_crit_stats(reaction: str) -> tuple[str, str]:
     """Stat keys that allow a transformative reaction to crit and their bonus
     values, e.g. Lauma A1 Ascendant Gleam: lunarbloom_cr +10%, lunarbloom_cd +20%."""
@@ -115,7 +123,9 @@ def resonance_effects(elements: list) -> list:
         out.append(Effect("cr", 0.15, scope="team", target="enemies with Cryo aura",
                            note="Cryo resonance (vs cryo-affected enemies)"))
     if counts.get("dendro", 0) >= 2:
-        out.append(Effect("em", 50.0, scope="team", note="Dendro resonance"))
+        out.append(Effect("em", 30.0, scope="team", uptime=0.3, note="Dendro resonance (30 EM for 6s after bloom/quicken/burning)"))
+    if len(set(elements)) >= 4:
+        out.append(Effect("all_res%", 0.15, scope="team", note="Protective Canopy (4 unique elements)"))
     if counts.get("geo", 0) >= 2:
         out.append(Effect("all_dmg%", 0.15, scope="team", note="Geo resonance"))
         out.append(Effect("enemy_res_shred:geo", 0.20, scope="enemy", note="Geo resonance"))

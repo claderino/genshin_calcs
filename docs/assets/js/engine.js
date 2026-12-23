@@ -36,16 +36,20 @@
   GC.reactionBonusStat = (r) => r + "_dmg%";
   GC.reactionBaseStat = (r) => r + "_base%";
   GC.reactionCritStats = (r) => [r + "_cr", r + "_cd"];
+  // lunar reactions deal DIRECT ability damage (KQM lunar guide), not transformative:
+  // dmg = Talent% x scaling x (1+baseBonus) x (1+EM bonus + reaction dmg%) x RES (x crit)
+  GC.LUNAR_REACTIONS = { lunarbloom: 1, lunarcharged: 1, lunarcrystallize: 1 };
 
   GC.resonanceEffects = function (elements) {
     const counts = {};
     elements.forEach((e) => (counts[e] = (counts[e] || 0) + 1));
     const out = [];
-    const eff = (stat, value, scope, note) => out.push({ stat, value, scope, target: null, uptime: 1.0, note });
+    const eff = (stat, value, scope, note, uptime) => out.push({ stat, value, scope, target: null, uptime: uptime != null ? uptime : 1.0, note });
     if ((counts.pyro || 0) >= 2) eff("atk%", 0.25, "team", "Pyro resonance");
     if ((counts.hydro || 0) >= 2) eff("hp%", 0.25, "team", "Hydro resonance");
     if ((counts.cryo || 0) >= 2) eff("cr", 0.15, "team", "Cryo resonance (vs cryo-affected enemies)");
-    if ((counts.dendro || 0) >= 2) eff("em", 50.0, "team", "Dendro resonance");
+    if ((counts.dendro || 0) >= 2) eff("em", 30.0, "team", "Dendro resonance (30 EM for 6s after bloom)", 0.3);
+    if (new Set(elements).size >= 4) eff("all_res%", 0.15, "team", "Protective Canopy (4 unique elements)");
     if ((counts.geo || 0) >= 2) {
       eff("all_dmg%", 0.15, "team", "Geo resonance");
       eff("enemy_res_shred:geo", 0.20, "enemy", "Geo resonance");
@@ -213,6 +217,7 @@
     dmg_type: String(d.dmg_type || "other").toLowerCase(),
     reaction: d.reaction ? String(d.reaction).toLowerCase() : null,
     reaction_uptime: Number(d.reaction_uptime ?? d.uptime ?? 1.0),
+    icd: !!d.icd,
   });
   const actionFromDict = (d) => ({
     name: String(d.name || "action"), time: Number(d.time || 0),
@@ -422,6 +427,13 @@
   const hitDamage = (p) => {
     const crit = critExpectation(p.cr, p.cd);
     let reactionMult = 1, reactionAdd = 0, total;
+    if ((p.reaction && GC.LUNAR_REACTIONS[p.reaction]) || (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction])) {
+      // direct lunar damage (KQM lunar guide): no DEF, no level mult, regular dmg% does not apply
+      let t = p.scalingStat * p.mult * (1 + (p.baseBonus || 0))
+        * (1 + GC.emBonusTransformative(p.em) + (p.rb || 0)) * p.resM * p.uptime;
+      if (p.reactionCrit) t *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
+      return { raw: p.scalingStat * p.mult, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: t, total: t };
+    }
     if (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
       // flat EM damage considered transformative reaction DMG:
       // scales with base bonus + reaction bonus and RES, but not EM bonus / DEF / crit
@@ -504,10 +516,22 @@
   const evaluateCharacter = (char, stats, enemy, enemyMods, actionsIn, rotTimeIn) => {
     const actions = [];
     let totalDamage = 0, totalTime = 0;
+    const icdState = {};
     (actionsIn || char.rotation).forEach((a) => {
       const hits = [];
       let ad = 0;
-      a.hits.forEach((h) => { const r = evaluateHit(char, stats, enemy, enemyMods, h); hits.push(r); ad += r.total; });
+      a.hits.forEach((h) => {
+        const r = evaluateHit(char, stats, enemy, enemyMods, h);
+        if (h.icd && h.reaction && r.reaction) {
+          const key = char.name + "|" + h.reaction;
+          let [cnt, t0] = icdState[key] || [0, totalTime];
+          if (totalTime - t0 >= 2.5) { cnt = 0; t0 = totalTime; }
+          cnt += 1;
+          if (cnt > 3 && r.detail) r.total -= r.detail.reaction_add; // standard ICD: 3 hits / 2.5s
+          icdState[key] = [cnt, t0];
+        }
+        hits.push(r); ad += r.total;
+      });
       totalDamage += ad; totalTime += a.time;
       actions.push({ name: a.name, time: a.time, damage: ad, hits });
     });

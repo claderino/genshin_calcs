@@ -66,3 +66,17 @@ team DPS      = sum of character DPS
 ## References
 
 Reaction multipliers, RES/DEF formulas, EM bonuses and crit rules follow the [KQM Theorycrafting Library](https://library.keqingmains.com/combat-mechanics) (transformative reaction multipliers, additive 1.15/1.25, amplifying 2.0/1.5, RES and DEF formulas). Lunar-Bloom uses 2x Bloom's multiplier; lunar base-DMG bonuses (Nefer C1, benedictions) multiply the reaction base per the KQM formula; lunar-bloom crits (Lauma A1) use `<reaction>_cr`/`_cd` bonuses.
+
+## KQM TCL combat-mechanics coverage
+
+Checked against https://library.keqingmains.com/combat-mechanics page by page:
+
+- **Damage formula**: `DMG = (base + additive base) x (1 + dmg% - reduction) x CRIT x DEF x RES x amplifying`; base can scale with ATK/DEF/HP/EM (`scaling` on hits) — implemented.
+- **Transformative reactions**: KQM multipliers (superconduct 1.5, swirl 0.6, EC 2.0, overload 2.75, bloom 2, hyperbloom/burgeon/shatter 3, burning 0.25); `16*EM/(2000+EM)`; no crit (except via `<reaction>_cr/_cd`), no DEF — implemented.
+- **Amplifying** (vape/melt 2.0/1.5, `2.78*EM/(1400+EM)`) and **additive** (spread 1.25 / aggravate 1.15, `5*EM/(1200+EM)`) — implemented.
+- **Lunar reactions** (KQM lunar guide): lunar reactions deal no reaction damage; lunar damage is DIRECT ability damage = `Talent% x scaling x (1 + base bonus) x (1 + EM bonus + lunar dmg%) x RES (x crit)` — no DEF/level/dmg% goblets. Implemented via `LUNAR_REACTIONS` + `<reaction>_base%` + `<reaction>_cr/_cd`.
+- **Enemy RES/DEF formulas** (incl. negative and >=75% RES branches, DEF reduction) — implemented.
+- **Elemental resonance**: pyro ATK+25%, hydro HP+25%, cryo CR+15% vs cryo-affected, dendro +30 EM (6s, uptime), geo shield/dmg/RES shred, 4-unique +15% all RES — implemented.
+- **ICD**: standard ICD (3 hits / 2.5s) supported opt-in per hit (`icd: true` on a reaction hit) — implemented.
+- **Trigger-dependent effects**: parsed "for Ns" durations -> `uptime = duration/rotation`; manual `uptime` override — implemented.
+- Not modeled (documented approximations): gauge/aura theory details, snapshot timing (approximated by uptime), enemy shields/armor EHP, energy/frames/poise, hitlag.

@@ -125,6 +125,7 @@ class Hit:
     dmg_type: str = "other"
     reaction: str | None = None
     reaction_uptime: float = 1.0
+    icd: bool = False          # apply standard ICD (3 hits / 2.5s) to the reaction trigger
 
     @classmethod
     def from_dict(cls, d: dict) -> "Hit":
@@ -137,6 +138,7 @@ class Hit:
             dmg_type=str(d.get("dmg_type", "other")).lower(),
             reaction=(str(d["reaction"]).lower() if d.get("reaction") else None),
             reaction_uptime=float(d.get("reaction_uptime", d.get("uptime", 1.0))),
+            icd=bool(d.get("icd", False)),
         )
 
 

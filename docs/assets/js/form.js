@@ -111,6 +111,7 @@
           if (h.dmg_type && h.dmg_type !== "other") x.dmg_type = h.dmg_type;
           if (h.reaction) x.reaction = h.reaction;
           if (h.reaction_uptime != null && h.reaction_uptime !== 1) x.reaction_uptime = Number(h.reaction_uptime);
+          if (h.icd) x.icd = true;
           return x;
         }),
       })),
@@ -174,6 +175,7 @@
           element: h.element || "physical", scaling: h.scaling || "atk",
           dmg_type: h.dmg_type || "other", reaction: h.reaction || "",
           reaction_uptime: h.reaction_uptime ?? h.uptime ?? 1,
+          icd: !!h.icd,
         })),
       })),
     };

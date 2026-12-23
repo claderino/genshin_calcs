@@ -99,11 +99,27 @@ def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict,
     acts = []
     total_damage = 0.0
     total_time = 0.0
+    # standard ICD tracking per (reaction): hit count resets when 2.5s elapsed
+    icd_state: dict = {}
     for action in actions:
         hits = []
         action_damage = 0.0
         for hit in action.hits:
             h = evaluate_hit(char, stats, enemy, enemy_mods, hit)
+            if hit.icd and hit.reaction and h.get("reaction") :
+                key = (char.name, hit.reaction)
+                cnt, t0 = icd_state.get(key, (0, total_time))
+                if total_time - t0 >= 2.5:
+                    cnt, t0 = 0, total_time
+                cnt += 1
+                if cnt > 3:  # standard ICD: 3 hits / 2.5s
+                    h = {**h, "total": h["total"] - h["detail"]["reaction_add"] if h.get("detail") else h["total"]}
+                    h["total"] = (h.get("detail") or {}).get("total", h["total"])
+                    # remove reaction portion: recompute as body only
+                    d = h.get("detail")
+                    if d:
+                        h["total"] = d["total"] - d["reaction_add"]
+                icd_state[key] = (cnt, t0)
             hits.append(h)
             action_damage += h["total"]
         total_damage += action_damage

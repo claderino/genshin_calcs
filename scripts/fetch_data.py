@@ -206,6 +206,12 @@ def main():
         for ci, con in enumerate(detail.get("constellations", [])[:6], start=1):
             raw = clean(subst(con.get("desc", ""), con.get("param_list", [])))
             effs = kitparser.parse_effect_text(raw)
+            # Nefer C1: "boosted by Veil of Falsehood" -> x1.4 at 5 stacks (C2 raises cap to 5, +8%/stack)
+            if name.lower() == "nefer" and ci == 1:
+                for e in effs:
+                    if e.get("stat", "").endswith("_base_em"):
+                        e["value"] = round(e["value"] * 1.4, 6)
+                        e["note"] = (e.get("note", "") or "") + " (Veil x1.4 at 5 stacks)"
             cons_out.append({"name": con.get("name", f"C{ci}"), "desc": raw, "effects": effs})
             m = re.search(r"increases? the level of ([^.\n]+) by 3", raw, re.I)
             if m and ci in (3, 5):

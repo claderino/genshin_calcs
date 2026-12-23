@@ -34,8 +34,8 @@ Fill in the form (or paste/load a team YAML below) and hit **Calculate DPS**. Ev
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="assets/js/vendor/js-yaml.min.js"></script>
+<script src="assets/js/vendor/html2canvas.min.js"></script>
 <div id="gc-report-card"></div>
 
 <script src="assets/js/data.js"></script>

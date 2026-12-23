@@ -228,6 +228,7 @@ def main():
             "passives": passives,
             "constellations": cons_out,
             "talent_boost": talent_boost,
+            "icon": detail.get("icon", ""),
             "beta": cid not in live_char_index,
         }
 
@@ -256,6 +257,7 @@ def main():
             "base_atk": meta.get("atk", 0),
             "substat": {"stat": sub_stat, "value": round(sub_val, 4)} if sub_stat else {},
             "text": text,
+            "icon": detail.get("icon", ""),
             "beta": wid not in live_weapon_index,
         }
 
@@ -294,7 +296,7 @@ def main():
                 effs = kitparser.parse_effect_text(raw)
             if effs:
                 effects[str(pc)] = effs
-        entry = {"name": setname, "text": text, "beta": aid not in live_artifact_index}
+        entry = {"name": setname, "text": text, "icon": detail.get("icon", ""), "beta": aid not in live_artifact_index}
         if effects:
             entry["effects"] = effects
         setdb[setname.lower()] = entry

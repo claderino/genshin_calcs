@@ -72,6 +72,7 @@ aino:
     effects: []
     name: The Burden of Creative Genius
   element: hydro
+  icon: UI_AvatarIcon_Aino
   kit_levels:
     E:
       Stage 1 DMG:
@@ -318,6 +319,7 @@ albedo:
       value: 0.17
     name: Dust of Purification
   element: geo
+  icon: UI_AvatarIcon_Albedo
   kit_levels:
     E:
       Skill DMG:
@@ -610,6 +612,7 @@ alhaitham:
     effects: []
     name: Structuration
   element: dendro
+  icon: UI_AvatarIcon_Alhatham
   kit_levels:
     E:
       1-Mirror Projection Attack DMG:
@@ -872,6 +875,7 @@ aloy:
     effects: []
     name: Star of Another World
   element: cryo
+  icon: UI_AvatarIcon_Aloy
   kit_levels:
     E:
       Chillwater Bomblet DMG:
@@ -1107,6 +1111,7 @@ alyosha:
     effects: []
     name: Standard Reclaimed
   element: electro
+  icon: UI_AvatarIcon_Alyosha
   kit_levels:
     E:
       DMG:
@@ -1347,6 +1352,7 @@ amber:
     effects: []
     name: Wildfire
   element: pyro
+  icon: UI_AvatarIcon_Ambor
   kit_levels:
     E:
       Explosion DMG:
@@ -1594,6 +1600,7 @@ anastasya:
     effects: []
     name: Look Up, a Dawn Unstained Shall Rise
   element: cryo
+  icon: UI_AvatarIcon_Anastasya
   kit_levels:
     E:
       1-Hit Cryo DMG:
@@ -2161,6 +2168,7 @@ arataki itto:
       value: 0.7
     name: Arataki Itto, Present!
   element: geo
+  icon: UI_AvatarIcon_Itto
   kit_levels:
     E:
       Skill DMG:
@@ -2391,6 +2399,7 @@ arlecchino:
     effects: []
     name: '"From This Day On, We Shall Delight in New Life Together."'
   element: pyro
+  icon: UI_AvatarIcon_Arlecchino
   kit_levels:
     E:
       Blood-Debt Directive DMG:
@@ -2681,6 +2690,7 @@ baizhu:
     effects: []
     name: Elimination of Malicious Qi
   element: dendro
+  icon: UI_AvatarIcon_Baizhuer
   kit_levels:
     E:
       Skill DMG:
@@ -2916,6 +2926,7 @@ barbara:
     effects: []
     name: Dedicating Everything to You
   element: hydro
+  icon: UI_AvatarIcon_Barbara
   kit_levels:
     E:
       Droplet DMG:
@@ -3100,9 +3111,14 @@ beidou:
     name: Crimson Tidewalker
   - desc: During the duration of Stormbreaker, the Electro RES of surrounding opponents
       is decreased by 15%.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:electro
+      value: 0.15
     name: Bane of Evil
   element: electro
+  icon: UI_AvatarIcon_Beidou
   kit_levels:
     E:
       Base DMG:
@@ -3434,6 +3450,7 @@ bennett:
       value: 0.15
     name: Fire Ventures With Me
   element: pyro
+  icon: UI_AvatarIcon_Bennett
   kit_levels:
     E:
       Charge Level 1 DMG:
@@ -3714,6 +3731,7 @@ candace:
     effects: []
     name: The Overflow
   element: hydro
+  icon: UI_AvatarIcon_Candace
   kit_levels:
     E:
       Basic DMG:
@@ -3985,6 +4003,7 @@ charlotte:
     effects: []
     name: A Summation of Interest
   element: cryo
+  icon: UI_AvatarIcon_Charlotte
   kit_levels:
     E:
       '"Focused Impression" Mark DMG':
@@ -4298,6 +4317,7 @@ chasca:
     effects: []
     name: Showdown, the Glory of Battle
   element: anemo
+  icon: UI_AvatarIcon_Chasca
   kit_levels:
     E:
       Multitarget Fire Tap DMG:
@@ -4604,6 +4624,7 @@ chevreuse:
       value: 0.2
     name: In Pursuit of Ending Evil
   element: pyro
+  icon: UI_AvatarIcon_Chevreuse
   kit_levels:
     E:
       DMG:
@@ -4900,6 +4921,7 @@ chiori:
     effects: []
     name: Sole Principle Pursuit
   element: geo
+  icon: UI_AvatarIcon_Chiori
   kit_levels:
     E:
       Tamoto DMG:
@@ -5150,6 +5172,7 @@ chongyun:
     effects: []
     name: Rally of Four Blades
   element: cryo
+  icon: UI_AvatarIcon_Chongyun
   kit_levels:
     E:
       Skill DMG:
@@ -5396,7 +5419,11 @@ citlali:
       Melt, the opponent(s) affected by this reaction will have their Pyro and Hydro
       RES additionally decreased by 20% for 12s. You must first unlock the Ascension
       Talent "Mamaloaco''s Frigid Rain" to gain access to the above effect.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:hydro
+      value: 0.2
     name: Heart Devourer's Travail
   - desc: 'Increases the Level of Dawnfrost Darkstar by 3.
 
@@ -5434,6 +5461,7 @@ citlali:
     effects: []
     name: Teoiztac's Secret Pact
   element: cryo
+  icon: UI_AvatarIcon_Citlali
   kit_levels:
     E:
       Frostfall Storm DMG:
@@ -5726,6 +5754,7 @@ clorinde:
     effects: []
     name: '"And So Shall I Never Despair"'
   element: electro
+  icon: UI_AvatarIcon_Clorinde
   kit_levels:
     E:
       Impale the Night DMG:
@@ -5996,6 +6025,7 @@ collei:
     effects: []
     name: Forest of Falling Arrows
   element: dendro
+  icon: UI_AvatarIcon_Collei
   kit_levels:
     E:
       Skill DMG:
@@ -6258,6 +6288,7 @@ columbina:
     effects: []
     name: Through Darkness Led by Moonlight
   element: hydro
+  icon: UI_AvatarIcon_Columbina
   kit_levels:
     E:
       'Gravity Interference: Lunar-Bloom DMG':
@@ -6577,6 +6608,7 @@ cyno:
     effects: []
     name: 'Raiment: Just Scales'
   element: electro
+  icon: UI_AvatarIcon_Cyno
   kit_levels:
     E:
       Mortuary Rite DMG:
@@ -6929,6 +6961,7 @@ dahlia:
     effects: []
     name: You Shall Go Out With Joy
   element: hydro
+  icon: UI_AvatarIcon_Dahlia
   kit_levels:
     E:
       Skill DMG:
@@ -7196,6 +7229,7 @@ danica:
     effects: []
     name: The Star That Wakes Ere Dawn Breaks
   element: electro
+  icon: UI_AvatarIcon_Danica
   kit_levels:
     E:
       Shield DMG Absorption:
@@ -7622,6 +7656,7 @@ dehya:
     effects: []
     name: The Burning Claws Cleaving
   element: pyro
+  icon: UI_AvatarIcon_Dehya
   kit_levels:
     E:
       Field DMG:
@@ -7904,6 +7939,7 @@ diluc:
     effects: []
     name: Flaming Sword, Nemesis of the Dark
   element: pyro
+  icon: UI_AvatarIcon_Diluc
   kit_levels:
     E:
       1-Hit DMG:
@@ -8172,6 +8208,7 @@ diona:
     effects: []
     name: Cat's Tail Closing Time
   element: cryo
+  icon: UI_AvatarIcon_Diona
   kit_levels:
     E:
       Base Shield DMG Absorption:
@@ -8433,6 +8470,7 @@ dori:
     effects: []
     name: Sprinkling Weight
   element: electro
+  icon: UI_AvatarIcon_Dori
   kit_levels:
     E:
       After-Sales Service Round DMG:
@@ -8688,6 +8726,7 @@ durin:
     effects: []
     name: Dual Birth
   element: pyro
+  icon: UI_AvatarIcon_Durin
   kit_levels:
     E:
       'Transmutation: Confirmation of Purity DMG':
@@ -8965,7 +9004,11 @@ emilie:
       by the Ascension Talent "Lingering Fragrance" (the last of which requires Ascension
       Talent activation) hits opponents, those opponents' Dendro RES is decreased
       by 30% for 10s.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred
+      value: 0.3
     name: Lakelight Top Note
   - desc: 'Increases the Level of Fragrance Extraction by 3.
 
@@ -8996,6 +9039,7 @@ emilie:
     effects: []
     name: Marcotte Sillage
   element: dendro
+  icon: UI_AvatarIcon_Emilie
   kit_levels:
     E:
       Level 1 Lumidouce Case Attack DMG:
@@ -9272,6 +9316,7 @@ escoffier:
     effects: []
     name: Tea Parties Bursting With Color
   element: cryo
+  icon: UI_AvatarIcon_Escoffier
   kit_levels:
     E:
       Frosty Parfait DMG:
@@ -9510,6 +9555,7 @@ eula:
     effects: []
     name: Noble Obligation
   element: cryo
+  icon: UI_AvatarIcon_Eula
   kit_levels:
     E:
       DMG:
@@ -9813,6 +9859,7 @@ faruzan:
     effects: []
     name: The Wondrous Path of Truth
   element: anemo
+  icon: UI_AvatarIcon_Faruzan
   kit_levels:
     E:
       Pressurized Collapse Vortex DMG:
@@ -10061,6 +10108,7 @@ fischl:
     effects: []
     name: Evernight Raven
   element: electro
+  icon: UI_AvatarIcon_Fischl
   kit_levels:
     E:
       Oz's ATK DMG:
@@ -10284,7 +10332,11 @@ flins:
 
       Moonsign: Ascendant Gleam: While Flins is on the field, after his Electro attacks
       hit an opponent, that opponent''s Electro RES will be decreased by 25% for 7s.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:electro
+      value: 0.25
     name: The Devil's Wall
   - desc: 'Increases the Level of {LINK#S11205}Ancient Ritual: Cometh the Night{/LINK}
       by 3.
@@ -10319,6 +10371,7 @@ flins:
     effects: []
     name: Songs and Dances of Death
   element: electro
+  icon: UI_AvatarIcon_Flins
   kit_levels:
     E:
       1-Hit DMG:
@@ -10708,6 +10761,7 @@ freminet:
     effects: []
     name: Moment of Waking and Resolve
   element: cryo
+  icon: UI_AvatarIcon_Freminet
   kit_levels:
     E:
       Frost DMG:
@@ -11071,6 +11125,7 @@ furina:
     effects: []
     name: '"Hear Me — Let Us Raise the Chalice of Love!"'
   element: hydro
+  icon: UI_AvatarIcon_Furina
   kit_levels:
     E:
       Gentilhomme Usher DMG:
@@ -11380,6 +11435,7 @@ gaming:
       value: 0.4
     name: To Tame All Beasts
   element: pyro
+  icon: UI_AvatarIcon_Gaming
   kit_levels:
     E:
       'Plunging Attack: Charmed Cloudstrider DMG':
@@ -11611,6 +11667,7 @@ ganyu:
     effects: []
     name: The Clement
   element: cryo
+  icon: UI_AvatarIcon_Ganyu
   kit_levels:
     E:
       Skill DMG:
@@ -11943,6 +12000,7 @@ gorou:
     effects: []
     name: 'Valiant Hound: Mountainous Fealty'
   element: geo
+  icon: UI_AvatarIcon_Gorou
   kit_levels:
     E:
       Geo DMG Bonus:
@@ -12188,6 +12246,7 @@ hu tao:
       value: 1.0
     name: Butterfly's Embrace
   element: pyro
+  icon: UI_AvatarIcon_Hutao
   kit_levels:
     E:
       Blood Blossom DMG:
@@ -12460,6 +12519,7 @@ iansan:
     effects: []
     name: Teachings of the Collective of Plenty
   element: electro
+  icon: UI_AvatarIcon_Iansan
   kit_levels:
     E:
       Skill DMG:
@@ -12696,6 +12756,7 @@ ifa:
     effects: []
     name: Oath on a Feathered Knot
   element: anemo
+  icon: UI_AvatarIcon_Ifa
   kit_levels:
     E:
       Tonicshot DMG:
@@ -12931,6 +12992,7 @@ illuga:
       value: 0.3
     name: Nightmare Orioles
   element: geo
+  icon: UI_AvatarIcon_Illuga
   kit_levels:
     E:
       DMG:
@@ -13203,6 +13265,7 @@ ineffa:
     effects: []
     name: A Dawning Morn for You
   element: electro
+  icon: UI_AvatarIcon_Ineffa
   kit_levels:
     E:
       Birgitta Discharge DMG:
@@ -13467,6 +13530,7 @@ jahoda:
       value: 0.4
     name: The Littlest Luck
   element: anemo
+  icon: UI_AvatarIcon_Jahoda
   kit_levels:
     E:
       Filled Treasure Flask DMG:
@@ -13712,7 +13776,11 @@ jean:
     name: When the West Wind Arises
   - desc: Within the Field created by Dandelion Breeze, all opponents have their Anemo
       RES decreased by 40%.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:anemo
+      value: 0.4
     name: Lands of Dandelion
   - desc: 'Increases the Level of Gale Blade by 3.
 
@@ -13724,6 +13792,7 @@ jean:
     effects: []
     name: Lion's Fang, Fair Protector of Mondstadt
   element: anemo
+  icon: UI_AvatarIcon_Qin
   kit_levels:
     E:
       Skill DMG:
@@ -13959,6 +14028,7 @@ kachina:
     effects: []
     name: This Time, I've Gotta Win
   element: geo
+  icon: UI_AvatarIcon_Kachina
   kit_levels:
     E:
       Turbo Twirly Independent DMG:
@@ -14200,6 +14270,7 @@ kaedehara kazuha:
     effects: []
     name: Crimson Momiji
   element: anemo
+  icon: UI_AvatarIcon_Kazuha
   kit_levels:
     E:
       Hold Skill DMG:
@@ -14460,6 +14531,7 @@ kaeya:
     effects: []
     name: Glacial Whirlwind
   element: cryo
+  icon: UI_AvatarIcon_Kaeya
   kit_levels:
     E:
       Skill DMG:
@@ -14679,6 +14751,7 @@ kamisato ayaka:
     effects: []
     name: Dance of Suigetsu
   element: cryo
+  icon: UI_AvatarIcon_Ayaka
   kit_levels:
     E:
       Skill DMG:
@@ -14886,6 +14959,7 @@ kamisato ayato:
     effects: []
     name: Boundless Origin
   element: hydro
+  icon: UI_AvatarIcon_Ayato
   kit_levels:
     E:
       Namisen DMG Bonus:
@@ -15194,6 +15268,7 @@ kaveh:
     effects: []
     name: Pairidaeza's Dreams
   element: dendro
+  icon: UI_AvatarIcon_Kaveh
   kit_levels:
     E:
       Skill DMG:
@@ -15449,6 +15524,7 @@ keqing:
       value: 0.06
     name: Tenacious Star
   element: electro
+  icon: UI_AvatarIcon_Keqing
   kit_levels:
     E:
       Lightning Stiletto DMG:
@@ -15766,6 +15842,7 @@ kinich:
     effects: []
     name: Auspicious Beast's Shape
   element: dendro
+  icon: UI_AvatarIcon_Kinich
   kit_levels:
     E:
       Loop Shot DMG:
@@ -16041,6 +16118,7 @@ kirara:
     effects: []
     name: Countless Sights to See
   element: dendro
+  icon: UI_AvatarIcon_Momoka
   kit_levels:
     E:
       Flipclaw Strike DMG:
@@ -16330,6 +16408,7 @@ klee:
       value: 0.1
     name: Blazing Delight
   element: pyro
+  icon: UI_AvatarIcon_Klee
   kit_levels:
     E:
       Jumpy Dumpty DMG:
@@ -16550,6 +16629,7 @@ kujou sara:
       value: 0.6
     name: Sin of Pride
   element: electro
+  icon: UI_AvatarIcon_Sara
   kit_levels:
     E:
       'Tengu Juurai: Ambush DMG':
@@ -16770,6 +16850,7 @@ kuki shinobu:
     effects: []
     name: To Ward Weakness
   element: electro
+  icon: UI_AvatarIcon_Shinobu
   kit_levels:
     E:
       Grass Ring of Sanctification DMG:
@@ -17005,6 +17086,7 @@ lan yan:
     effects: []
     name: '"Let Us Away on Sylphic Wing, the Silvered Ornaments to Ring"'
   element: anemo
+  icon: UI_AvatarIcon_Lanyan
   kit_levels:
     E:
       Feathermoon Ring DMG:
@@ -17328,6 +17410,7 @@ lauma:
     effects: []
     name: '"I Offer Blood and Tears to the Moonlight"'
   element: dendro
+  icon: UI_AvatarIcon_Lauma
   kit_levels:
     E:
       1-Hit Hold DMG:
@@ -17616,6 +17699,7 @@ layla:
     effects: []
     name: Radiant Soulfire
   element: cryo
+  icon: UI_AvatarIcon_Layla
   kit_levels:
     E:
       Base Shield DMG Absorption:
@@ -17866,6 +17950,7 @@ linnea:
     effects: []
     name: Golden Beagle's Dream
   element: geo
+  icon: UI_AvatarIcon_Linnea
   kit_levels:
     E:
       Lumi Heavy Overdrive Hammer DMG:
@@ -18083,6 +18168,7 @@ lisa:
     effects: []
     name: Pulsating Witch
   element: electro
+  icon: UI_AvatarIcon_Lisa
   kit_levels:
     E:
       DMG:
@@ -18372,6 +18458,7 @@ lohen:
     effects: []
     name: To Drown, to Sink, Unconscious — Supreme Joy
   element: cryo
+  icon: UI_AvatarIcon_Lohen
   kit_levels:
     E:
       1-Hit DMG:
@@ -18770,6 +18857,7 @@ lynette:
       value: 0.2
     name: Watchful Eye
   element: anemo
+  icon: UI_AvatarIcon_Linette
   kit_levels:
     E:
       Enigma Thrust DMG:
@@ -19008,7 +19096,11 @@ lyney:
     name: Prestidigitation
   - desc: After an opponent is hit by Lyney's Pyro Charged Attack, this opponent's
       Pyro RES will be decreased by 20% for 6s.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:pyro
+      value: 0.2
     name: Well-Versed, Well-Rehearsed
   - desc: 'Increases the Level of Wondrous Trick: Miracle Parade by 3.
 
@@ -19021,6 +19113,7 @@ lyney:
     effects: []
     name: Guarded Smile
   element: pyro
+  icon: UI_AvatarIcon_Liney
   kit_levels:
     E:
       Skill DMG:
@@ -19288,6 +19381,7 @@ manekin:
   beta: false
   constellations: []
   element: dendro
+  icon: UI_AvatarIcon_MannequinBoy
   kit_levels:
     E:
       Skill DMG:
@@ -19474,6 +19568,7 @@ manekina:
   beta: false
   constellations: []
   element: dendro
+  icon: UI_AvatarIcon_MannequinGirl
   kit_levels:
     E:
       Skill DMG:
@@ -19714,6 +19809,7 @@ mavuika:
     effects: []
     name: '"Humanity''s Name" Unfettered'
   element: pyro
+  icon: UI_AvatarIcon_Mavuika
   kit_levels:
     E:
       Flamestrider Charged Attack Cyclic DMG:
@@ -20139,6 +20235,7 @@ mika:
     effects: []
     name: Companion's Counsel
   element: cryo
+  icon: UI_AvatarIcon_Mika
   kit_levels:
     E:
       Flowfrost Arrow DMG:
@@ -20384,7 +20481,11 @@ mitya:
       ·Steady State: All nearby party members gain 123 Elemental Mastery;
 
       ·Overloaded: Your own active character gains 234 Elemental Mastery.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred
+      value: 0.2
     name: The Matter That Slumbers Beyond Inertness
   - desc: 'Increases the Level of the Elemental Skill {LINK#S11362}Principle: Variable
       Detection{/LINK} by 3.
@@ -20413,6 +20514,7 @@ mitya:
     effects: []
     name: Elemental Transition at the Gate of Reason
   element: electro
+  icon: UI_AvatarIcon_Mitya
   kit_levels:
     E:
       Hold Skill DMG:
@@ -20745,6 +20847,7 @@ mona:
     effects: []
     name: Rhetorics of Calamitas
   element: hydro
+  icon: UI_AvatarIcon_Mona
   kit_levels:
     E:
       Explosion DMG:
@@ -20956,6 +21059,7 @@ mualani:
     effects: []
     name: Spirit of the Springs' People
   element: hydro
+  icon: UI_AvatarIcon_Mualani
   kit_levels:
     E:
       Sharky's Bite Base DMG:
@@ -21214,6 +21318,7 @@ nahida:
     effects: []
     name: The Fruit of Reason's Culmination
   element: dendro
+  icon: UI_AvatarIcon_Nahida
   kit_levels:
     E:
       DMG:
@@ -21453,7 +21558,11 @@ navia:
     name: Businesswoman's Broad Vision
   - desc: When As the Sunlit Sky's Singing Salute hits an opponent, that opponent's
       Geo RES will be decreased by 20% for 8s.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:geo
+      value: 0.2
     name: The Oathsworn Never Capitulate
   - desc: 'Increases the Level of As the Sunlit Sky''s Singing Salute by 3.
 
@@ -21467,6 +21576,7 @@ navia:
     effects: []
     name: The Flexible Finesse of the Spina's President
   element: geo
+  icon: UI_AvatarIcon_Navia
   kit_levels:
     E:
       Rosula Shardshot Base DMG:
@@ -21717,7 +21827,11 @@ nefer:
       have their Dendro RES decreased by 20%. When Nefer exits the Shadow Dance state
       or after she strays a certain distance away from the opponents, this effect
       will be removed after 4.5s.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:dendro
+      value: 0.2
     name: Delusion Ensnares Reason
   - desc: 'Increases the Level of {LINK#S11225}Sacred Vow: True Eye''s Phantasm{/LINK}
       by 3.
@@ -21739,6 +21853,7 @@ nefer:
     effects: []
     name: Victory Flows from the Turning of Tides
   element: dendro
+  icon: UI_AvatarIcon_Nefer
   kit_levels:
     E:
       Phantasm Performance 1-Hit DMG (Nefer):
@@ -22103,6 +22218,7 @@ neuvillette:
     effects: []
     name: Wrathful Recompense
   element: hydro
+  icon: UI_AvatarIcon_Neuvillette
   kit_levels:
     E:
       Skill DMG:
@@ -22373,6 +22489,7 @@ nicole:
     effects: []
     name: '"This Is the Path, Walk It Without Delay"'
   element: pyro
+  icon: UI_AvatarIcon_Nicole
   kit_levels:
     E:
       Shield DMG Absorption:
@@ -22599,7 +22716,15 @@ nilou:
       decreased by 35% for 10s.
 
       You must first unlock the Ascension Talent "Court of Dancing Petals."'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:hydro
+      value: 0.35
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:dendro
+      value: 0.35
     name: The Starry Skies Their Flowers Rain
   - desc: 'Increases the Level of Dance of Abzendegi: Distant Dreams, Listening Spring
       by 3.
@@ -22625,6 +22750,7 @@ nilou:
     effects: []
     name: Frostbreaker's Melody
   element: hydro
+  icon: UI_AvatarIcon_Nilou
   kit_levels:
     E:
       Luminous Illusion/Water Wheel DMG:
@@ -22890,6 +23016,7 @@ ningguang:
     effects: []
     name: Grandeur Be the Seven Stars
   element: geo
+  icon: UI_AvatarIcon_Ningguang
   kit_levels:
     E:
       Skill DMG:
@@ -23058,6 +23185,7 @@ noelle:
     effects: []
     name: Must Be Spotless
   element: geo
+  icon: UI_AvatarIcon_Noel
   kit_levels:
     E:
       DMG Absorption:
@@ -23354,6 +23482,7 @@ odette:
     effects: []
     name: '"Put Out My Hand, and Touched the Face of the Divine"'
   element: cryo
+  icon: UI_AvatarIcon_Odette
   kit_levels:
     E:
       '"Plume" Dance Move DMG':
@@ -23727,6 +23856,7 @@ ororon:
       value: 0.1
     name: Ode to Deep Springs
   element: electro
+  icon: UI_AvatarIcon_Olorun
   kit_levels:
     E:
       Spirit Orb DMG:
@@ -23974,6 +24104,7 @@ pingmo:
       value: 1.0
     name: Sun and Moon Keeping Watch Over Past and Present
   element: hydro
+  icon: UI_AvatarIcon_Pingmo
   kit_levels:
     E:
       Normal/Charged/Plunging Attack DMG Bonus:
@@ -24305,6 +24436,7 @@ prune:
     effects: []
     name: And That's the Story! Share It With Your Friends!
   element: anemo
+  icon: UI_AvatarIcon_Prune
   kit_levels:
     E:
       Clang Clang! Witch-tribution Comes! DMG:
@@ -24546,6 +24678,7 @@ qingping:
     effects: []
     name: Facts and Fabrications
   element: cryo
+  icon: UI_AvatarIcon_Qingping
   kit_levels:
     E:
       Blackstone DMG Bonus:
@@ -24771,7 +24904,11 @@ qiqi:
     name: Ascendant Praise
   - desc: Targets marked by the Fortune-Preserving Talisman have their ATK decreased
       by 20%.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred
+      value: 0.2
     name: Divine Suppression
   - desc: 'Increases the Level of Adeptus Art: Herald of Frost by 3.
 
@@ -24785,6 +24922,7 @@ qiqi:
     effects: []
     name: Rite of Resurrection
   element: cryo
+  icon: UI_AvatarIcon_Qiqi
   kit_levels:
     E:
       Herald of Frost Coordinated Attack DMG:
@@ -25087,6 +25225,7 @@ raiden shogun:
     effects: []
     name: Wishbearer
   element: electro
+  icon: UI_AvatarIcon_Shougun
   kit_levels:
     E:
       Coordinated ATK DMG:
@@ -25471,6 +25610,7 @@ razor:
     effects: []
     name: Lupus Fulguris
   element: electro
+  icon: UI_AvatarIcon_Razor
   kit_levels:
     E:
       Hold Skill DMG:
@@ -25743,6 +25883,7 @@ rosaria:
       value: 0.2
     name: Divine Retribution
   element: cryo
+  icon: UI_AvatarIcon_Rosaria
   kit_levels:
     E:
       Skill DMG:
@@ -25992,6 +26133,7 @@ sandrone:
     effects: []
     name: Narcissus Wakes, Her Eyes Upon the Dawn
   element: cryo
+  icon: UI_AvatarIcon_MarionetteNew
   kit_levels:
     E:
       Prism Shot DMG:
@@ -26350,6 +26492,7 @@ sangonomiya kokomi:
       value: 0.4
     name: Sango Isshin
   element: hydro
+  icon: UI_AvatarIcon_Kokomi
   kit_levels:
     E:
       Ripple DMG:
@@ -26598,6 +26741,7 @@ sayu:
     effects: []
     name: Sleep O'Clock
   element: anemo
+  icon: UI_AvatarIcon_Sayu
   kit_levels:
     E:
       Fuufuu Whirlwind Kick DMG:
@@ -26914,6 +27058,7 @@ sethos:
     effects: []
     name: Pylon of the Sojourning Sun Temple
   element: electro
+  icon: UI_AvatarIcon_Sethos
   kit_levels:
     E:
       Skill DMG:
@@ -27116,6 +27261,7 @@ shenhe:
     effects: []
     name: Mystical Abandon
   element: cryo
+  icon: UI_AvatarIcon_Shenhe
   kit_levels:
     E:
       DMG Bonus:
@@ -27387,6 +27533,7 @@ shikanoin heizou:
       value: 0.32
     name: Curious Casefiles
   element: anemo
+  icon: UI_AvatarIcon_Heizo
   kit_levels:
     E:
       Conviction DMG Bonus:
@@ -27643,7 +27790,11 @@ sigewinne:
       Additionally, after Rebound Hydrotherapy''s Bolstering Bubblebalm or Super Saturated
       Syringing hits an opponent, that opponent''s Hydro RES will be decreased by
       35% for 8s.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:hydro
+      value: 0.35
     name: '"Can the Most Merciful of Spirits Defeat Its Foes?"'
   - desc: 'Increases the Level of Rebound Hydrotherapy by 3.
 
@@ -27665,6 +27816,7 @@ sigewinne:
     effects: []
     name: '"Can the Most Radiant of Spirits Pray For Me?"'
   element: hydro
+  icon: UI_AvatarIcon_Sigewinne
   kit_levels:
     E:
       Bolstering Bubblebalm DMG:
@@ -27914,6 +28066,7 @@ skirk:
     effects: []
     name: To the Source
   element: cryo
+  icon: UI_AvatarIcon_SkirkNew
   kit_levels:
     E:
       1-Hit DMG:
@@ -28301,6 +28454,7 @@ sucrose:
     effects: []
     name: Chaotic Entropy
   element: anemo
+  icon: UI_AvatarIcon_Sucrose
   kit_levels:
     E:
       Skill DMG:
@@ -28534,6 +28688,7 @@ tartaglia:
     effects: []
     name: 'Havoc: Annihilation'
   element: hydro
+  icon: UI_AvatarIcon_Tartaglia
   kit_levels:
     E:
       1-Hit DMG:
@@ -28934,6 +29089,7 @@ thoma:
     effects: []
     name: Burning Heart
   element: pyro
+  icon: UI_AvatarIcon_Tohma
   kit_levels:
     E:
       Max Shield DMG Absorption:
@@ -29208,6 +29364,7 @@ tighnari:
     effects: []
     name: Karma Adjudged From the Leaden Fruit
   element: dendro
+  icon: UI_AvatarIcon_Tighnari
   kit_levels:
     E:
       Skill DMG:
@@ -29412,6 +29569,7 @@ traveler:
   beta: false
   constellations: []
   element: none
+  icon: UI_AvatarIcon_PlayerGirl
   kit_levels: {}
   kit_text: ''
   name: Traveler
@@ -29483,6 +29641,7 @@ valeriy:
       value: 1.0
     name: The Strength to Breach Enemy Lines
   element: electro
+  icon: UI_AvatarIcon_Valeriy
   kit_levels:
     E:
       Shield DMG Absorption:
@@ -29793,6 +29952,7 @@ varesa:
     effects: []
     name: A Hero of Justice's Triumph
   element: electro
+  icon: UI_AvatarIcon_Varesa
   kit_levels:
     E:
       Fiery Passion Rush DMG:
@@ -30175,6 +30335,7 @@ varka:
     effects: []
     name: '"Beloved Mondstadt, Steadfast You Shall Shine"'
   element: anemo
+  icon: UI_AvatarIcon_Varka
   kit_levels:
     E:
       Azure Devour DMG:
@@ -30571,9 +30732,18 @@ venti:
 
       If an Elemental Absorption occurred, then their RES towards the corresponding
       Element is also decreased by 20%.'
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:anemo
+      value: 0.2
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred
+      value: 0.2
     name: Storm of Defiance
   element: anemo
+  icon: UI_AvatarIcon_Venti
   kit_levels:
     E:
       DMG:
@@ -30858,6 +31028,7 @@ vesna:
     effects: []
     name: Unwavering Ardor
   element: anemo
+  icon: UI_AvatarIcon_Vesna
   kit_levels:
     E:
       Skill DMG:
@@ -31308,6 +31479,7 @@ vodyanitsa:
     effects: []
     name: Neverending Song of Revelry
   element: hydro
+  icon: UI_AvatarIcon_Vodyanitsa
   kit_levels:
     E:
       Horn of Spring's Call DMG:
@@ -31579,6 +31751,7 @@ wanderer:
     effects: []
     name: 'Shugen: The Curtains'' Melancholic Sway'
   element: anemo
+  icon: UI_AvatarIcon_Wanderer
   kit_levels:
     E:
       'Kuugo: Fushoudan DMG':
@@ -31853,6 +32026,7 @@ wriothesley:
     effects: []
     name: Esteem for the Innocent
   element: cryo
+  icon: UI_AvatarIcon_Wriothesley
   kit_levels:
     E:
       Enhanced Repelling Fist DMG:
@@ -32084,7 +32258,11 @@ xiangling:
   constellations:
   - desc: Opponents hit by Guoba's attacks have their Pyro RES reduced by 15% for
       6s.
-    effects: []
+    effects:
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:pyro
+      value: 0.15
     name: Crispy Outside, Tender Inside
   - desc: The last attack in a Normal Attack sequence applies the Implode status onto
       the opponent for 2s. An explosion will occur once this duration ends, dealing
@@ -32111,6 +32289,7 @@ xiangling:
       value: 0.15
     name: Condensed Pyronado
   element: pyro
+  icon: UI_AvatarIcon_Xiangling
   kit_levels:
     E:
       Flame DMG:
@@ -32389,6 +32568,7 @@ xianyun:
     effects: []
     name: They Call Her Cloud Retainer
   element: anemo
+  icon: UI_AvatarIcon_Liuyun
   kit_levels:
     E:
       Driftcloud Wave DMG:
@@ -32644,6 +32824,7 @@ xiao:
     effects: []
     name: 'Conqueror of Evil: Guardian Yaksha'
   element: anemo
+  icon: UI_AvatarIcon_Xiao
   kit_levels:
     E:
       Skill DMG:
@@ -32942,6 +33123,7 @@ xilonen:
     effects: []
     name: Imperishable Night Carnival
   element: geo
+  icon: UI_AvatarIcon_Xilonen
   kit_levels:
     E:
       Rush DMG:
@@ -33236,6 +33418,7 @@ xingqiu:
     effects: []
     name: Hence, Call Them My Own Verses
   element: hydro
+  icon: UI_AvatarIcon_Xingqiu
   kit_levels:
     E:
       Skill DMG:
@@ -33459,6 +33642,7 @@ xinyan:
     effects: []
     name: Rockin' in a Flaming World
   element: pyro
+  icon: UI_AvatarIcon_Xinyan
   kit_levels:
     E:
       Shield Level 1 DMG Absorption:
@@ -33722,6 +33906,7 @@ yae miko:
     effects: []
     name: 'Forbidden Art: Daisesshou'
   element: electro
+  icon: UI_AvatarIcon_Yae
   kit_levels:
     E:
       'Sesshou Sakura DMG: Level 1':
@@ -33982,6 +34167,7 @@ yanfei:
     effects: []
     name: Extra Clause
   element: pyro
+  icon: UI_AvatarIcon_Feiyan
   kit_levels:
     E:
       Skill DMG:
@@ -34207,6 +34393,7 @@ yaoyao:
     effects: []
     name: Beneficent
   element: dendro
+  icon: UI_AvatarIcon_Yaoyao
   kit_levels:
     E:
       White Jade Radish DMG:
@@ -34435,6 +34622,7 @@ yelan:
     effects: []
     name: Winner Takes All
   element: hydro
+  icon: UI_AvatarIcon_Yelan
   kit_levels:
     E:
       Skill DMG:
@@ -34674,6 +34862,7 @@ yoimiya:
     effects: []
     name: Naganohara Meteor Swarm
   element: pyro
+  icon: UI_AvatarIcon_Yoimiya
   kit_levels:
     E:
       Blazing Arrow DMG:
@@ -34922,6 +35111,7 @@ yumemizuki mizuki:
       value: 0.1
     name: The Heart Lingers Long
   element: anemo
+  icon: UI_AvatarIcon_Mizuki
   kit_levels:
     E:
       Continuous Attack DMG:
@@ -35195,6 +35385,7 @@ yun jin:
     effects: []
     name: Decorous Harmony
   element: geo
+  icon: UI_AvatarIcon_Yunjin
   kit_levels:
     E:
       Charge Level 1 DMG:
@@ -35476,6 +35667,7 @@ zhongli:
     effects: []
     name: Chrysos, Bounty of Dominator
   element: geo
+  icon: UI_AvatarIcon_Zhongli
   kit_levels:
     E:
       Hold DMG:
@@ -35783,6 +35975,7 @@ zibai:
     effects: []
     name: The World, A Journey in Passing
   element: geo
+  icon: UI_AvatarIcon_Zibai
   kit_levels:
     E:
       Lunar Phase Shift 1-Hit DMG:

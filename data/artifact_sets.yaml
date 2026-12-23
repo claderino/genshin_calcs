@@ -8,6 +8,7 @@ a day carved from rising winds:
     - note: 'text: stat buff'
       stat: atk%
       value: 0.25
+  icon: UI_RelicIcon_15044_4
   name: A Day Carved From Rising Winds
   text:
     '2': ATK +18%.
@@ -19,6 +20,7 @@ a day carved from rising winds:
       effect can be triggered even when the character is off-field.'
 adventurer:
   beta: false
+  icon: UI_RelicIcon_10010_4
   name: Adventurer
   text:
     '2': Max HP increased by 1,000.
@@ -29,6 +31,7 @@ archaic petra:
     '2':
     - stat: geo_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15014_4
   name: Archaic Petra
   text:
     '2': Gain a 15% Geo DMG Bonus.
@@ -46,6 +49,7 @@ aubade of morningstar and moon:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.2
+  icon: UI_RelicIcon_15043_4
   name: Aubade of Morningstar and Moon
   text:
     '2': Increases Elemental Mastery by 80.
@@ -59,6 +63,7 @@ berserker:
     '2':
     - stat: cr
       value: 0.12
+  icon: UI_RelicIcon_10005_4
   name: Berserker
   text:
     '2': CRIT Rate +12%
@@ -73,6 +78,7 @@ blizzard strayer:
     - note: 'text: stat buff'
       stat: cr
       value: 0.2
+  icon: UI_RelicIcon_14001_4
   name: Blizzard Strayer
   text:
     '2': Cryo DMG Bonus +15%
@@ -89,6 +95,7 @@ bloodstained chivalry:
     - note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.5
+  icon: UI_RelicIcon_15008_4
   name: Bloodstained Chivalry
   text:
     '2': Physical DMG +25%
@@ -100,6 +107,7 @@ brave heart:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_10002_4
   name: Brave Heart
   text:
     '2': ATK +18%.
@@ -110,6 +118,7 @@ celestial gift:
     '2':
     - stat: er
       value: 0.2
+  icon: UI_RelicIcon_15045_4
   name: Celestial Gift
   text:
     '2': Energy Recharge +20%.
@@ -146,6 +155,7 @@ crimson witch of flames:
     - note: 'text: reaction DMG'
       stat: melt_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15006_4
   name: Crimson Witch of Flames
   text:
     '2': Pyro DMG Bonus +15%
@@ -158,6 +168,12 @@ deepwood memories:
     '2':
     - stat: dendro_dmg%
       value: 0.15
+    '4':
+    - note: 'text: RES shred'
+      scope: enemy
+      stat: enemy_res_shred:dendro
+      value: 0.3
+  icon: UI_RelicIcon_15025_4
   name: Deepwood Memories
   text:
     '2': Dendro DMG Bonus +15%.
@@ -170,6 +186,7 @@ defender's will:
     '2':
     - stat: def%
       value: 0.3
+  icon: UI_RelicIcon_10003_4
   name: Defender's Will
   text:
     '2': DEF +30%
@@ -181,6 +198,7 @@ desert pavilion chronicle:
     '2':
     - stat: anemo_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15027_4
   name: Desert Pavilion Chronicle
   text:
     '2': Anemo DMG Bonus +15%
@@ -197,6 +215,7 @@ disenchantment in deep shadow:
     - note: 'text: stat buff'
       stat: cr
       value: 0.16
+  icon: UI_RelicIcon_15046_4
   name: Disenchantment in Deep Shadow
   text:
     '2': ATK +18%.
@@ -213,6 +232,7 @@ echoes of an offering:
     - note: 'text: typed DMG'
       stat: na_dmg%
       value: 0.7
+  icon: UI_RelicIcon_15024_4
   name: Echoes of an Offering
   text:
     '2': ATK +18%.
@@ -234,6 +254,7 @@ emblem of severed fate:
     - note: 'text: typed DMG'
       stat: burst_dmg%
       value: 0.25
+  icon: UI_RelicIcon_15020_4
   name: Emblem of Severed Fate
   text:
     '2': Energy Recharge +20%
@@ -249,6 +270,7 @@ empyrean sojourn:
     - note: 'text: typed DMG'
       stat: burst_dmg%
       value: 0.25
+  icon: UI_RelicIcon_15050_4
   name: Empyrean Sojourn
   text:
     '2': Energy Recharge +20%.
@@ -269,6 +291,7 @@ epochal advent:
     - note: 'text: DMG bonus'
       stat: cryo_dmg%
       value: 0.2
+  icon: UI_RelicIcon_15049_4
   name: Epochal Advent
   text:
     '2': ATK +18%.
@@ -292,6 +315,7 @@ finale of the deep galleries:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.6
+  icon: UI_RelicIcon_15040_4
   name: Finale of the Deep Galleries
   text:
     '2': Cryo DMG Bonus +15%
@@ -311,6 +335,7 @@ flower of paradise lost:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.1
+  icon: UI_RelicIcon_15028_4
   name: Flower of Paradise Lost
   text:
     '2': Increases Elemental Mastery by 80.
@@ -327,6 +352,7 @@ fragment of harmonic whimsy:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15035_4
   name: Fragment of Harmonic Whimsy
   text:
     '2': ATK +18%.
@@ -339,6 +365,7 @@ gambler:
     - note: 'text: typed DMG'
       stat: skill_dmg%
       value: 0.2
+  icon: UI_RelicIcon_10008_4
   name: Gambler
   text:
     '2': Increases Elemental Skill DMG by 20%.
@@ -354,6 +381,7 @@ gilded dreams:
     - note: 'text: stat buff'
       stat: atk%
       value: 0.14
+  icon: UI_RelicIcon_15026_4
   name: Gilded Dreams
   text:
     '2': Increases Elemental Mastery by 80.
@@ -380,6 +408,7 @@ glacier and snowfield:
     - note: 'text: reaction DMG'
       stat: melt_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15004_4
   name: Glacier and Snowfield
   text:
     '2': Cryo DMG Bonus +15%
@@ -391,6 +420,7 @@ gladiator's finale:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15001_4
   name: Gladiator's Finale
   text:
     '2': ATK +18%.
@@ -407,6 +437,7 @@ golden troupe:
     - note: 'text: typed DMG'
       stat: skill_dmg%
       value: 0.25
+  icon: UI_RelicIcon_15032_4
   name: Golden Troupe
   text:
     '2': Increases Elemental Skill DMG by 20%.
@@ -426,6 +457,7 @@ heart of depth:
     - note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.3
+  icon: UI_RelicIcon_15016_4
   name: Heart of Depth
   text:
     '2': Hydro DMG Bonus +15%
@@ -437,6 +469,7 @@ heart of the furnace:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15048_4
   name: Heart of the Furnace
   text:
     '2': ATK +18%.
@@ -455,6 +488,7 @@ husk of opulent dreams:
     - note: 'text: DMG bonus'
       stat: geo_dmg%
       value: 0.06
+  icon: UI_RelicIcon_15021_4
   name: Husk of Opulent Dreams
   text:
     '2': DEF +30%
@@ -470,6 +504,7 @@ instructor:
     '2':
     - stat: em
       value: 80.0
+  icon: UI_RelicIcon_10007_4
   name: Instructor
   text:
     '2': Increases Elemental Mastery by 80.
@@ -477,6 +512,7 @@ instructor:
       Mastery by 120 for 8s.
 lavawalker:
   beta: false
+  icon: UI_RelicIcon_14003_4
   name: Lavawalker
   text:
     '2': Pyro RES increased by 40%.
@@ -488,6 +524,7 @@ long night's oath:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.25
+  icon: UI_RelicIcon_15039_4
   name: Long Night's Oath
   text:
     '2': Plunging Attack DMG increased by 25%.
@@ -498,6 +535,7 @@ long night's oath:
       DMG for 6s. Max 5 stacks. Each stack''s duration is counted independently.'
 lucky dog:
   beta: false
+  icon: UI_RelicIcon_10011_4
   name: Lucky Dog
   text:
     '2': DEF increased by 100.
@@ -508,6 +546,7 @@ maiden beloved:
     '2':
     - stat: healing%
       value: 0.15
+  icon: UI_RelicIcon_14004_4
   name: Maiden Beloved
   text:
     '2': Character Healing Effectiveness +15%
@@ -526,6 +565,7 @@ marechaussee hunter:
       stat: cr
       uptime: 1.0
       value: 0.36
+  icon: UI_RelicIcon_15031_4
   name: Marechaussee Hunter
   text:
     '2': Normal and Charged Attack DMG +15%
@@ -541,6 +581,7 @@ martial artist:
     - note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.25
+  icon: UI_RelicIcon_10006_4
   name: Martial Artist
   text:
     '2': Normal and Charged Attack DMG +15%
@@ -556,6 +597,7 @@ night of the sky's unveiling:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.1
+  icon: UI_RelicIcon_15041_4
   name: Night of the Sky's Unveiling
   text:
     '2': Increases Elemental Mastery by 80.
@@ -575,6 +617,7 @@ nighttime whispers in the echoing woods:
     - note: 'text: DMG bonus'
       stat: geo_dmg%
       value: 0.2
+  icon: UI_RelicIcon_15034_4
   name: Nighttime Whispers in the Echoing Woods
   text:
     '2': ATK +18%.
@@ -594,6 +637,7 @@ noblesse oblige:
       stat: atk%
       uptime: 0.6
       value: 0.2
+  icon: UI_RelicIcon_15007_4
   name: Noblesse Oblige
   text:
     '2': Elemental Burst DMG +20%
@@ -605,6 +649,7 @@ nymph's dream:
     '2':
     - stat: hydro_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15029_4
   name: Nymph's Dream
   text:
     '2': Hydro DMG Bonus +15%
@@ -621,6 +666,7 @@ obsidian codex:
     - note: 'text: stat buff'
       stat: cr
       value: 0.4
+  icon: UI_RelicIcon_15038_4
   name: Obsidian Codex
   text:
     '2': While the equipping character is in Nightsoul's Blessing and is on the field,
@@ -633,6 +679,7 @@ ocean-hued clam:
     '2':
     - stat: healing%
       value: 0.15
+  icon: UI_RelicIcon_15022_4
   name: Ocean-Hued Clam
   text:
     '2': Healing Bonus +15%.
@@ -657,6 +704,7 @@ pale flame:
     - note: 'text: stat buff'
       stat: atk%
       value: 0.09
+  icon: UI_RelicIcon_15018_4
   name: Pale Flame
   text:
     '2': Physical DMG is increased by 25%.
@@ -678,26 +726,31 @@ paradise lost:
   text: '4pc: Bloom/Hyperbloom/Burgeon DMG +25% per stack, max 4 stacks.'
 prayers for destiny:
   beta: false
+  icon: UI_RelicIcon_15010_3
   name: Prayers for Destiny
   text:
     '1': Affected by Hydro for 40% less time.
 prayers for illumination:
   beta: false
+  icon: UI_RelicIcon_15009_3
   name: Prayers for Illumination
   text:
     '1': Affected by Pyro for 40% less time.
 prayers for wisdom:
   beta: false
+  icon: UI_RelicIcon_15011_3
   name: Prayers for Wisdom
   text:
     '1': Affected by Electro for 40% less time.
 prayers to springtime:
   beta: false
+  icon: UI_RelicIcon_15013_3
   name: Prayers to Springtime
   text:
     '1': Affected by Cryo for 40% less time.
 prayers to the firmament:
   beta: false
+  icon: UI_RelicIcon_15012_3
   name: Prayers to the Firmament
   text:
     '1': Affected by Anemo for 40% less time.
@@ -707,12 +760,14 @@ resolution of sojourner:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_10001_4
   name: Resolution of Sojourner
   text:
     '2': ATK +18%.
     '4': Increases Charged Attack CRIT Rate by 30%.
 retracing bolide:
   beta: false
+  icon: UI_RelicIcon_15015_4
   name: Retracing Bolide
   text:
     '2': Increases Shield Strength by 35%.
@@ -724,6 +779,7 @@ scarlet proof:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15047_4
   name: Scarlet Proof
   text:
     '2': ATK +18%.
@@ -735,6 +791,7 @@ scholar:
     '2':
     - stat: er
       value: 0.2
+  icon: UI_RelicIcon_10012_4
   name: Scholar
   text:
     '2': Energy Recharge +20%
@@ -742,6 +799,7 @@ scholar:
       have a bow or a catalyst equipped. Can only occur once every 3s.
 scroll of the hero of cinder city:
   beta: false
+  icon: UI_RelicIcon_15037_4
   name: Scroll of the Hero of Cinder City
   text:
     '2': When a nearby party member triggers a Nightsoul Burst, the equipping character
@@ -764,6 +822,7 @@ shimenawa's reminiscence:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.5
+  icon: UI_RelicIcon_15019_4
   name: Shimenawa's Reminiscence
   text:
     '2': ATK +18%.
@@ -780,6 +839,7 @@ silken moon's serenade:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.1
+  icon: UI_RelicIcon_15042_4
   name: Silken Moon's Serenade
   text:
     '2': Energy Recharge +20%.
@@ -795,6 +855,7 @@ song of days past:
     '2':
     - stat: healing%
       value: 0.15
+  icon: UI_RelicIcon_15033_4
   name: Song of Days Past
   text:
     '2': Healing Bonus +15%.
@@ -819,6 +880,7 @@ tenacity of the millelith:
     - note: 'text: stat buff'
       stat: shield%
       value: 0.3
+  icon: UI_RelicIcon_15017_4
   name: Tenacity of the Millelith
   text:
     '2': HP +20%
@@ -832,6 +894,7 @@ the exile:
     '2':
     - stat: er
       value: 0.2
+  icon: UI_RelicIcon_10009_4
   name: The Exile
   text:
     '2': Energy Recharge +20%
@@ -843,6 +906,7 @@ thundering fury:
     '2':
     - stat: electro_dmg%
       value: 0.15
+  icon: UI_RelicIcon_15005_4
   name: Thundering Fury
   text:
     '2': Electro DMG Bonus +15%
@@ -864,12 +928,14 @@ thundersoother:
       value: 0.4
     - stat: superconduct_dmg%
       value: 0.4
+  icon: UI_RelicIcon_14002_4
   name: Thundersoother
   text:
     '2': Electro RES increased by 40%.
     '4': Increases DMG against opponents affected by Electro by 35%.
 tiny miracle:
   beta: false
+  icon: UI_RelicIcon_10004_4
   name: Tiny Miracle
   text:
     '2': All Elemental RES increased by 20%.
@@ -877,6 +943,7 @@ tiny miracle:
       Can only occur once every 10s.
 traveling doctor:
   beta: false
+  icon: UI_RelicIcon_10013_4
   name: Traveling Doctor
   text:
     '2': Increases incoming healing by 20%.
@@ -887,6 +954,7 @@ unfinished reverie:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15036_4
   name: Unfinished Reverie
   text:
     '2': ATK +18%.
@@ -901,6 +969,7 @@ vermillion hereafter:
     '2':
     - stat: atk%
       value: 0.18
+  icon: UI_RelicIcon_15023_4
   name: Vermillion Hereafter
   text:
     '2': ATK +18%.
@@ -926,6 +995,7 @@ viridescent venerer:
       scope: enemy
       stat: enemy_res_shred:cryo
       value: 0.4
+  icon: UI_RelicIcon_15002_4
   name: Viridescent Venerer
   text:
     '2': Anemo DMG Bonus +15%
@@ -944,6 +1014,7 @@ vourukasha's glow:
     - note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.8
+  icon: UI_RelicIcon_15030_4
   name: Vourukasha's Glow
   text:
     '2': HP +20%
@@ -962,6 +1033,7 @@ wanderer's troupe:
     - note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.35
+  icon: UI_RelicIcon_15003_4
   name: Wanderer's Troupe
   text:
     '2': Increases Elemental Mastery by 80.

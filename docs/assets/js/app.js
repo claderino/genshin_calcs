@@ -11,6 +11,13 @@
   const num = (x) => Math.round(x).toLocaleString("en-US");
   const el = (id) => document.getElementById(id);
 
+  // nanoka static assets (CORS-enabled) for character/weapon/artifact icons
+  const NANOKA_ASSETS = "https://static.nanoka.cc/assets/gi/";
+  const iconUrl = (icon) => (icon ? `${NANOKA_ASSETS}${icon}.webp` : "");
+  const avatarHtml = (icon, letter, cls) =>
+    `<span class="${cls}">${icon ? `<img src="${iconUrl(icon)}" crossorigin="anonymous" alt="" loading="lazy" onerror="this.remove()">` : ""}${esc(letter)}</span>`;
+  const dumpYaml = (y) => (globalThis.jsYaml ? globalThis.jsYaml.dump(y) : JSON.stringify(y, null, 2));
+
   // ---------- state helpers ----------
   function setPath(path, value) {
     const keys = path.split(".");
@@ -142,7 +149,7 @@
     return `
     <div class="char-card" style="--elem:${color}">
       <div class="char-head">
-        <span class="dot"></span>
+        ${avatarHtml(ce && ce.icon, (c.name || "?")[0] || "?", "avatar")}
         <input class="name" data-path="characters.${i}.name" list="charlist" value="${esc(c.name)}" placeholder="character name">
         <label class="f" style="max-width:86px">constellation
           <select data-path="characters.${i}.constellation">${[0,1,2,3,4,5,6].map((n) => `<option value="${n}" ${Number(c.constellation) === n ? "selected" : ""}>C${n}</option>`).join("")}</select>
@@ -155,13 +162,13 @@
         ${custom}
         <fieldset class="full"><legend>Weapon</legend>
           <div class="row">
-            <label class="f">weapon<input data-path="characters.${i}.weapon.name" list="weaponlist" value="${esc(c.weapon.name)}" placeholder="weapon name"></label>
+            <label class="f iconfield">${(() => { const w = db.weapons[String(c.weapon.name).toLowerCase()]; return w && w.icon ? `<img class="mini-icon" src="${iconUrl(w.icon)}" crossorigin="anonymous" alt="" onerror="this.remove()">` : ""; })()}<input data-path="characters.${i}.weapon.name" list="weaponlist" value="${esc(c.weapon.name)}" placeholder="weapon name"></label>
             <label class="f" style="max-width:90px">refine<input data-path="characters.${i}.weapon.refine" type="number" min="1" max="5" value="${c.weapon.refine}"></label>
           </div>
         </fieldset>
         <fieldset class="full"><legend>Artifacts</legend>
           <div class="row">
-            <label class="f">set (all 5 pieces)<input data-path="characters.${i}.artifacts.set" list="setlist" value="${esc(c.artifacts.set)}" placeholder="set name"></label>
+            <label class="f iconfield">${(() => { const s = db.sets[String(c.artifacts.set).toLowerCase()]; return s && s.icon ? `<img class="mini-icon" src="${iconUrl(s.icon)}" crossorigin="anonymous" alt="" onerror="this.remove()">` : ""; })()}<input data-path="characters.${i}.artifacts.set" list="setlist" value="${esc(c.artifacts.set)}" placeholder="set name"></label>
             <label class="f" style="flex-direction:row;align-items:center;gap:6px"><input data-path="characters.${i}.artifacts.kqm_standard" type="checkbox" ${c.artifacts.kqm_standard ? "checked" : ""} style="width:auto"> KQM-standard substats</label>
           </div>
           <div class="mains-grid" style="margin-top:8px">${mainsHtml(c, i)}</div>
@@ -204,7 +211,7 @@
   }
 
   function syncYaml() {
-    el("gc-yaml").value = globalThis.jsYaml.dump(F.formStateToYaml(state, DB()));
+    el("gc-yaml").value = dumpYaml(F.formStateToYaml(state, DB()));
   }
 
   // ---------- results rendering ----------
@@ -228,7 +235,7 @@
         return `<tr><td>${esc(a.name)}</td><td>${a.time.toFixed(2)}s</td><td><b>${num(a.damage)}</b></td><td>${hits}</td></tr>`;
       }).join("");
       h += `<details class="result-char" style="--elem:${color}" open>
-        <summary><span class="dot"></span><span class="cname">${esc(c.character)}</span>
+        <summary>${avatarHtml((DB().characters[String(c.character).toLowerCase()] || {}).icon, c.character[0] || "?", "avatar sm")}<span class="cname">${esc(c.character)}</span>
           <span class="meta">${esc(c.element)} · ${esc(charDef ? charDef.weapon.name : "")} · rotation ${c.rotation_time.toFixed(1)}s · dmg/rot ${num(c.rotation_damage)}</span>
           <span class="dps">${num(c.dps)} DPS</span></summary>
         <div class="result-body"><div class="chips">${chips}</div>${dmgChips ? `<div class="chips">${dmgChips}</div>` : ""}
@@ -293,7 +300,7 @@
       const sets = setsLine(def), mains = mainsLine(def);
       const rot = teamRot ? "" : rotLine(def, c);
       return `<div class="rep-char" style="--elem:${color}">
-        <div class="rep-avatar">${esc(c.character[0] || "?")}</div>
+        <div class="rep-avatar">${(DB().characters[String(c.character).toLowerCase()] || {}).icon ? `<img src="${iconUrl((DB().characters[String(c.character).toLowerCase()] || {}).icon)}" crossorigin="anonymous" alt="" onerror="this.remove()">` : ""}${esc(c.character[0] || "?")}</div>
         <div class="rep-main">
           <div class="rep-name">${esc(c.character)}<span class="cons">C${def ? def.constellation : 0}</span><span class="weap">${esc(def ? def.weapon.name : "")}</span></div>
           <div class="rep-stats">${stats}${dmg ? " · " + dmg : ""}</div>
@@ -392,7 +399,7 @@
       el("gc-output").innerHTML = ""; el("gc-raw").textContent = "";
       try {
         const yaml = F.formStateToYaml(state, DB());
-        el("gc-yaml").value = globalThis.jsYaml.dump(yaml);
+        el("gc-yaml").value = dumpYaml(yaml);
         const out = globalThis.GC.run(yaml);
         renderResults(out);
         buildReportCard(out);
@@ -418,6 +425,7 @@
 
   function loadYamlIntoForm() {
     try {
+      if (!globalThis.jsYaml) throw new Error("js-yaml library failed to load (assets/js/vendor/js-yaml.min.js)");
       const obj = globalThis.jsYaml.load(el("gc-yaml").value);
       state = F.yamlToFormState(obj, DB());
       render();

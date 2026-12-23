@@ -1,6 +1,7 @@
 '"the catch"':
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Mori
   name: '"The Catch"'
   rarity: 4
   substat:
@@ -11,6 +12,7 @@
 '"ultimate overlord''s mega magic sword"':
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Champion
   name: '"Ultimate Overlord''s Mega Magic Sword"'
   rarity: 4
   substat:
@@ -23,6 +25,7 @@
 a teaspoon of transcendence:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Claymore_CrystallineSword
   name: A Teaspoon of Transcendence
   rarity: 5
   substat:
@@ -38,6 +41,7 @@ a teaspoon of transcendence:
 a thousand blazing suns:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Claymore_RadianceSword
   name: A Thousand Blazing Suns
   rarity: 5
   substat:
@@ -58,6 +62,7 @@ a thousand blazing suns:
 a thousand floating dreams:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Ayus
   name: A Thousand Floating Dreams
   rarity: 5
   substat:
@@ -75,6 +80,7 @@ a thousand floating dreams:
 a touch of frost in scorching summer!:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_Icecream
   name: A Touch of Frost in Scorching Summer!
   rarity: 4
   substat: {}
@@ -83,6 +89,7 @@ a touch of frost in scorching summer!:
 absolution:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Sword_Estoc
   name: Absolution
   rarity: 5
   substat:
@@ -94,6 +101,7 @@ absolution:
 akuoumaru:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Maria
   name: Akuoumaru
   rarity: 4
   substat:
@@ -106,6 +114,7 @@ akuoumaru:
 alley hunter:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Outlaw
   name: Alley Hunter
   rarity: 4
   substat:
@@ -126,6 +135,7 @@ amber bead:
 amenoma kageuchi:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Bakufu
   name: Amenoma Kageuchi
   rarity: 4
   substat:
@@ -140,6 +150,7 @@ amenoma kageuchi:
 amos' bow:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Amos
   name: Amos' Bow
   rarity: 5
   substat:
@@ -152,6 +163,7 @@ amos' bow:
 angelos' heptades:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Catalyst_FairyGarden
   name: Angelos' Heptades
   rarity: 5
   substat:
@@ -172,6 +184,7 @@ angelos' heptades:
 apprentice's notes:
   base_atk: 185
   beta: false
+  icon: UI_EquipIcon_Catalyst_Apprentice
   name: Apprentice's Notes
   rarity: 1
   substat: {}
@@ -180,6 +193,7 @@ apprentice's notes:
 apsat's mountain hunt:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Shotgun_Rock
   name: Apsat's Mountain Hunt
   rarity: 4
   substat: {}
@@ -192,6 +206,7 @@ aqua simulacra:
   - note: 'Aqua: +20% DMG'
     stat: all_dmg%
     value: 0.2
+  icon: UI_EquipIcon_Bow_Kirin
   name: Aqua Simulacra
   rarity: 5
   substat:
@@ -204,6 +219,7 @@ aqua simulacra:
 aquila favonia:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Sword_Falcon
   name: Aquila Favonia
   rarity: 5
   substat:
@@ -217,6 +233,7 @@ aquila favonia:
 ardent storm:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_MorphGravitas_{0}
   name: Ardent Storm
   rarity: 4
   substat: {}
@@ -225,6 +242,7 @@ ardent storm:
 ardent storm - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_MorphGravitas_Great_{0}
   name: Ardent Storm - Sublimation
   rarity: 5
   substat: {}
@@ -233,6 +251,7 @@ ardent storm - sublimation:
 ash-graven drinking horn:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_ConchSprayer
   name: Ash-Graven Drinking Horn
   rarity: 4
   substat:
@@ -244,6 +263,7 @@ ash-graven drinking horn:
 ashamez's thunder:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_AssaultRifle_Fulmen
   name: Ashamez's Thunder
   rarity: 4
   substat: {}
@@ -252,6 +272,7 @@ ashamez's thunder:
 astral vulture's crimson plumage:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Qoyllorsnova
   name: Astral Vulture's Crimson Plumage
   rarity: 5
   substat:
@@ -266,6 +287,7 @@ astral vulture's crimson plumage:
 athame artis:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_Motsognir
   name: Athame Artis
   rarity: 5
   substat:
@@ -283,6 +305,7 @@ athame artis:
 azurelight:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Sword_OuterSword
   name: Azurelight
   rarity: 5
   substat:
@@ -295,6 +318,7 @@ azurelight:
 ballad of the boundless blue:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_DandelionPoem
   name: Ballad of the Boundless Blue
   rarity: 4
   substat:
@@ -307,6 +331,7 @@ ballad of the boundless blue:
 ballad of the fjords:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Shanty
   name: Ballad of the Fjords
   rarity: 4
   substat:
@@ -318,6 +343,7 @@ ballad of the fjords:
 balsag's sunwheel:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_GrenadeLauncher_Ignis
   name: Balsag's Sunwheel
   rarity: 4
   substat: {}
@@ -326,6 +352,7 @@ balsag's sunwheel:
 beacon of the reed sea:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Claymore_Deshret
   name: Beacon of the Reed Sea
   rarity: 5
   substat:
@@ -340,6 +367,7 @@ beacon of the reed sea:
 beginner's protector:
   base_atk: 185
   beta: false
+  icon: UI_EquipIcon_Pole_Gewalt
   name: Beginner's Protector
   rarity: 1
   substat: {}
@@ -348,6 +376,7 @@ beginner's protector:
 beyond the chrysalis:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Sword_Samosvist
   name: Beyond the Chrysalis
   rarity: 5
   substat:
@@ -370,6 +399,7 @@ beyond the chrysalis:
 black tassel:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Pole_Noire
   name: Black Tassel
   rarity: 3
   substat:
@@ -380,6 +410,7 @@ black tassel:
 blackcliff agate:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Blackrock
   name: Blackcliff Agate
   rarity: 4
   substat:
@@ -391,6 +422,7 @@ blackcliff agate:
 blackcliff longsword:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Blackrock
   name: Blackcliff Longsword
   rarity: 4
   substat:
@@ -403,6 +435,7 @@ blackcliff longsword:
 blackcliff pole:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Blackrock
   name: Blackcliff Pole
   rarity: 4
   substat:
@@ -414,6 +447,7 @@ blackcliff pole:
 blackcliff slasher:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Blackrock
   name: Blackcliff Slasher
   rarity: 4
   substat:
@@ -426,6 +460,7 @@ blackcliff slasher:
 blackcliff warbow:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Blackrock
   name: Blackcliff Warbow
   rarity: 4
   substat:
@@ -437,6 +472,7 @@ blackcliff warbow:
 blackmarrow lantern:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Ilmarinen
   name: Blackmarrow Lantern
   rarity: 4
   substat:
@@ -448,6 +484,7 @@ blackmarrow lantern:
 blade of atonement:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_GlintstoneClaymore
   name: Blade of Atonement
   rarity: 4
   substat:
@@ -461,6 +498,7 @@ blade of atonement:
 blazing lionfang:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_NatlanEventVennessa
   name: Blazing Lionfang
   rarity: 4
   substat:
@@ -475,6 +513,7 @@ blazing lionfang:
 bloodsoaked ruins:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Pole_TummaLyhty
   name: Bloodsoaked Ruins
   rarity: 5
   substat:
@@ -489,6 +528,7 @@ bloodsoaked ruins:
 bloodtainted greatsword:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Claymore_Siegfry
   name: Bloodtainted Greatsword
   rarity: 3
   substat:
@@ -506,6 +546,7 @@ boreas precocity:
 breezeborne refrain:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Windtalker
   name: Breezeborne Refrain
   rarity: 4
   substat:
@@ -523,6 +564,7 @@ breezeborne refrain:
 calamity of eshu:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_SacrificialNgombe
   name: Calamity of Eshu
   rarity: 4
   substat:
@@ -535,6 +577,7 @@ calamity of eshu:
 calamity queller:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Pole_Santika
   name: Calamity Queller
   rarity: 5
   substat:
@@ -548,6 +591,7 @@ calamity queller:
 cashflow supervision:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Catalyst_Wheatley
   name: Cashflow Supervision
   rarity: 5
   substat:
@@ -561,6 +605,7 @@ cashflow supervision:
 chain breaker:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Isikhulu
   name: Chain Breaker
   rarity: 4
   substat:
@@ -574,6 +619,7 @@ chain breaker:
 cinnabar spindle:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Opus
   name: Cinnabar Spindle
   rarity: 4
   substat:
@@ -586,6 +632,7 @@ cinnabar spindle:
 clash of kings:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_SandMemoria
   name: Clash of Kings
   rarity: 4
   substat:
@@ -601,6 +648,7 @@ clash of kings:
 cloudforged:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Ultimatum
   name: Cloudforged
   rarity: 4
   substat:
@@ -612,6 +660,7 @@ cloudforged:
 compound bow:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Bow_Exotic
   name: Compound Bow
   rarity: 4
   substat:
@@ -623,6 +672,7 @@ compound bow:
 cool steel:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Sword_Steel
   name: Cool Steel
   rarity: 3
   substat:
@@ -633,6 +683,7 @@ cool steel:
 covenant of frost and snow:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_GlintstoneBow
   name: Covenant of Frost and Snow
   rarity: 4
   substat:
@@ -644,6 +695,7 @@ covenant of frost and snow:
 crane's echoing call:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Catalyst_MountainGale
   name: Crane's Echoing Call
   rarity: 5
   substat:
@@ -659,6 +711,7 @@ crane's echoing call:
 crescent pike:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Exotic
   name: Crescent Pike
   rarity: 4
   substat:
@@ -670,6 +723,7 @@ crescent pike:
 crimson moon's semblance:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Pole_BloodMoon
   name: Crimson Moon's Semblance
   rarity: 5
   substat:
@@ -684,6 +738,7 @@ crimson moon's semblance:
 dark iron sword:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Sword_Darker
   name: Dark Iron Sword
   rarity: 3
   substat:
@@ -696,6 +751,7 @@ dark iron sword:
 dawning frost:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Ziedas
   name: Dawning Frost
   rarity: 4
   substat:
@@ -708,6 +764,7 @@ dawning frost:
 dawnstar of shahar:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Catalyst_MorphShahar_{0}
   name: Dawnstar of Shahar
   rarity: 4
   substat: {}
@@ -716,6 +773,7 @@ dawnstar of shahar:
 dawnstar of shahar - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Catalyst_MorphShahar_Great_{0}
   name: Dawnstar of Shahar - Sublimation
   rarity: 5
   substat: {}
@@ -724,6 +782,7 @@ dawnstar of shahar - sublimation:
 deathmatch:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Pole_Gladiator
   name: Deathmatch
   rarity: 4
   substat:
@@ -736,6 +795,7 @@ deathmatch:
 debate club:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Claymore_Reasoning
   name: Debate Club
   rarity: 3
   substat:
@@ -755,6 +815,7 @@ deicide:
 dialogues of the desert sages:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Caduceus
   name: Dialogues of the Desert Sages
   rarity: 4
   substat:
@@ -773,6 +834,7 @@ diamond visage:
 disaster and remorse:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Pole_Carbine
   name: Disaster and Remorse
   rarity: 5
   substat:
@@ -801,6 +863,7 @@ disaster and remorse:
 dodoco tales:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Ludiharpastum
   name: Dodoco Tales
   rarity: 4
   substat:
@@ -812,6 +875,7 @@ dodoco tales:
 dragon's bane:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Pole_Stardust
   name: Dragon's Bane
   rarity: 4
   substat:
@@ -822,6 +886,7 @@ dragon's bane:
 dragonspine spear:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Pole_Everfrost
   name: Dragonspine Spear
   rarity: 4
   substat:
@@ -835,6 +900,7 @@ dragonspine spear:
 dull blade:
   base_atk: 185
   beta: false
+  icon: UI_EquipIcon_Sword_Blunt
   name: Dull Blade
   rarity: 1
   substat: {}
@@ -843,6 +909,7 @@ dull blade:
 earth shaker:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Isikhulu
   name: Earth Shaker
   rarity: 4
   substat:
@@ -862,6 +929,7 @@ ebony bow:
 echoes of the heart:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_GlintstoneCatalyst
   name: Echoes of the Heart
   rarity: 4
   substat:
@@ -875,6 +943,7 @@ echoes of the heart:
 elegy for the end:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Widsith
   name: Elegy for the End
   rarity: 5
   substat:
@@ -894,6 +963,7 @@ elegy for the end:
 emberwell:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_GlintstoneSword
   name: Emberwell
   rarity: 4
   substat:
@@ -907,6 +977,7 @@ emberwell:
 emerald orb:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Catalyst_Jade
   name: Emerald Orb
   rarity: 3
   substat:
@@ -918,6 +989,7 @@ emerald orb:
 end of the line:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Fin
   name: End of the Line
   rarity: 4
   substat:
@@ -939,6 +1011,7 @@ engulfing lightning:
   - note: 'EL: ATK += 28% of ER above 100% (max 80%)'
     stat: atk_from_er
     value: 0.28
+  icon: UI_EquipIcon_Pole_Narukami
   name: Engulfing Lightning
   rarity: 5
   substat:
@@ -951,6 +1024,7 @@ engulfing lightning:
 etherlight spindlelute:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_SeeliesLute
   name: Etherlight Spindlelute
   rarity: 4
   substat:
@@ -962,6 +1036,7 @@ etherlight spindlelute:
 everlasting moonglow:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Catalyst_Kaleido
   name: Everlasting Moonglow
   rarity: 5
   substat:
@@ -975,6 +1050,7 @@ everlasting moonglow:
 exaiphanes blade:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_WeaponQuestSnezhnaya
   name: Exaiphanes Blade
   rarity: 5
   substat:
@@ -988,6 +1064,7 @@ exaiphanes blade:
 'exaiphanes blade: brilliance':
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_WeaponQuestSnezhnaya02
   name: 'Exaiphanes Blade: Brilliance'
   rarity: 4
   substat: {}
@@ -996,6 +1073,7 @@ exaiphanes blade:
 'exaiphanes blade: first light':
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_WeaponQuestSnezhnaya01
   name: 'Exaiphanes Blade: First Light'
   rarity: 4
   substat: {}
@@ -1004,6 +1082,7 @@ exaiphanes blade:
 eye of perception:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Truelens
   name: Eye of Perception
   rarity: 4
   substat:
@@ -1016,6 +1095,7 @@ eye of perception:
 fading twilight:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Fallensun
   name: Fading Twilight
   rarity: 4
   substat:
@@ -1029,6 +1109,7 @@ fading twilight:
 fang of the mountain king:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Claymore_EmeraldSword
   name: Fang of the Mountain King
   rarity: 5
   substat:
@@ -1044,6 +1125,7 @@ fang of the mountain king:
 favonius codex:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Zephyrus
   name: Favonius Codex
   rarity: 4
   substat:
@@ -1055,6 +1137,7 @@ favonius codex:
 favonius greatsword:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Claymore_Zephyrus
   name: Favonius Greatsword
   rarity: 4
   substat:
@@ -1066,6 +1149,7 @@ favonius greatsword:
 favonius lance:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Zephyrus
   name: Favonius Lance
   rarity: 4
   substat:
@@ -1077,6 +1161,7 @@ favonius lance:
 favonius sword:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Zephyrus
   name: Favonius Sword
   rarity: 4
   substat:
@@ -1088,6 +1173,7 @@ favonius sword:
 favonius warbow:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Bow_Zephyrus
   name: Favonius Warbow
   rarity: 4
   substat:
@@ -1099,6 +1185,7 @@ favonius warbow:
 ferrous shadow:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Claymore_Glaive
   name: Ferrous Shadow
   rarity: 3
   substat:
@@ -1110,6 +1197,7 @@ ferrous shadow:
 festering desire:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Magnum
   name: Festering Desire
   rarity: 4
   substat:
@@ -1120,6 +1208,7 @@ festering desire:
 fillet blade:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Sword_Sashimi
   name: Fillet Blade
   rarity: 3
   substat:
@@ -1131,6 +1220,7 @@ fillet blade:
 finale of the deep:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Vorpal
   name: Finale of the Deep
   rarity: 4
   substat:
@@ -1145,6 +1235,7 @@ finale of the deep:
 flame-forged insight:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Polilith
   name: Flame-Forged Insight
   rarity: 4
   substat:
@@ -1158,6 +1249,7 @@ flame-forged insight:
 fleuve cendre ferryman:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Machination
   name: Fleuve Cendre Ferryman
   rarity: 4
   substat:
@@ -1169,6 +1261,7 @@ fleuve cendre ferryman:
 flower-wreathed feathers:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Umpakati
   name: Flower-Wreathed Feathers
   rarity: 4
   substat:
@@ -1181,6 +1274,7 @@ flower-wreathed feathers:
 flowing purity:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Vorpal
   name: Flowing Purity
   rarity: 4
   substat:
@@ -1195,6 +1289,7 @@ flowing purity:
 flute of ezpitzal:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Isikhulu
   name: Flute of Ezpitzal
   rarity: 4
   substat:
@@ -1205,6 +1300,7 @@ flute of ezpitzal:
 footprint of the rainbow:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Isikhulu
   name: Footprint of the Rainbow
   rarity: 4
   substat:
@@ -1215,6 +1311,7 @@ footprint of the rainbow:
 forest regalia:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Arakalari
   name: Forest Regalia
   rarity: 4
   substat:
@@ -1230,6 +1327,7 @@ forest regalia:
 forged by the golden melody:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_EscapeWheel
   name: Forged by the Golden Melody
   rarity: 4
   substat:
@@ -1248,6 +1346,7 @@ forged by the golden melody:
 fractured halo:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Pole_Perdix
   name: Fractured Halo
   rarity: 5
   substat:
@@ -1261,6 +1360,7 @@ fractured halo:
 frag crystal - cryo:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Grenade_Ice
   name: Frag Crystal - Cryo
   rarity: 4
   substat: {}
@@ -1269,6 +1369,7 @@ frag crystal - cryo:
 frag crystal - electro:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Grenade_Electric
   name: Frag Crystal - Electro
   rarity: 4
   substat: {}
@@ -1277,6 +1378,7 @@ frag crystal - electro:
 frag crystal - hydro:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Grenade_Water
   name: Frag Crystal - Hydro
   rarity: 4
   substat: {}
@@ -1285,6 +1387,7 @@ frag crystal - hydro:
 frag crystal - pyro:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Grenade_Fire
   name: Frag Crystal - Pyro
   rarity: 4
   substat: {}
@@ -1293,6 +1396,7 @@ frag crystal - pyro:
 freedom-sworn:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_Widsith
   name: Freedom-Sworn
   rarity: 5
   substat:
@@ -1312,6 +1416,7 @@ freedom-sworn:
 frostbearer:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Everfrost
   name: Frostbearer
   rarity: 4
   substat:
@@ -1325,6 +1430,7 @@ frostbearer:
 frostbreath:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_FaesCrystalle
   name: Frostbreath
   rarity: 4
   substat:
@@ -1337,6 +1443,7 @@ frostbreath:
 fruit of fulfillment:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Arakalari
   name: Fruit of Fulfillment
   rarity: 4
   substat:
@@ -1351,6 +1458,7 @@ fruit of fulfillment:
 fruitful hook:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Umpakati
   name: Fruitful Hook
   rarity: 4
   substat:
@@ -1362,6 +1470,7 @@ fruitful hook:
 gest of the mighty wolf:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Claymore_EnsisAquilonis
   name: Gest of the Mighty Wolf
   rarity: 5
   substat:
@@ -1379,6 +1488,7 @@ gest of the mighty wolf:
 golden bough of nemorensis:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_MorphNemorensis_{0}
   name: Golden Bough of Nemorensis
   rarity: 4
   substat: {}
@@ -1387,6 +1497,7 @@ golden bough of nemorensis:
 golden bough of nemorensis - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_MorphNemorensis_Great_{0}
   name: Golden Bough of Nemorensis - Sublimation
   rarity: 5
   substat: {}
@@ -1395,6 +1506,7 @@ golden bough of nemorensis - sublimation:
 golden frostbound oath:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Bow_Alkonost
   name: Golden Frostbound Oath
   rarity: 5
   substat:
@@ -1411,6 +1523,7 @@ golden frostbound oath:
 hakushin ring:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Bakufu
   name: Hakushin Ring
   rarity: 4
   substat:
@@ -1424,6 +1537,7 @@ hakushin ring:
 halberd:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Pole_Halberd
   name: Halberd
   rarity: 3
   substat:
@@ -1435,6 +1549,7 @@ halberd:
 hallowed fetters:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Catalyst_MorphIlia_{0}
   name: Hallowed Fetters
   rarity: 4
   substat: {}
@@ -1443,6 +1558,7 @@ hallowed fetters:
 hallowed fetters - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Catalyst_MorphIlia_Great_{0}
   name: Hallowed Fetters - Sublimation
   rarity: 5
   substat: {}
@@ -1451,6 +1567,7 @@ hallowed fetters - sublimation:
 hamayumi:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Bow_Bakufu
   name: Hamayumi
   rarity: 4
   substat:
@@ -1462,6 +1579,7 @@ hamayumi:
 haran geppaku futsu:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_Amenoma
   name: Haran Geppaku Futsu
   rarity: 5
   substat:
@@ -1477,6 +1595,7 @@ haran geppaku futsu:
 harbinger of dawn:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Sword_Dawn
   name: Harbinger of Dawn
   rarity: 3
   substat:
@@ -1487,6 +1606,7 @@ harbinger of dawn:
 heretic's molten blade:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_SerpentTooth
   name: Heretic's Molten Blade
   rarity: 4
   substat:
@@ -1502,6 +1622,7 @@ heretic's molten blade:
 hunter's bow:
   base_atk: 185
   beta: false
+  icon: UI_EquipIcon_Bow_Hunters
   name: Hunter's Bow
   rarity: 1
   substat: {}
@@ -1510,6 +1631,7 @@ hunter's bow:
 hunter's path:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Bow_Ayus
   name: Hunter's Path
   rarity: 5
   substat:
@@ -1523,6 +1645,7 @@ hunter's path:
 hymn of the maelstrom:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Bludnye
   name: Hymn of the Maelstrom
   rarity: 5
   substat:
@@ -1545,6 +1668,7 @@ hymn of the maelstrom:
 ibis piercer:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Ibis
   name: Ibis Piercer
   rarity: 4
   substat:
@@ -1556,6 +1680,7 @@ ibis piercer:
 iron point:
   base_atk: 243
   beta: false
+  icon: UI_EquipIcon_Pole_Rod
   name: Iron Point
   rarity: 2
   substat: {}
@@ -1564,6 +1689,7 @@ iron point:
 iron sting:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Exotic
   name: Iron Sting
   rarity: 4
   substat:
@@ -1575,6 +1701,7 @@ iron sting:
 jade vista:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_ShatteredMirror
   name: Jade Vista
   rarity: 4
   substat:
@@ -1589,6 +1716,7 @@ jade vista:
 jadefall's splendor:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Catalyst_Morax
   name: Jadefall's Splendor
   rarity: 5
   substat:
@@ -1603,6 +1731,7 @@ jadefall's splendor:
 kagotsurube isshin:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Youtou
   name: Kagotsurube Isshin
   rarity: 4
   substat:
@@ -1615,6 +1744,7 @@ kagotsurube isshin:
 kagura's verity:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Catalyst_Narukami
   name: Kagura's Verity
   rarity: 5
   substat:
@@ -1628,6 +1758,7 @@ kagura's verity:
 katsuragikiri nagamasa:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Bakufu
   name: Katsuragikiri Nagamasa
   rarity: 4
   substat:
@@ -1641,6 +1772,7 @@ katsuragikiri nagamasa:
 key of khaj-nisut:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_Deshret
   name: Key of Khaj-Nisut
   rarity: 5
   substat:
@@ -1656,6 +1788,7 @@ key of khaj-nisut:
 king's squire:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Bow_Arakalari
   name: King's Squire
   rarity: 4
   substat:
@@ -1670,6 +1803,7 @@ king's squire:
 kitain cross spear:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Bakufu
   name: Kitain Cross Spear
   rarity: 4
   substat:
@@ -1683,6 +1817,7 @@ kitain cross spear:
 light of foliar incision:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_Ayus
   name: Light of Foliar Incision
   rarity: 5
   substat:
@@ -1696,6 +1831,7 @@ light of foliar incision:
 lightbearing moonshard:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_SilverwareSaw
   name: Lightbearing Moonshard
   rarity: 5
   substat:
@@ -1707,6 +1843,7 @@ lightbearing moonshard:
 lion's roar:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Rockkiller
   name: Lion's Roar
   rarity: 4
   substat:
@@ -1717,6 +1854,7 @@ lion's roar:
 lithic blade:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Lapis
   name: Lithic Blade
   rarity: 4
   substat:
@@ -1729,6 +1867,7 @@ lithic blade:
 lithic spear:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Lapis
   name: Lithic Spear
   rarity: 4
   substat:
@@ -1748,6 +1887,7 @@ lost ballade:
 lost prayer to the sacred winds:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Catalyst_Fourwinds
   name: Lost Prayer to the Sacred Winds
   rarity: 5
   substat:
@@ -1759,6 +1899,7 @@ lost prayer to the sacred winds:
 lumidouce elegy:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Pole_Muguet
   name: Lumidouce Elegy
   rarity: 5
   substat:
@@ -1774,6 +1915,7 @@ lumidouce elegy:
 luxurious sea-lord:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Claymore_MillenniaTuna
   name: Luxurious Sea-Lord
   rarity: 4
   substat:
@@ -1786,6 +1928,7 @@ luxurious sea-lord:
 magic guide:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Catalyst_Intro
   name: Magic Guide
   rarity: 3
   substat:
@@ -1796,6 +1939,7 @@ magic guide:
 mailed flower:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Fleurfair
   name: Mailed Flower
   rarity: 4
   substat:
@@ -1808,6 +1952,7 @@ mailed flower:
 makhaira aquamarine:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Pleroma
   name: Makhaira Aquamarine
   rarity: 4
   substat:
@@ -1822,6 +1967,7 @@ makhaira aquamarine:
 mappa mare:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Exotic
   name: Mappa Mare
   rarity: 4
   substat:
@@ -1833,6 +1979,7 @@ mappa mare:
 master key:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Claymore_Ilmarinen
   name: Master Key
   rarity: 4
   substat:
@@ -1846,6 +1993,7 @@ master key:
 memory of dust:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Catalyst_Kunwu
   name: Memory of Dust
   rarity: 5
   substat:
@@ -1858,6 +2006,7 @@ memory of dust:
 messenger:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Bow_Msg
   name: Messenger
   rarity: 3
   substat:
@@ -1876,6 +2025,7 @@ mirror breaker:
 missive windspear:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Windvane
   name: Missive Windspear
   rarity: 4
   substat:
@@ -1895,6 +2045,7 @@ mistsplitter reforged:
     stat: electro_dmg%
     uptime: 1.0
     value: 0.28
+  icon: UI_EquipIcon_Sword_Narukami
   name: Mistsplitter Reforged
   rarity: 5
   substat:
@@ -1911,6 +2062,7 @@ mistsplitter reforged:
 mitternachts waltz:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Nachtblind
   name: Mitternachts Waltz
   rarity: 4
   substat:
@@ -1922,6 +2074,7 @@ mitternachts waltz:
 moonpiercer:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Arakalari
   name: Moonpiercer
   rarity: 4
   substat:
@@ -1936,6 +2089,7 @@ moonpiercer:
 moonweaver's dawn:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Miekka
   name: Moonweaver's Dawn
   rarity: 4
   substat:
@@ -1948,6 +2102,7 @@ moonweaver's dawn:
 mountain-bracing bolt:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Umpakati
   name: Mountain-Bracing Bolt
   rarity: 4
   substat:
@@ -1960,6 +2115,7 @@ mountain-bracing bolt:
 mouun's moon:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Maria
   name: Mouun's Moon
   rarity: 4
   substat:
@@ -1972,6 +2128,7 @@ mouun's moon:
 new bough:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_SpikedStake
   name: New Bough
   rarity: 4
   substat:
@@ -1990,6 +2147,7 @@ new bough:
 nightweaver's looking glass:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_MenulisRing
   name: Nightweaver's Looking Glass
   rarity: 5
   substat:
@@ -2008,6 +2166,7 @@ nightweaver's looking glass:
 nocturne's curtain call:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Brisingamen
   name: Nocturne's Curtain Call
   rarity: 5
   substat:
@@ -2023,6 +2182,7 @@ nocturne's curtain call:
 oathsworn eye:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Jyanome
   name: Oathsworn Eye
   rarity: 4
   substat:
@@ -2033,6 +2193,7 @@ oathsworn eye:
 old merc's pal:
   base_atk: 243
   beta: false
+  icon: UI_EquipIcon_Claymore_Oyaji
   name: Old Merc's Pal
   rarity: 2
   substat: {}
@@ -2048,6 +2209,7 @@ one side:
 otherworldly story:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Catalyst_Lightnov
   name: Otherworldly Story
   rarity: 3
   substat:
@@ -2058,6 +2220,7 @@ otherworldly story:
 peak patrol song:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_XochitlsTube
   name: Peak Patrol Song
   rarity: 5
   substat:
@@ -2073,6 +2236,7 @@ peak patrol song:
 'phantasmal gift: star omen':
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Catalyst_Kristall
   name: 'Phantasmal Gift: Star Omen'
   rarity: 4
   substat: {}
@@ -2081,6 +2245,7 @@ peak patrol song:
 pocket grimoire:
   base_atk: 243
   beta: false
+  icon: UI_EquipIcon_Catalyst_Pocket
   name: Pocket Grimoire
   rarity: 2
   substat: {}
@@ -2089,6 +2254,7 @@ pocket grimoire:
 polar star:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Worldbane
   name: Polar Star
   rarity: 5
   substat:
@@ -2104,6 +2270,7 @@ polar star:
 portable power saw:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Claymore_Mechanic
   name: Portable Power Saw
   rarity: 4
   substat:
@@ -2120,6 +2287,7 @@ portable power saw:
 predator:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Predator
   name: Predator
   rarity: 4
   substat:
@@ -2140,6 +2308,7 @@ primordial jade cutter:
   - note: 'PJC: 1.2% of Max HP as ATK'
     stat: atk_from_hp
     value: 0.012
+  icon: UI_EquipIcon_Sword_Morax
   name: Primordial Jade Cutter
   rarity: 5
   substat:
@@ -2151,6 +2320,7 @@ primordial jade cutter:
 primordial jade winged-spear:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Pole_Morax
   name: Primordial Jade Winged-Spear
   rarity: 5
   substat:
@@ -2163,6 +2333,7 @@ primordial jade winged-spear:
 prospector's drill:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Mechanic
   name: Prospector's Drill
   rarity: 4
   substat:
@@ -2178,6 +2349,7 @@ prospector's drill:
 prospector's shovel:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Ilmarinen
   name: Prospector's Shovel
   rarity: 4
   substat:
@@ -2190,6 +2362,7 @@ prospector's shovel:
 prototype amber:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Proto
   name: Prototype Amber
   rarity: 4
   substat:
@@ -2201,6 +2374,7 @@ prototype amber:
 prototype archaic:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Proto
   name: Prototype Archaic
   rarity: 4
   substat:
@@ -2212,6 +2386,7 @@ prototype archaic:
 prototype crescent:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Proto
   name: Prototype Crescent
   rarity: 4
   substat:
@@ -2223,6 +2398,7 @@ prototype crescent:
 prototype rancour:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Proto
   name: Prototype Rancour
   rarity: 4
   substat:
@@ -2234,6 +2410,7 @@ prototype rancour:
 prototype starglitter:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Pole_Proto
   name: Prototype Starglitter
   rarity: 4
   substat:
@@ -2253,6 +2430,7 @@ quartz:
 rainbow serpent's rain bow:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_ElegguaBow
   name: Rainbow Serpent's Rain Bow
   rarity: 4
   substat:
@@ -2264,6 +2442,7 @@ rainbow serpent's rain bow:
 rainslasher:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Perdue
   name: Rainslasher
   rarity: 4
   substat:
@@ -2274,6 +2453,7 @@ rainslasher:
 range gauge:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Mechanic
   name: Range Gauge
   rarity: 4
   substat:
@@ -2289,6 +2469,7 @@ range gauge:
 raven bow:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Bow_Crowfeather
   name: Raven Bow
   rarity: 3
   substat:
@@ -2299,6 +2480,7 @@ raven bow:
 recurve bow:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Bow_Curve
   name: Recurve Bow
   rarity: 3
   substat:
@@ -2309,6 +2491,7 @@ recurve bow:
 redhorn stonethresher:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Claymore_Itadorimaru
   name: Redhorn Stonethresher
   rarity: 5
   substat:
@@ -2320,6 +2503,7 @@ redhorn stonethresher:
 reliquary of truth:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Sistrum
   name: Reliquary of Truth
   rarity: 5
   substat:
@@ -2335,6 +2519,7 @@ reliquary of truth:
 rightful reward:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Vorpal
   name: Rightful Reward
   rarity: 4
   substat:
@@ -2346,6 +2531,7 @@ rightful reward:
 ring of yaxche:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Isikhulu
   name: Ring of Yaxche
   rarity: 4
   substat:
@@ -2358,6 +2544,7 @@ ring of yaxche:
 royal bow:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Theocrat
   name: Royal Bow
   rarity: 4
   substat:
@@ -2369,6 +2556,7 @@ royal bow:
 royal greatsword:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Theocrat
   name: Royal Greatsword
   rarity: 4
   substat:
@@ -2380,6 +2568,7 @@ royal greatsword:
 royal grimoire:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Theocrat
   name: Royal Grimoire
   rarity: 4
   substat:
@@ -2391,6 +2580,7 @@ royal grimoire:
 royal longsword:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Theocrat
   name: Royal Longsword
   rarity: 4
   substat:
@@ -2402,6 +2592,7 @@ royal longsword:
 royal spear:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Theocrat
   name: Royal Spear
   rarity: 4
   substat:
@@ -2413,6 +2604,7 @@ royal spear:
 rust:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Recluse
   name: Rust
   rarity: 4
   substat:
@@ -2423,6 +2615,7 @@ rust:
 sacrificer's staff:
   base_atk: 620
   beta: false
+  icon: UI_EquipIcon_Pole_Krivule
   name: Sacrificer's Staff
   rarity: 4
   substat:
@@ -2435,6 +2628,7 @@ sacrificer's staff:
 sacrificial bow:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Fossil
   name: Sacrificial Bow
   rarity: 4
   substat:
@@ -2446,6 +2640,7 @@ sacrificial bow:
 sacrificial fragments:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Fossil
   name: Sacrificial Fragments
   rarity: 4
   substat:
@@ -2457,6 +2652,7 @@ sacrificial fragments:
 sacrificial greatsword:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Fossil
   name: Sacrificial Greatsword
   rarity: 4
   substat:
@@ -2468,6 +2664,7 @@ sacrificial greatsword:
 sacrificial jade:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Yue
   name: Sacrificial Jade
   rarity: 4
   substat:
@@ -2480,6 +2677,7 @@ sacrificial jade:
 sacrificial sword:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Fossil
   name: Sacrificial Sword
   rarity: 4
   substat:
@@ -2491,6 +2689,7 @@ sacrificial sword:
 sapwood blade:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Arakalari
   name: Sapwood Blade
   rarity: 4
   substat:
@@ -2506,6 +2705,7 @@ sapwood blade:
 scion of the blazing sun:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Bow_Gurabad
   name: Scion of the Blazing Sun
   rarity: 4
   substat:
@@ -2520,6 +2720,7 @@ scion of the blazing sun:
 seasoned hunter's bow:
   base_atk: 243
   beta: false
+  icon: UI_EquipIcon_Bow_Old
   name: Seasoned Hunter's Bow
   rarity: 2
   substat: {}
@@ -2528,6 +2729,7 @@ seasoned hunter's bow:
 sequence of solitude:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Stinger
   name: Sequence of Solitude
   rarity: 4
   substat:
@@ -2539,6 +2741,7 @@ sequence of solitude:
 serenity's call:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Sword_Ilmarinen
   name: Serenity's Call
   rarity: 4
   substat:
@@ -2551,6 +2754,7 @@ serenity's call:
 serpent devourer:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_MorphVinces_{0}
   name: Serpent Devourer
   rarity: 4
   substat: {}
@@ -2559,6 +2763,7 @@ serpent devourer:
 serpent devourer - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Sword_MorphVinces_Great_{0}
   name: Serpent Devourer - Sublimation
   rarity: 5
   substat: {}
@@ -2567,6 +2772,7 @@ serpent devourer - sublimation:
 serpent spine:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Kione
   name: Serpent Spine
   rarity: 4
   substat:
@@ -2580,6 +2786,7 @@ serpent spine:
 sharpshooter's oath:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Bow_Arjuna
   name: Sharpshooter's Oath
   rarity: 3
   substat:
@@ -2590,6 +2797,7 @@ sharpshooter's oath:
 shatanaya's frostsilver:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_AssaultRifle_Glacia
   name: Shatanaya's Frostsilver
   rarity: 4
   substat: {}
@@ -2598,6 +2806,7 @@ shatanaya's frostsilver:
 shattered moon:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Pole_MorphSpinifer_{0}
   name: Shattered Moon
   rarity: 4
   substat: {}
@@ -2606,6 +2815,7 @@ shattered moon:
 shattered moon - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Pole_MorphSpinifer_Great_{0}
   name: Shattered Moon - Sublimation
   rarity: 5
   substat: {}
@@ -2614,6 +2824,7 @@ shattered moon - sublimation:
 silver light:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Fajian
   name: Silver Light
   rarity: 4
   substat:
@@ -2625,6 +2836,7 @@ silver light:
 silver radiance of gradlon:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_MorphGradlon_{0}
   name: Silver Radiance of Gradlon
   rarity: 4
   substat: {}
@@ -2633,6 +2845,7 @@ silver radiance of gradlon:
 silver radiance of gradlon - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_MorphGradlon_Great_{0}
   name: Silver Radiance of Gradlon - Sublimation
   rarity: 5
   substat: {}
@@ -2641,6 +2854,7 @@ silver radiance of gradlon - sublimation:
 silver sword:
   base_atk: 243
   beta: false
+  icon: UI_EquipIcon_Sword_Silver
   name: Silver Sword
   rarity: 2
   substat: {}
@@ -2649,6 +2863,7 @@ silver sword:
 silverdawn:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Bow_Ullr
   name: Silverdawn
   rarity: 5
   substat:
@@ -2667,6 +2882,7 @@ silverdawn:
 silvershower heartstrings:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Bow_Arcdange
   name: Silvershower Heartstrings
   rarity: 5
   substat:
@@ -2684,6 +2900,7 @@ silvershower heartstrings:
 skyrider greatsword:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Claymore_Mitsurugi
   name: Skyrider Greatsword
   rarity: 3
   substat:
@@ -2695,6 +2912,7 @@ skyrider greatsword:
 skyrider sword:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Sword_Mitsurugi
   name: Skyrider Sword
   rarity: 3
   substat:
@@ -2706,6 +2924,7 @@ skyrider sword:
 skyward atlas:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Catalyst_Dvalin
   name: Skyward Atlas
   rarity: 5
   substat:
@@ -2718,6 +2937,7 @@ skyward atlas:
 skyward blade:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_Dvalin
   name: Skyward Blade
   rarity: 5
   substat:
@@ -2731,6 +2951,7 @@ skyward blade:
 skyward harp:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Bow_Dvalin
   name: Skyward Harp
   rarity: 5
   substat:
@@ -2742,6 +2963,7 @@ skyward harp:
 skyward pride:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Claymore_Dvalin
   name: Skyward Pride
   rarity: 5
   substat:
@@ -2754,6 +2976,7 @@ skyward pride:
 skyward spine:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Pole_Dvalin
   name: Skyward Spine
   rarity: 5
   substat:
@@ -2767,6 +2990,7 @@ skyward spine:
 slingshot:
   base_atk: 354
   beta: false
+  icon: UI_EquipIcon_Bow_Sling
   name: Slingshot
   rarity: 3
   substat:
@@ -2778,6 +3002,7 @@ slingshot:
 snare hook:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Bow_Ilmarinen
   name: Snare Hook
   rarity: 4
   substat:
@@ -2791,6 +3016,7 @@ snare hook:
 snow-tombed starsilver:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_Dragonfell
   name: Snow-Tombed Starsilver
   rarity: 4
   substat:
@@ -2804,6 +3030,7 @@ snow-tombed starsilver:
 solar pearl:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Resurrection
   name: Solar Pearl
   rarity: 4
   substat:
@@ -2816,6 +3043,7 @@ solar pearl:
 song of broken pines:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Claymore_Widsith
   name: Song of Broken Pines
   rarity: 5
   substat:
@@ -2834,6 +3062,7 @@ song of broken pines:
 song of stillness:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Vorpal
   name: Song of Stillness
   rarity: 4
   substat:
@@ -2845,6 +3074,7 @@ song of stillness:
 song of the vigil:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_GlintstonePolearm
   name: Song of the Vigil
   rarity: 4
   substat:
@@ -2858,6 +3088,7 @@ song of the vigil:
 sosruko's flame:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Shotgun_Vepr
   name: Sosruko's Flame
   rarity: 4
   substat: {}
@@ -2866,6 +3097,7 @@ sosruko's flame:
 specialized frag crystals within the shadow realm:
   base_atk: 0
   beta: false
+  icon: Sword_Template
   name: Specialized Frag Crystals within the Shadow Realm
   rarity: 4
   substat: {}
@@ -2874,6 +3106,7 @@ specialized frag crystals within the shadow realm:
 splendor of tranquil waters:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_Regalis
   name: Splendor of Tranquil Waters
   rarity: 5
   substat:
@@ -2899,6 +3132,7 @@ staff of homa:
   - note: 'Homa: +12% DMG'
     stat: all_dmg%
     value: 0.12
+  icon: UI_EquipIcon_Pole_Homa
   name: Staff of Homa
   rarity: 5
   substat:
@@ -2911,6 +3145,7 @@ staff of homa:
 staff of the scarlet sands:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Pole_Deshret
   name: Staff of the Scarlet Sands
   rarity: 5
   substat:
@@ -2924,6 +3159,7 @@ staff of the scarlet sands:
 starcaller's watch:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Figurines
   name: Starcaller's Watch
   rarity: 5
   substat:
@@ -2937,6 +3173,7 @@ starcaller's watch:
 starlight of fylkir:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Pole_MorphFylkir_{0}
   name: Starlight of Fylkir
   rarity: 4
   substat: {}
@@ -2945,6 +3182,7 @@ starlight of fylkir:
 starlight of fylkir - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Pole_MorphFylkir_Great_{0}
   name: Starlight of Fylkir - Sublimation
   rarity: 5
   substat: {}
@@ -2953,6 +3191,7 @@ starlight of fylkir - sublimation:
 starpiercer:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Bow_MorphChrod_{0}
   name: Starpiercer
   rarity: 4
   substat: {}
@@ -2961,6 +3200,7 @@ starpiercer:
 starpiercer - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Bow_MorphChrod_Great_{0}
   name: Starpiercer - Sublimation
   rarity: 5
   substat: {}
@@ -2969,6 +3209,7 @@ starpiercer - sublimation:
 starsealed edict:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Chernaya
   name: Starsealed Edict
   rarity: 5
   substat:
@@ -2989,6 +3230,7 @@ starsealed edict:
 sturdy bone:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Sword_Umpakati
   name: Sturdy Bone
   rarity: 4
   substat:
@@ -3001,6 +3243,7 @@ sturdy bone:
 summit shaper:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Sword_Kunwu
   name: Summit Shaper
   rarity: 5
   substat:
@@ -3013,6 +3256,7 @@ summit shaper:
 sunny morning sleep-in:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_SakuraFan
   name: Sunny Morning Sleep-In
   rarity: 5
   substat:
@@ -3026,6 +3270,7 @@ sunny morning sleep-in:
 super awesome magic key:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_LoliFriend
   name: Super Awesome Magic Key
   rarity: 4
   substat: {}
@@ -3034,6 +3279,7 @@ super awesome magic key:
 surf's up:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_MechaPufferfish
   name: Surf's Up
   rarity: 5
   substat:
@@ -3048,6 +3294,7 @@ surf's up:
 sword of descension:
   base_atk: 440
   beta: false
+  icon: UI_EquipIcon_Sword_Psalmus
   name: Sword of Descension
   rarity: 4
   substat:
@@ -3061,6 +3308,7 @@ sword of descension:
 sword of narzissenkreuz:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Purewill
   name: Sword of Narzissenkreuz
   rarity: 4
   substat:
@@ -3074,6 +3322,7 @@ sword of narzissenkreuz:
 symphonist of scents:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Pole_Trident
   name: Symphonist of Scents
   rarity: 5
   substat:
@@ -3088,6 +3337,7 @@ symphonist of scents:
 talking stick:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Claymore_BeastTamer
   name: Talking Stick
   rarity: 4
   substat:
@@ -3101,6 +3351,7 @@ talking stick:
 tamayuratei no ohanashi:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Pole_Aoandon
   name: Tamayuratei no Ohanashi
   rarity: 4
   substat:
@@ -3112,6 +3363,7 @@ tamayuratei no ohanashi:
 the alley flash:
   base_atk: 620
   beta: false
+  icon: UI_EquipIcon_Sword_Outlaw
   name: The Alley Flash
   rarity: 4
   substat:
@@ -3123,6 +3375,7 @@ the alley flash:
 the bell:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Troupe
   name: The Bell
   rarity: 4
   substat:
@@ -3135,6 +3388,7 @@ the bell:
 the black sword:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Bloodstained
   name: The Black Sword
   rarity: 4
   substat:
@@ -3157,6 +3411,7 @@ the catch:
 the daybreak chronicles:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Bow_Arianna
   name: The Daybreak Chronicles
   rarity: 5
   substat:
@@ -3178,6 +3433,7 @@ the daybreak chronicles:
 the dockhand's assistant:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Mechanic
   name: The Dockhand's Assistant
   rarity: 4
   substat:
@@ -3194,6 +3450,7 @@ the dockhand's assistant:
 the first great magic:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Pledge
   name: The First Great Magic
   rarity: 5
   substat:
@@ -3216,6 +3473,7 @@ the flagstaff:
 the flute:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Troupe
   name: The Flute
   rarity: 4
   substat:
@@ -3242,6 +3500,7 @@ the stringless:
   - note: Stringless R5
     stat: burst_dmg%
     value: 0.48
+  icon: UI_EquipIcon_Bow_Troupe
   name: The Stringless
   rarity: 4
   substat:
@@ -3252,6 +3511,7 @@ the stringless:
 the unforged:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Claymore_Kunwu
   name: The Unforged
   rarity: 5
   substat:
@@ -3264,6 +3524,7 @@ the unforged:
 the viridescent hunt:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Viridescent
   name: The Viridescent Hunt
   rarity: 4
   substat:
@@ -3276,6 +3537,7 @@ the viridescent hunt:
 the widsith:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Troupe
   name: The Widsith
   rarity: 4
   substat:
@@ -3289,6 +3551,7 @@ the widsith:
 thrilling tales of dragon slayers:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Catalyst_Pulpfic
   name: Thrilling Tales of Dragon Slayers
   rarity: 3
   substat:
@@ -3300,6 +3563,7 @@ thrilling tales of dragon slayers:
 thundering pulse:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Bow_Narukami
   name: Thundering Pulse
   rarity: 5
   substat:
@@ -3315,6 +3579,7 @@ thundering pulse:
 tidal shadow:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Vorpal
   name: Tidal Shadow
   rarity: 4
   substat:
@@ -3326,6 +3591,7 @@ tidal shadow:
 tome of the eternal flow:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Catalyst_Iudex
   name: Tome of the Eternal Flow
   rarity: 5
   substat:
@@ -3340,6 +3606,7 @@ tome of the eternal flow:
 torrents of spring:
   base_atk: 741
   beta: false
+  icon: UI_EquipIcon_Claymore_Anchor
   name: Torrents of Spring
   rarity: 5
   substat:
@@ -3357,6 +3624,7 @@ torrents of spring:
 toukabou shigure:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Kasabouzu
   name: Toukabou Shigure
   rarity: 4
   substat:
@@ -3371,6 +3639,7 @@ toukabou shigure:
 traveler's handy sword:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Sword_Traveler
   name: Traveler's Handy Sword
   rarity: 3
   substat:
@@ -3381,6 +3650,7 @@ traveler's handy sword:
 tulaytullah's remembrance:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Catalyst_Alaya
   name: Tulaytullah's Remembrance
   rarity: 5
   substat:
@@ -3397,6 +3667,7 @@ tulaytullah's remembrance:
 twin nephrite:
   base_atk: 448
   beta: false
+  icon: UI_EquipIcon_Catalyst_Phoney
   name: Twin Nephrite
   rarity: 3
   substat:
@@ -3407,6 +3678,7 @@ twin nephrite:
 'unbreakable: durandarte':
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Claymore_VarkaTunkeldegen
   name: 'Unbreakable: Durandarte'
   rarity: 4
   substat: {}
@@ -3422,6 +3694,7 @@ uprising satire:
 uraku misugiri:
   base_atk: 542
   beta: false
+  icon: UI_EquipIcon_Sword_Needle
   name: Uraku Misugiri
   rarity: 5
   substat:
@@ -3434,6 +3707,7 @@ uraku misugiri:
 verdict:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Claymore_GoldenVerdict
   name: Verdict
   rarity: 5
   substat:
@@ -3455,6 +3729,7 @@ viridescent hunt:
 vivid notions:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Catalyst_VaresaTransformer
   name: Vivid Notions
   rarity: 5
   substat:
@@ -3469,6 +3744,7 @@ vivid notions:
 vortex vanquisher:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Pole_Kunwu
   name: Vortex Vanquisher
   rarity: 5
   substat:
@@ -3481,6 +3757,7 @@ vortex vanquisher:
 wandering evenstar:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_Pleroma
   name: Wandering Evenstar
   rarity: 4
   substat:
@@ -3495,6 +3772,7 @@ wandering evenstar:
 waster greatsword:
   base_atk: 185
   beta: false
+  icon: UI_EquipIcon_Claymore_Aniki
   name: Waster Greatsword
   rarity: 1
   substat: {}
@@ -3503,6 +3781,7 @@ waster greatsword:
 wavebreaker's fin:
   base_atk: 620
   beta: false
+  icon: UI_EquipIcon_Pole_Maria
   name: Wavebreaker's Fin
   rarity: 4
   substat:
@@ -3515,6 +3794,7 @@ wavebreaker's fin:
 waveriding whirl:
   base_atk: 454
   beta: false
+  icon: UI_EquipIcon_Catalyst_Umpakati
   name: Waveriding Whirl
   rarity: 4
   substat:
@@ -3529,6 +3809,7 @@ waveriding whirl:
 'weapon: polearm':
   base_atk: 476
   beta: true
+  icon: UI_EquipIcon_Pole_Jiegui
   name: 'Weapon: Polearm'
   rarity: 5
   substat:
@@ -3542,6 +3823,7 @@ waveriding whirl:
 white iron greatsword:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Claymore_Tin
   name: White Iron Greatsword
   rarity: 3
   substat:
@@ -3552,6 +3834,7 @@ white iron greatsword:
 white tassel:
   base_atk: 401
   beta: false
+  icon: UI_EquipIcon_Pole_Ruby
   name: White Tassel
   rarity: 3
   substat:
@@ -3562,6 +3845,7 @@ white tassel:
 whiteblind:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Claymore_Exotic
   name: Whiteblind
   rarity: 4
   substat:
@@ -3573,6 +3857,7 @@ whiteblind:
 whitelake frostfeather:
   base_atk: 674
   beta: false
+  icon: UI_EquipIcon_Sword_Swanlake
   name: Whitelake Frostfeather
   rarity: 5
   substat:
@@ -3590,6 +3875,7 @@ whitelake frostfeather:
 windblume ode:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Bow_Fleurfair
   name: Windblume Ode
   rarity: 4
   substat:
@@ -3601,6 +3887,7 @@ windblume ode:
 wine and song:
   base_atk: 565
   beta: false
+  icon: UI_EquipIcon_Catalyst_Outlaw
   name: Wine and Song
   rarity: 4
   substat:
@@ -3613,6 +3900,7 @@ wine and song:
 winter's heavy heart:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Catalyst_FrostScepter
   name: Winter's Heavy Heart
   rarity: 4
   substat:
@@ -3632,6 +3920,7 @@ winter's heavy heart:
 wolf's gravestone:
   base_atk: 608
   beta: false
+  icon: UI_EquipIcon_Claymore_Wolfmound
   name: Wolf's Gravestone
   rarity: 5
   substat:
@@ -3643,6 +3932,7 @@ wolf's gravestone:
 wolf-fang:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Boreas
   name: Wolf-Fang
   rarity: 4
   substat:
@@ -3657,6 +3947,7 @@ wolf-fang:
 xiphos' moonlight:
   base_atk: 510
   beta: false
+  icon: UI_EquipIcon_Sword_Pleroma
   name: Xiphos' Moonlight
   rarity: 4
   substat:
@@ -3671,6 +3962,7 @@ xiphos' moonlight:
 yayu:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Bow_MorphYayu_{0}
   name: Yayu
   rarity: 4
   substat: {}
@@ -3679,6 +3971,7 @@ yayu:
 yayu - sublimation:
   base_atk: 0
   beta: false
+  icon: UI_EquipIcon_Bow_MorphYayu_Great_{0}
   name: Yayu - Sublimation
   rarity: 5
   substat: {}

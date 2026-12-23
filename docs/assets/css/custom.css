@@ -29,7 +29,7 @@ body {
   line-height: 1.55;
   min-height: 100vh;
 }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+.wrap { max-width: 1300px; margin: 0 auto; padding: 0 18px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
@@ -77,7 +77,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .calc-layout { grid-template-columns: 1fr; } }
 
 /* character cards flow side-by-side, wrapping to a new row when out of space */
-#gc-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+#gc-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; align-items: start; }
 #gc-chars > * { min-width: 0; }
 #gc-chars .char-card { margin-bottom: 0; }
 

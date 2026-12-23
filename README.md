@@ -37,6 +37,12 @@ cached in `data/_src/`, which is gitignored). In the web form, picking a
 character from the dropdown auto-fills its kit; weapons and artifact sets
 resolve automatically by name.
 
+**Constellations:** set `constellation: 0-6` per character (form dropdown or
+YAML). C3/C5-style "talent level +3" boosts are auto-detected from the db and
+applied to the effective talent level (kit multipliers are looked up per level,
+1-13); other constellations contribute their parsed effects (e.g. Hu Tao C4
++12% CR) as buffs.
+
 ## How to describe a team
 
 See `examples/template.yaml` for a fully commented template and

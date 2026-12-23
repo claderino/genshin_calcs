@@ -207,7 +207,10 @@
       ascension_stat: String(asc.stat || ""), ascension_value: Number(asc.value || 0),
       weapon: weaponFromDict(d.weapon, defLevel),
       talents: { na: Number(talents.na ?? dt[0]), skill: Number(talents.skill ?? dt[1]), burst: Number(talents.burst ?? dt[2]) },
-      kit: d.kit || {}, kit_text: String(d.kit_text || ""),
+      constellation: Number(d.constellation || 0),
+      kit: d.kit || {}, kit_levels: d.kit_levels || {},
+      constellations: d.constellations || [], talent_boost: d.talent_boost || {},
+      kit_text: String(d.kit_text || ""),
       rotation: (rot.actions || []).map(actionFromDict), rotation_time: Number(rot.time || 0),
       buffs: (d.buffs || []).map(effectFromDict), artifacts: artifactsFromDict(d.artifacts),
       kqm_liquid: liquid,
@@ -314,6 +317,9 @@
     if (w.substat_stat) selfEffects.push(effectFromDict({ stat: w.substat_stat, value: w.substat_value, note: w.name + " substat" }));
     selfEffects.push(...w.effects);
     selfEffects.push(...collectSetEffects(char, setDb));
+    (char.constellations || []).forEach((con, ci) => {
+      if (ci + 1 <= char.constellation) (con.effects || []).forEach((e) => selfEffects.push(effectFromDict({ ...e, note: e.note || `C${ci + 1} ${con.name || ""}` })));
+    });
     char.buffs.filter((b) => b.scope === "self").forEach((b) => selfEffects.push(b));
     team.characters.forEach((other) => {
       if (other.name === char.name) return;
@@ -400,11 +406,31 @@
   const dmgBonus = (stats, element, dmgType) =>
     (stats["all_dmg%"] || 0) + (stats[element + "_dmg%"] || 0) + (dmgType !== "other" ? stats[dmgType + "_dmg%"] || 0 : 0);
 
+  const talentKeyForHit = (char, hit) => {
+    if (hit.kit) {
+      const prefix = hit.kit.split(" ")[0].toUpperCase();
+      return { NA: "na", E: "skill", Q: "burst" }[prefix] || "na";
+    }
+    return { na: "na", ca: "na", plunge: "na", skill: "skill", burst: "burst" }[hit.dmg_type] || "na";
+  };
+  const effectiveTalentLevel = (char, key) => {
+    let lvl = char.talents[key] ?? 10;
+    Object.entries(char.talent_boost || {}).forEach(([con, tkey]) => {
+      if (char.constellation >= Number(con) && tkey === key) lvl += 3;
+    });
+    return Math.min(13, lvl);
+  };
+
   const evaluateHit = (char, stats, enemy, enemyMods, hit) => {
     let mult;
     if (hit.kit) {
       if (!(hit.kit in char.kit)) throw new Error(`${char.name}: rotation references kit label '${hit.kit}' but parsed kit has ${Object.keys(char.kit).sort()}`);
-      mult = char.kit[hit.kit] * (hit.mult || 1);
+      const prefix = hit.kit.split(" ")[0].toUpperCase();
+      const label = hit.kit.includes(" ") ? hit.kit.split(" ").slice(1).join(" ") : hit.kit;
+      const eff = effectiveTalentLevel(char, talentKeyForHit(char, hit));
+      const levels = (char.kit_levels[prefix] || {})[label];
+      const base = (levels && levels[eff - 1] > 0) ? levels[eff - 1] : char.kit[hit.kit];
+      mult = base * (hit.mult || 1);
     } else mult = hit.mult;
     if (!(mult > 0)) return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: 0, detail: null };
     const scalingStat = { atk: stats.atk, hp: stats.hp, def: stats.def }[hit.scaling];
@@ -457,6 +483,9 @@
         cd.base_def = cd.base_def ?? ce.base_def;
         cd.ascension = cd.ascension ?? ce.ascension;
         cd.kit_text = cd.kit_text ?? ce.kit_text ?? "";
+        cd.kit_levels = cd.kit_levels ?? ce.kit_levels ?? {};
+        cd.constellations = cd.constellations ?? ce.constellations ?? [];
+        cd.talent_boost = cd.talent_boost ?? ce.talent_boost ?? {};
       }
       const we = cd.weapon && db.weapons[String(cd.weapon.name || "").toLowerCase()];
       if (we && cd.weapon) {

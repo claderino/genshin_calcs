@@ -165,7 +165,11 @@ class Character:
     ascension_value: float = 0.0
     weapon: Weapon = field(default_factory=lambda: Weapon("Unequipped"))
     talents: dict = field(default_factory=lambda: {"na": 10, "skill": 10, "burst": 10})
-    kit: dict = field(default_factory=dict)       # label -> multiplier (parsed kit text)
+    constellation: int = 0
+    kit: dict = field(default_factory=dict)       # label -> multiplier at talent 10 (parsed kit text)
+    kit_levels: dict = field(default_factory=dict)  # prefix -> label -> [mult per talent level 1..13]
+    constellations: list = field(default_factory=list)  # [{name, desc, effects}]
+    talent_boost: dict = field(default_factory=dict)     # {"3": "skill", "5": "burst"}
     kit_text: str = ""
     rotation: list[Action] = field(default_factory=list)
     rotation_time: float = 0.0     # 0 => sum of action times
@@ -194,6 +198,11 @@ class Character:
             ascension_value=float(asc.get("value", 0.0)),
             weapon=Weapon.from_dict(d.get("weapon") or {}, level=default_level),
             talents=talents,
+            constellation=int(d.get("constellation", 0)),
+            kit=d.get("kit") or {},
+            kit_levels=d.get("kit_levels") or {},
+            constellations=d.get("constellations") or [],
+            talent_boost={str(k): str(v) for k, v in (d.get("talent_boost") or {}).items()},
             kit_text=str(d.get("kit_text", "")),
             rotation=[Action.from_dict(a) for a in d.get("rotation", {}).get("actions", [])],
             rotation_time=float(d.get("rotation", {}).get("time", 0.0)),

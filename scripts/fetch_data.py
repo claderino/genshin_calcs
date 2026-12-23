@@ -81,6 +81,27 @@ def load_json(path):
     return json.load(open(path, encoding="utf-8"))
 
 
+def kit_label_value(raw, params):
+    """Parse one 'Label|{paramN:F1P}...' template -> (label, value) or None."""
+    if "|" not in raw:
+        return None
+    label, ph = raw.split("|", 1)
+    label = re.sub(r"\{[^}]*\}", "", label).replace("#", " ")
+    label = re.sub(r"\s+", " ", label).strip()
+    if "COST" in label.upper():
+        return None
+    if "DMG" not in label.upper() and "CHARGED ATTACK" not in label.upper():
+        return None
+    idxs = [int(x) - 1 for x in re.findall(r"param(\d+)", ph)]
+    if not idxs or not all(0 <= j < len(params) for j in idxs):
+        return None
+    v = sum(params[j] for j in idxs)
+    mult = re.search(r"[×x]\s*(\d+)\s*$", ph)
+    if mult:
+        v *= int(mult.group(1))
+    return label, v
+
+
 def kit_lines_from_skill(skill, prefix):
     """promote entries: keys '0'.. with 'level' field; talent level 10."""
     promote = skill.get("promote") or {}
@@ -90,25 +111,25 @@ def kit_lines_from_skill(skill, prefix):
     params = lvl.get("param") or []
     lines = []
     for raw in lvl.get("desc") or []:
-        if "|" not in raw:
-            continue
-        label, ph = raw.split("|", 1)
-        label = re.sub(r"\{[^}]*\}", "", label).replace("#", " ")
-        label = re.sub(r"\s+", " ", label).strip()
-        if "COST" in label.upper():
-            continue
-        if "DMG" not in label.upper() and "CHARGED ATTACK" not in label.upper():
-            continue
-        idxs = [int(x) - 1 for x in re.findall(r"param(\d+)", ph)]
-        if not idxs or not all(0 <= j < len(params) for j in idxs):
-            continue
-        v = sum(params[j] for j in idxs)
-        mult = re.search(r"[×x]\s*(\d+)\s*$", ph)
-        if mult:
-            v *= int(mult.group(1))
-        if v > 0:
-            lines.append(f"{prefix} {label} {v * 100:.2f}%")
+        kv = kit_label_value(raw, params)
+        if kv and kv[1] > 0:
+            lines.append(f"{prefix} {kv[0]} {kv[1] * 100:.2f}%")
     return lines
+
+
+def kit_levels_from_skill(skill, prefix):
+    """{label: [value at talent level 1..13]} for all promote levels."""
+    out = {}
+    for v in (skill.get("promote") or {}).values():
+        lvl = v.get("level")
+        if not lvl or lvl > 13:
+            continue
+        params = v.get("param") or []
+        for raw in v.get("desc") or []:
+            kv = kit_label_value(raw, params)
+            if kv and kv[1] > 0:
+                out.setdefault(kv[0], [0.0] * 13)[lvl - 1] = round(kv[1], 5)
+    return {k: v for k, v in out.items() if any(x > 0 for x in v)}
 
 
 def main():
@@ -167,10 +188,32 @@ def main():
                 asc_stat, asc_val = key, float(val)
 
         kit_lines = []
+        kit_levels = {}
+        skill_names = []
         for i, skill in enumerate(detail.get("skills", [])[:3]):
-            kit_lines += kit_lines_from_skill(skill, ["NA", "E", "Q"][i])
+            prefix = ["NA", "E", "Q"][i]
+            kit_lines += kit_lines_from_skill(skill, prefix)
+            kl = kit_levels_from_skill(skill, prefix)
+            if kl:
+                kit_levels[prefix] = kl
+            skill_names.append(clean(skill.get("name", "")))
         passives = [{"name": p.get("name", ""), "desc": clean(p.get("desc", ""))}
                     for p in detail.get("passives", [])]
+
+        # constellations: parsed effects + talent-level boosts (C3/C5 style)
+        cons_out = []
+        talent_boost = {}
+        for ci, con in enumerate(detail.get("constellations", [])[:6], start=1):
+            raw = clean(subst(con.get("desc", ""), con.get("param_list", [])))
+            effs = kitparser.parse_effect_text(raw)
+            cons_out.append({"name": con.get("name", f"C{ci}"), "desc": raw, "effects": effs})
+            m = re.search(r"increases? the level of ([^.\n]+) by 3", raw, re.I)
+            if m and ci in (3, 5):
+                target = m.group(1).strip()
+                for j, sn in enumerate(skill_names):
+                    if sn and sn.lower() in target.lower():
+                        talent_boost[str(ci)] = ["na", "skill", "burst"][j]
+                        break
         chars[name.lower()] = {
             "name": name,
             "element": (detail.get("element") or "").lower(),
@@ -181,7 +224,10 @@ def main():
             "base_def": round(base_def, 1),
             "ascension": {"stat": asc_stat, "value": asc_val} if asc_stat else {},
             "kit_text": "\n".join(kit_lines),
+            "kit_levels": kit_levels,
             "passives": passives,
+            "constellations": cons_out,
+            "talent_boost": talent_boost,
             "beta": cid not in live_char_index,
         }
 

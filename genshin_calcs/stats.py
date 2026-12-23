@@ -121,6 +121,12 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     # set bonuses from artifact pieces
     self_effects.extend(collect_set_effects(team, char, set_db))
 
+    # constellation effects (C1..C6, applied when constellation level reached)
+    for ci, con in enumerate(char.constellations, start=1):
+        if ci <= char.constellation:
+            for e in con.get("effects", []):
+                self_effects.append(Effect.from_dict({**e, "note": e.get("note", f"C{ci} {con.get('name', '')}")}))
+
     # character's own buffs (scope self)
     self_effects.extend(b for b in char.buffs if b.scope == "self")
 

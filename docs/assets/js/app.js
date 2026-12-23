@@ -120,7 +120,10 @@
       <div class="char-head">
         <span class="dot"></span>
         <input class="name" data-path="characters.${i}.name" list="charlist" value="${esc(c.name)}" placeholder="character name">
-        ${ce ? `<span class="meta">${esc(elem)}${ce.base_atk ? " · base ATK " + ce.base_atk : ""}</span>` : ""}
+        <label class="f" style="max-width:86px">constellation
+          <select data-path="characters.${i}.constellation">${[0,1,2,3,4,5,6].map((n) => `<option value="${n}" ${Number(c.constellation) === n ? "selected" : ""}>C${n}</option>`).join("")}</select>
+        </label>
+        ${ce ? `<span class="meta">${esc(elem)}${ce.base_atk ? " · base ATK " + ce.base_atk : ""}${ce.beta ? " · <b style='color:#ffb86b'>beta</b>" : ""}</span>` : ""}
         <span class="spacer"></span>
         <button class="danger small" data-act="del-char" data-i="${i}">remove</button>
       </div>

@@ -25,16 +25,41 @@ def _enemy_res(enemy, element: str, enemy_mods: dict) -> float:
     return base, shred
 
 
+def _talent_key_for_hit(char: Character, hit) -> str:
+    if hit.kit:
+        prefix = hit.kit.split(" ", 1)[0].upper()
+        return {"NA": "na", "E": "skill", "Q": "burst"}.get(prefix, "na")
+    return {"na": "na", "ca": "na", "plunge": "na", "skill": "skill", "burst": "burst"}.get(hit.dmg_type, "na")
+
+
+def effective_talent_level(char: Character, key: str) -> int:
+    lvl = char.talents.get(key, 10)
+    for con, tkey in char.talent_boost.items():
+        if char.constellation >= int(con) and tkey == key:
+            lvl += 3
+    return min(13, lvl)
+
+
 def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> dict:
-    # resolve multiplier: kit label lookup (mult acts as a repeat-count
-    # multiplier on top), or inline `mult` when no kit label is given
+    # resolve multiplier: kit label lookup at the effective talent level
+    # (constellation talent boosts included); `mult` acts as a repeat-count
+    # multiplier on top. Inline `mult` when no kit label is given.
     if hit.kit:
         if hit.kit not in char.kit:
             raise KeyError(
                 f"{char.name}: rotation references kit label '{hit.kit}' "
                 f"but parsed kit has {sorted(char.kit)}"
             )
-        mult = char.kit[hit.kit] * (hit.mult if hit.mult else 1.0)
+        tkey = _talent_key_for_hit(char, hit)
+        eff = effective_talent_level(char, tkey)
+        prefix = hit.kit.split(" ", 1)[0].upper()
+        label = hit.kit.split(" ", 1)[1] if " " in hit.kit else hit.kit
+        levels = char.kit_levels.get(prefix, {}).get(label)
+        if levels and 1 <= eff <= len(levels) and levels[eff - 1] > 0:
+            base_mult = levels[eff - 1]
+        else:
+            base_mult = char.kit[hit.kit]
+        mult = base_mult * (hit.mult if hit.mult else 1.0)
     else:
         mult = hit.mult
     if mult <= 0:

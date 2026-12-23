@@ -43,6 +43,7 @@
   F.defaultCharForm = function (name) {
     return {
       name: name || "",
+      constellation: 0,
       element: "physical", base_atk: 0, base_hp: 0, base_def: 0, ascension_stat: "", ascension_value: 0,
       weapon: { name: "", refine: 1 },
       artifacts: {
@@ -63,6 +64,7 @@
 
   function charToYaml(c, db) {
     const out = { name: c.name };
+    if (Number(c.constellation) > 0) out.constellation = Number(c.constellation);
     const inDb = db && db.characters && db.characters[String(c.name).toLowerCase()];
     if (!inDb) {
       out.element = c.element;
@@ -131,6 +133,7 @@
 
   function charFromYaml(c, db) {
     const cf = F.defaultCharForm(c.name || "");
+    cf.constellation = Number(c.constellation || 0);
     const ce = db && db.characters && db.characters[String(c.name || "").toLowerCase()];
     cf.element = c.element || (ce && ce.element) || "physical";
     if (!ce) {

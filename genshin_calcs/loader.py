@@ -2,6 +2,7 @@
 data/ databases (characters, weapons, artifact sets) and parsing any pasted
 description text (kit / passives / set bonuses)."""
 from __future__ import annotations
+import re
 
 import os
 
@@ -133,6 +134,9 @@ def load_team(path: str) -> Team:
                 continue
             if ex.get("condition"):
                 continue  # conditional - needs rotation state, handled by engine notes
+            mcon = re.match(r"^[Cc](\d+)", str(ex.get("source") or ""))
+            if mcon and int(mcon.group(1)) > (char.constellation or 0):
+                continue  # constellation-gated mechanic, not active at this cons level
             char.buffs.append(Effect(
                 str(ex.get("stat", "")), val,
                 scope=str(ex.get("scope", "self")),

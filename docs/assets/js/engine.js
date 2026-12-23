@@ -854,6 +854,9 @@ const REACTION_WORDS = {
 
       const ctx6 = t.slice(Math.max(0, m.index - 40), m.index).toLowerCase();
 
+      // "+X% of ATK/HP/DEF/EM" is a flat scaling addend, NOT a DMG% bonus
+      if (/%\s*of\s*(?:\w+\s+){0,2}?(?:elemental\s+mastery|max\s+(?:hp|atk|def)|atk|attack|hp|def|em|energy)\b/i.test(t.slice(Math.max(0, m.index - 10), m.index + m[0].length + 30))) continue;
+
 
       if (/lunar/i.test(m[0]) || /lunar/.test(ctx6)) continue; // lunar DMG handled above
 
@@ -2483,6 +2486,8 @@ const REACTION_WORDS = {
       (char.extra_effects || []).forEach((ex) => {
         const val = Number(ex.value);
         if (!Number.isFinite(val) || ex.condition) return;
+        const mcon = /^C(\d+)/i.exec(String(ex.source || ""));
+        if (mcon && parseInt(mcon[1], 10) > (char.constellation || 0)) return;
         (char.buffs = char.buffs || []).push({
           stat: String(ex.stat || ""), value: val,
           scope: String(ex.scope || "self"),

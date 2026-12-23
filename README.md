@@ -7,6 +7,13 @@ approximate expected damage per second of a rotation.
 
 ## Quick start
 
+**Web calculator (no install):** https://claderino.github.io/genshin_calcs/calculator —
+paste a team YAML in the browser and get the DPS report instantly (runs fully
+client-side; the JS engine is verified to match the Python CLI exactly via
+`node scripts/verify_web_parity.mjs`).
+
+**CLI:**
+
 ```bash
 pip install -e .            # optional; or just run from the repo root
 python -m genshin_calcs calc examples/hutao_vape.yaml          # human report
@@ -16,6 +23,9 @@ python -m genshin_calcs parse-kit "1-Hit DMG 53.1% ..."         # parse pasted k
 python -m genshin_calcs parse-effects "HP increased by 20% ..." # parse passive text
 python -m genshin_calcs db characters                          # list bundled data
 ```
+
+Docs live in `docs/` (GitHub Pages). After changing `data/` or `examples/`,
+regenerate the web bundle with `python scripts/build_web.py`.
 
 ## How to describe a team
 

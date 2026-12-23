@@ -87,9 +87,11 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, ele
         if stats.get(cr_key):
             reaction_crit = (min(1.0, stats["cr"] + stats[cr_key]),
                              stats["cd"] + stats.get(cd_key, 0.0))
+    cr = stats["cr"] + (stats.get("plunge_cr", 0.0) if hit.dmg_type == "plunge" else 0.0)
+    cd = stats["cd"] + (stats.get("plunge_cd", 0.0) if hit.dmg_type == "plunge" else 0.0)
     detail = D.hit_damage(
         scaling_stat=scaling_stat, mult=mult, dmg_bonus=dmg_bonus,
-        cr=stats["cr"], cd=stats["cd"], def_m=def_m, res_m=res_m,
+        cr=cr, cd=cd, def_m=def_m, res_m=res_m,
         reaction=hit.reaction, reaction_uptime=hit.reaction_uptime,
         trigger_element=hit.element, em=stats.get("em", 0.0),
         reaction_bonus=rb, char_level=char.level,

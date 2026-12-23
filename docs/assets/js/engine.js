@@ -2136,10 +2136,10 @@ const REACTION_WORDS = {
     }
 
 
+    const cr0 = stats.cr + (hit.dmg_type === "plunge" ? (stats.plunge_cr || 0) : 0);
+    const cd0 = stats.cd + (hit.dmg_type === "plunge" ? (stats.plunge_cd || 0) : 0);
     const detail = hitDamage({
-
-
-      scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
+      scalingStat, mult, dmgBonus: db, cr: cr0, cd: cd0, defM, resM,
 
 
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,

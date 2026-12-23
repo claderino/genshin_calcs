@@ -61,6 +61,8 @@ TRANSFORMATIVE_COEF = {
     "hyperbloom": 3.0,
     "burgeon": 3.0,
     "burning": 0.5,
+    # Lunar-Bloom (Nod-Krai): base = 2x Bloom
+    "lunarbloom": 4.0,
 }
 
 # Amplifying reactions: multiplier depends on the *triggering* element.

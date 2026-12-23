@@ -25,6 +25,7 @@
   GC.TRANSFORMATIVE_COEF = {
     superconduct: 0.5, swirl: 1.2, electrocharged: 2.4, shattered: 3.0,
     overload: 4.0, bloom: 2.0, hyperbloom: 3.0, burgeon: 3.0, burning: 0.5,
+    lunarbloom: 4.0,  // Lunar-Bloom: base = 2x Bloom
   };
   GC.AMPLIFYING = { vaporize: { hydro: 2.0, pyro: 1.5 }, melt: { pyro: 2.0, cryo: 1.5 } };
   GC.ADDITIVE_COEF = { aggravate: 1.75, spread: 1.25 };
@@ -110,6 +111,11 @@
 
     const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
     while ((m = reShred.exec(t))) {
+      const elem = (m[1] || "").toLowerCase();
+      out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
+    }
+    const reShred2 = new RegExp("(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?(?:decreas\\w*|reduc\\w*)\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = reShred2.exec(t))) {
       const elem = (m[1] || "").toLowerCase();
       out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
     }

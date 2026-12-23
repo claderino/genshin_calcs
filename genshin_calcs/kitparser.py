@@ -134,6 +134,15 @@ def parse_effect_text(text: str) -> list[dict]:
         stat = f"enemy_res_shred:{elem}" if elem else "enemy_res_shred"
         out.append({"stat": stat, "value": float(m.group(2)) / 100.0,
                     "scope": "enemy", "note": "text: RES shred"})
+    # reversed order: "...Dendro RES will be decreased by 30%"
+    for m in re.finditer(
+        r"(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%",
+        t, re.I,
+    ):
+        elem = (m.group(1) or "").lower()
+        stat = f"enemy_res_shred:{elem}" if elem else "enemy_res_shred"
+        out.append({"stat": stat, "value": float(m.group(2)) / 100.0,
+                    "scope": "enemy", "note": "text: RES shred"})
 
     # --- elemental DMG bonuses ---
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s*" + _ELEM_RE + r"\s+dmg(?:\s+bonus)?\b", t, re.I):

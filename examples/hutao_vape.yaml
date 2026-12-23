@@ -25,32 +25,26 @@ characters:
         - {set: Crimson Witch of Flames, slot: sands,   main: {stat: hp%, value: 0.466}}
         - {set: Crimson Witch of Flames, slot: goblet,  main: {stat: pyro_dmg%, value: 0.466}}
         - {set: Crimson Witch of Flames, slot: circlet, main: {stat: cr, value: 0.311}}
-    kit_text: |
-      1-Hit DMG 53.1%
-      2-Hit DMG 58.9%
-      Charged Attack DMG 135.6%
-      Blood Blossom DMG 135.6%
-      Spirit Soother Skill DMG 303.9%
-      Spirit Soother Low-HP Skill DMG 379.9%
+    # kit comes from data/characters.yaml (real talent-10 multipliers) - no kit_text needed
     buffs:
       - {stat: atk_from_hp, value: 0.0626, scope: self, uptime: 0.85, note: "Guide to Afterlife (capped at 400% base ATK)"}
     rotation:
       time: 18
       actions:
-        - {name: E, time: 0.7, hits: [{kit: "Blood Blossom DMG", element: pyro, dmg_type: skill}]}
+        - {name: E, time: 0.7, hits: [{kit: "E Blood Blossom DMG", element: pyro, dmg_type: skill}]}
         - {name: N2C 1, time: 2.8, hits: [
-            {kit: "1-Hit DMG", element: physical, dmg_type: na},
-            {kit: "2-Hit DMG", element: physical, dmg_type: na},
-            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
+            {kit: "NA 1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA 2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA Charged Attack", element: pyro, dmg_type: ca, reaction: vaporize}]}
         - {name: N2C 2, time: 2.8, hits: [
-            {kit: "1-Hit DMG", element: physical, dmg_type: na},
-            {kit: "2-Hit DMG", element: physical, dmg_type: na},
-            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
+            {kit: "NA 1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA 2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA Charged Attack", element: pyro, dmg_type: ca, reaction: vaporize}]}
         - {name: N2C 3, time: 2.8, hits: [
-            {kit: "1-Hit DMG", element: physical, dmg_type: na},
-            {kit: "2-Hit DMG", element: physical, dmg_type: na},
-            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
-        - {name: Q, time: 1.5, hits: [{kit: "Spirit Soother Low-HP Skill DMG", element: pyro, dmg_type: burst}]}
+            {kit: "NA 1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA 2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "NA Charged Attack", element: pyro, dmg_type: ca, reaction: vaporize}]}
+        - {name: Q, time: 1.5, hits: [{kit: "Q Low HP Skill DMG", element: pyro, dmg_type: burst}]}
 
   - name: Xingqiu
     weapon: {name: Sacrificial Sword, refine: 5}
@@ -63,14 +57,11 @@ characters:
         - {set: Emblem of Severed Fate, slot: sands,   main: {stat: er, value: 0.518}}
         - {set: Emblem of Severed Fate, slot: goblet,  main: {stat: hydro_dmg%, value: 0.466}}
         - {set: Emblem of Severed Fate, slot: circlet, main: {stat: cr, value: 0.311}}
-    kit_text: |
-      Fatal Rainscreen DMG 168.6%
-      Raincutter Rain Sword DMG 97.7%
     rotation:
       time: 18
       actions:
-        - {name: E, time: 0.8, hits: [{kit: "Fatal Rainscreen DMG", element: hydro, dmg_type: skill}]}
-        - {name: Q waves, time: 2.2, hits: [{kit: "Raincutter Rain Sword DMG", element: hydro, dmg_type: burst, mult: 5}]}
+        - {name: E, time: 0.8, hits: [{kit: "E Skill DMG", element: hydro, dmg_type: skill}]}
+        - {name: Q waves, time: 2.2, hits: [{kit: "Q Sword Rain DMG", element: hydro, dmg_type: burst, mult: 5}]}
 
   - name: Yelan
     weapon: {name: Favonius Warbow, refine: 5}
@@ -105,13 +96,10 @@ characters:
         - {set: Tenacity of the Millelith, slot: sands,   main: {stat: hp%, value: 0.466}}
         - {set: Tenacity of the Millelith, slot: goblet,  main: {stat: hp%, value: 0.466}}
         - {set: Tenacity of the Millelith, slot: circlet, main: {stat: hp%, value: 0.466}}
-    kit_text: |
-      Dominus Lapidis Hold DMG 144.0%
-      Planet Befall DMG 664.8%
     buffs:
       - {stat: enemy_res_shred, value: 0.20, scope: enemy, uptime: 0.95, note: "Jade Shield: -20% all RES"}
     rotation:
       time: 18
       actions:
-        - {name: E hold, time: 1.2, hits: [{kit: "Dominus Lapidis Hold DMG", element: geo, dmg_type: skill}]}
-        - {name: Q, time: 2.0, hits: [{kit: "Planet Befall DMG", element: geo, dmg_type: burst}]}
+        - {name: E hold, time: 1.2, hits: [{kit: "E Hold DMG", element: geo, dmg_type: skill}]}
+        - {name: Q, time: 2.0, hits: [{kit: "Q Skill DMG", element: geo, dmg_type: burst}]}

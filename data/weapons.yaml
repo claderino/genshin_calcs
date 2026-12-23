@@ -1,91 +1,1224 @@
-# Bundled weapon data. Effects are R1 structured passives; refine scaling is
-# NOT modelled automatically - adjust `effects` manually for higher refines.
-# Percent substats are fractions (0.331 == 33.1%). EM is a flat number.
-staff of homa:
-  base_atk: 608
-  substat: {stat: hp%, value: 0.331}
-  effects:
-    - {stat: hp%, value: 0.20, note: "Homa passive"}
-    - {stat: atk_from_hp, value: 0.008, note: "Homa: 0.8% of Max HP as ATK"}
-    - {stat: all_dmg%, value: 0.12, note: "Homa: +12% DMG"}
-  text: "Reckless Cinnabar: HP increased by 20%. Additionally, provides an ATK Bonus based on 0.8% of the wielder's Max HP. When the wielder's HP is less than 50%, this ATK Bonus is increased by an additional 1% of Max HP. The ATK Bonus cannot exceed 400% of base ATK. All DMG increased by 12%."
-engulfing lightning:
-  base_atk: 608
-  substat: {stat: er, value: 0.551}
-  effects:
-    - {stat: er, value: 0.30, uptime: 0.6, note: "EL: +30% ER for 12s after burst"}
-    - {stat: atk_from_er, value: 0.28, note: "EL: ATK += 28% of ER above 100% (max 80%)"}
-  text: "Timeless Dream: ATK increased by 28% of Energy Recharge over the base 100%. Max 80%. After using Elemental Burst, gain 30% Energy Recharge for 12s."
-the catch:
-  base_atk: 510
-  substat: {stat: er, value: 0.459}
-  effects:
-    - {stat: burst_dmg%, value: 0.32, note: "The Catch R5: +32% burst DMG"}
-  text: "Shanty: Increases Elemental Burst DMG by 32% (R5) and CRIT Rate by 12%."
-sacrificial sword:
-  base_atk: 565
-  substat: {stat: er, value: 0.306}
-  text: "Composed: after damaging an opponent with an Elemental Skill, the skill has a chance to end its own CD. Energy refund not modelled."
-favonius sword:
-  base_atk: 454
-  substat: {stat: er, value: 0.613}
-  text: "Windfall: CRIT hits generate energy particles. Not modelled (energy economy)."
-favonius lance:
-  base_atk: 565
-  substat: {stat: er, value: 0.306}
-  text: "Windfall: CRIT hits generate energy particles. Not modelled."
-favonius warbow:
-  base_atk: 454
-  substat: {stat: er, value: 0.613}
-  text: "Windfall: CRIT hits generate energy particles. Not modelled."
+alley hunter:
+  base_atk: 564.8
+  name: Alley Hunter
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: While the character equipped with this weapon is in the party but not on the
+    field, their DMG increases by 2% every second up to a max of 20%. When the character
+    is on the field for more than 4s, the aforementioned DMG buff decreases by 4%
+    per second until it reaches 0%.
+  weapon_type: bow
+amber bead:
+  base_atk: 0.0
+  name: Amber Bead
+  rarity: 3
+  substat: {}
+  text: Normal Attack hits increase all Elemental DMG by 6% for 6s. Max 2 stacks.
+  weapon_type: catalyst
+amos' bow:
+  base_atk: 608.1
+  name: Amos' Bow
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases Normal and Charged Attack DMG by 12%. After a Normal or Charged
+    Attack is fired, DMG dealt increases by a further 8% every 0.1s the arrow is in
+    the air for up to 5 times.
+  weapon_type: bow
+apprentice's notes:
+  base_atk: 170.8
+  name: Apprentice's Notes
+  rarity: 1
+  substat: {}
+  text: ''
+  weapon_type: catalyst
 aqua simulacra:
   base_atk: 542
-  substat: {stat: cd, value: 0.882}
   effects:
-    - {stat: all_dmg%, value: 0.20, note: "Aqua: +20% DMG"}
-  text: "Butter Crab: HP increased by 20%? No - Aqua Simulacra: DMG increased by 20%; when enemies nearby, DMG dealt by wielder increased by 20% (modelled as the flat +20%)."
-primordial jade cutter:
-  base_atk: 542
-  substat: {stat: cr, value: 0.441}
+  - note: 'Aqua: +20% DMG'
+    stat: all_dmg%
+    value: 0.2
+  substat:
+    stat: cd
+    value: 0.882
+  text: 'Butter Crab: HP increased by 20%? No - Aqua Simulacra: DMG increased by 20%;
+    when enemies nearby, DMG dealt by wielder increased by 20% (modelled as the flat
+    +20%).'
+aquila favonia:
+  base_atk: 674.3
+  name: Aquila Favonia
+  rarity: 5
+  substat:
+    stat: physical_dmg%
+    value: 0.4135
+  text: 'ATK is increased by 20%. Triggers on taking DMG: the soul of the Falcon of
+    the West awakens, holding the banner of resistance aloft, regenerating HP equal
+    to 100% of ATK and dealing 200% of ATK as DMG to surrounding opponents. This effect
+    can only occur once every 15s.'
+  weapon_type: sword_one_hand
+beginner's protector:
+  base_atk: 170.8
+  name: Beginner's Protector
+  rarity: 1
+  substat: {}
+  text: ''
+  weapon_type: pole
+black tassel:
+  base_atk: 354.4
+  name: Black Tassel
+  rarity: 3
+  substat:
+    stat: hp%
+    value: 0.4692
+  text: Increases DMG against slimes by 40%.
+  weapon_type: pole
+blackcliff agate:
+  base_atk: 509.6
+  name: Blackcliff Agate
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.5513
+  text: After defeating an enemy, ATK is increased by 12% for 30s. This effect has
+    a maximum of 3 stacks, and the duration of each stack is independent of the others.
+  weapon_type: catalyst
+blackcliff longsword:
+  base_atk: 564.8
+  name: Blackcliff Longsword
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.3675
+  text: After defeating an opponent, ATK is increased by 12% for 30s. This effect
+    has a maximum of 3 stacks, and the duration of each stack is independent of the
+    others.
+  weapon_type: sword_one_hand
+blackcliff pole:
+  base_atk: 509.6
+  name: Blackcliff Pole
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.5513
+  text: After defeating an enemy, ATK is increased by 12% for 30s. This effect has
+    a maximum of 3 stacks, and the duration of each stack is independent of the others.
+  weapon_type: pole
+blackcliff slasher:
+  base_atk: 509.6
+  name: Blackcliff Slasher
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.5513
+  text: After defeating an opponent, ATK is increased by 12% for 30s. This effect
+    has a maximum of 3 stacks, and the duration of each stack is independent of the
+    others.
+  weapon_type: claymore
+blackcliff warbow:
+  base_atk: 564.8
+  name: Blackcliff Warbow
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.3675
+  text: After defeating an enemy, ATK is increased by 12% for 30s. This effect has
+    a maximum of 3 stacks, and the duration of each stack is independent of the others.
+  weapon_type: bow
+bloodtainted greatsword:
+  base_atk: 354.4
+  name: Bloodtainted Greatsword
+  rarity: 3
+  substat:
+    stat: em
+    value: 187.4352
+  text: Increases DMG dealt against opponents affected by Pyro or Electro by 12%.
+  weapon_type: claymore
+boreas precocity:
+  base_atk: 0.0
+  name: Boreas Precocity
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: sword_one_hand
+compound bow:
+  base_atk: 454.4
+  name: Compound Bow
+  rarity: 4
+  substat:
+    stat: physical_dmg%
+    value: 0.6897
+  text: Normal Attack and Charged Attack hits increase ATK by 4% and Normal ATK SPD
+    by 1.2% for 6s. Max 4 stacks. Can only occur once every 0.3s.
+  weapon_type: bow
+cool steel:
+  base_atk: 401.3
+  name: Cool Steel
+  rarity: 3
+  substat:
+    stat: atk%
+    value: 0.3519
+  text: Increases DMG against opponents affected by Hydro or Cryo by 12%.
+  weapon_type: sword_one_hand
+crescent pike:
+  base_atk: 564.8
+  name: Crescent Pike
+  rarity: 4
+  substat:
+    stat: physical_dmg%
+    value: 0.3449
+  text: After picking up an Elemental Orb/Particle, Normal and Charged Attacks deal
+    additional DMG equal to 20% of ATK for 5s.
+  weapon_type: pole
+dark iron sword:
+  base_atk: 401.3
+  name: Dark Iron Sword
+  rarity: 3
+  substat:
+    stat: em
+    value: 140.5764
+  text: Upon causing an Overloaded, Superconduct, Electro-Charged, or an Electro-infused
+    Swirl reaction, ATK is increased by 20% for 12s.
+  weapon_type: sword_one_hand
+deathmatch:
+  base_atk: 454.4
+  name: Deathmatch
+  rarity: 4
+  substat:
+    stat: cr
+    value: 0.3675
+  text: If there are at least 2 opponents nearby, ATK is increased by 16% and DEF
+    is increased by 16%. If there are less than 2 opponents nearby, ATK is increased
+    by 24%.
+  weapon_type: pole
+debate club:
+  base_atk: 401.3
+  name: Debate Club
+  rarity: 3
+  substat:
+    stat: atk%
+    value: 0.3519
+  text: After using an Elemental Skill, on hit, Normal and Charged Attacks deal additional
+    DMG equal to 60% of ATK in a small AoE. Effect lasts 15s. DMG can only occur once
+    every 3s.
+  weapon_type: claymore
+deicide:
+  base_atk: 0.0
+  name: Deicide
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: pole
+diamond visage:
+  base_atk: 0.0
+  name: Diamond Visage
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: catalyst
+dragon's bane:
+  base_atk: 454.4
+  name: Dragon's Bane
+  rarity: 4
+  substat:
+    stat: em
+    value: 220.512
+  text: Increases DMG against opponents affected by Hydro or Pyro by 20%.
+  weapon_type: pole
+dragonspine spear:
+  base_atk: 454.4
+  name: Dragonspine Spear
+  rarity: 4
+  substat:
+    stat: physical_dmg%
+    value: 0.6897
+  text: Hitting an opponent with Normal and Charged Attacks has a 60% chance of forming
+    and dropping an Everfrost Icicle above them, dealing AoE DMG equal to 80% of ATK.
+    Opponents affected by Cryo are instead dealt DMG equal to 200% of ATK. Can only
+    occur once every 10s.
+  weapon_type: pole
+dull blade:
+  base_atk: 170.8
+  name: Dull Blade
+  rarity: 1
+  substat: {}
+  text: ''
+  weapon_type: sword_one_hand
+ebony bow:
+  base_atk: 0.0
+  name: Ebony Bow
+  rarity: 3
+  substat: {}
+  text: Increases DMG against mechanoid Ruin opponents by 40%.
+  weapon_type: bow
+elegy for the end:
+  base_atk: 608.1
+  name: Elegy for the End
+  rarity: 5
+  substat:
+    stat: er
+    value: 0.5513
+  text: 'A part of the "Millennial Movement" that wanders amidst the winds. Increases
+    Elemental Mastery by 60. When the Elemental Skills or Elemental Bursts of the
+    character wielding this weapon hit opponents, that character gains a Sigil of
+    Remembrance. This effect can be triggered once every 0.2s and can be triggered
+    even if said character is not on the field. When you possess 4 Sigils of Remembrance,
+    all of them will be consumed and all nearby party members will obtain the "Millennial
+    Movement: Farewell Song" effect for 12s. "Millennial Movement: Farewell Song"
+    increases Elemental Mastery by 100 and increases ATK by 20%. Once this effect
+    is triggered, you will not gain Sigils of Remembrance for 20s. Of the many effects
+    of the "Millennial Movement," buffs of the same type will not stack.'
+  weapon_type: bow
+emerald orb:
+  base_atk: 448.2
+  name: Emerald Orb
+  rarity: 3
+  substat:
+    stat: em
+    value: 93.7176
+  text: Upon causing a Vaporize, Electro-Charged, Frozen, or a Hydro-infused Swirl
+    reaction, increases ATK by 20% for 12s.
+  weapon_type: catalyst
+engulfing lightning:
+  base_atk: 608
   effects:
-    - {stat: hp%, value: 0.20, note: "PJC passive"}
-    - {stat: atk_from_hp, value: 0.012, note: "PJC: 1.2% of Max HP as ATK"}
-  text: "Protector's Virtue: HP increased by 20%. Additionally, provides an ATK Bonus based on 1.2% of the wielder's Max HP."
+  - note: 'EL: +30% ER for 12s after burst'
+    stat: er
+    uptime: 0.6
+    value: 0.3
+  - note: 'EL: ATK += 28% of ER above 100% (max 80%)'
+    stat: atk_from_er
+    value: 0.28
+  substat:
+    stat: er
+    value: 0.551
+  text: 'Timeless Dream: ATK increased by 28% of Energy Recharge over the base 100%.
+    Max 80%. After using Elemental Burst, gain 30% Energy Recharge for 12s.'
+eye of perception:
+  base_atk: 454.4
+  name: Eye of Perception
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.5513
+  text: Normal and Charged Attacks have a 50% chance to fire a Bolt of Perception,
+    dealing 240% ATK as DMG. This bolt can bounce between opponents a maximum of 4
+    times. This effect can occur once every 12s.
+  weapon_type: catalyst
+favonius codex:
+  base_atk: 509.6
+  name: Favonius Codex
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.4594
+  text: CRIT Hits have a 60% chance to generate a small amount of Elemental Particles,
+    which will regenerate 6 Energy for the character. Can only occur once every 12s.
+  weapon_type: catalyst
+favonius greatsword:
+  base_atk: 454.4
+  name: Favonius Greatsword
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.6125
+  text: CRIT Hits have a 60% chance to generate a small amount of Elemental Particles,
+    which will regenerate 6 Energy for the character. Can only occur once every 12s.
+  weapon_type: claymore
+favonius lance:
+  base_atk: 564.8
+  name: Favonius Lance
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.3063
+  text: CRIT Hits have a 60% chance to generate a small amount of Elemental Particles,
+    which will regenerate 6 Energy for the character. Can only occur once every 12s.
+  weapon_type: pole
+favonius sword:
+  base_atk: 454.4
+  name: Favonius Sword
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.6125
+  text: CRIT Hits have a 60% chance to generate a small amount of Elemental Particles,
+    which will regenerate 6 Energy for the character. Can only occur once every 12s.
+  weapon_type: sword_one_hand
+favonius warbow:
+  base_atk: 454.4
+  name: Favonius Warbow
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.6125
+  text: CRIT Hits have a 60% chance to generate a small amount of Elemental Particles,
+    which will regenerate 6 Energy for the character. Can only occur once every 12s.
+  weapon_type: bow
+ferrous shadow:
+  base_atk: 401.3
+  name: Ferrous Shadow
+  rarity: 3
+  substat:
+    stat: hp%
+    value: 0.3519
+  text: When HP falls below 70%, increases Charged Attack DMG by 30% and Charged Attacks
+    become harder to interrupt.
+  weapon_type: claymore
+festering desire:
+  base_atk: 509.6
+  name: Festering Desire
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.4594
+  text: Increases Elemental Skill DMG by 16% and Elemental Skill CRIT Rate by 6%.
+  weapon_type: sword_one_hand
+fillet blade:
+  base_atk: 401.3
+  name: Fillet Blade
+  rarity: 3
+  substat:
+    stat: atk%
+    value: 0.3519
+  text: On hit, has a 50% chance to deal 240% ATK DMG to a single opponent. Can only
+    occur once every 15s.
+  weapon_type: sword_one_hand
+frostbearer:
+  base_atk: 509.6
+  name: Frostbearer
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Hitting an opponent with Normal and Charged Attacks has a 60% chance of forming
+    and dropping an Everfrost Icicle above them, dealing AoE DMG equal to 80% of ATK.
+    Opponents affected by Cryo are instead dealt DMG equal to 200% of ATK. Can only
+    occur once every 10s.
+  weapon_type: catalyst
+halberd:
+  base_atk: 448.2
+  name: Halberd
+  rarity: 3
+  substat:
+    stat: atk%
+    value: 0.2346
+  text: Normal Attacks deal an additional 160% ATK as DMG. Can only occur once every
+    10s.
+  weapon_type: pole
+harbinger of dawn:
+  base_atk: 401.3
+  name: Harbinger of Dawn
+  rarity: 3
+  substat:
+    stat: cd
+    value: 0.4686
+  text: When HP is above 90%, increases CRIT Rate by 14%.
+  weapon_type: sword_one_hand
+hunter's bow:
+  base_atk: 170.8
+  name: Hunter's Bow
+  rarity: 1
+  substat: {}
+  text: ''
+  weapon_type: bow
+iron point:
+  base_atk: 241.9
+  name: Iron Point
+  rarity: 2
+  substat: {}
+  text: ''
+  weapon_type: pole
+iron sting:
+  base_atk: 509.6
+  name: Iron Sting
+  rarity: 4
+  substat:
+    stat: em
+    value: 165.384
+  text: Dealing Elemental DMG increases all DMG by 6% for 6s. Max 2 stacks. Can occur
+    once every 1s.
+  weapon_type: sword_one_hand
+lion's roar:
+  base_atk: 509.6
+  name: Lion's Roar
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Increases DMG against opponents affected by Pyro or Electro by 20%.
+  weapon_type: sword_one_hand
+lithic blade:
+  base_atk: 509.6
+  name: Lithic Blade
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: For every character in the party who hails from Liyue, the character who equips
+    this weapon gains a 7% ATK increase and a 3% CRIT Rate increase. This effect stacks
+    up to 4 times.
+  weapon_type: claymore
+lithic spear:
+  base_atk: 564.8
+  name: Lithic Spear
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: For every character in the party who hails from Liyue, the character who equips
+    this weapon gains a 7% ATK increase and a 3% CRIT Rate increase. This effect stacks
+    up to 4 times.
+  weapon_type: pole
+lost ballade:
+  base_atk: 0.0
+  name: Lost Ballade
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: catalyst
+lost prayer to the sacred winds:
+  base_atk: 608.1
+  name: Lost Prayer to the Sacred Winds
+  rarity: 5
+  substat:
+    stat: cr
+    value: 0.3308
+  text: Increases Movement SPD by 10%. When in battle, gain an 8% Elemental DMG Bonus
+    every 4s. Max 4 stacks. Lasts until the character falls or leaves combat.
+  weapon_type: catalyst
+magic guide:
+  base_atk: 354.4
+  name: Magic Guide
+  rarity: 3
+  substat:
+    stat: em
+    value: 187.4352
+  text: Increases DMG against opponents affected by Hydro or Electro by 12%.
+  weapon_type: catalyst
+mappa mare:
+  base_atk: 564.8
+  name: Mappa Mare
+  rarity: 4
+  substat:
+    stat: em
+    value: 110.256
+  text: Triggering an Elemental reaction grants a 8% Elemental DMG Bonus for 10s.
+    Max 2 stacks.
+  weapon_type: catalyst
+memory of dust:
+  base_atk: 608.1
+  name: Memory of Dust
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases Shield Strength by 20%. Scoring hits on opponents increases ATK
+    by 4% for 8s. Max 5 stacks. Can only occur once every 0.3s. While protected by
+    a shield, this ATK increase effect is increased by 100%.
+  weapon_type: catalyst
+messenger:
+  base_atk: 448.2
+  name: Messenger
+  rarity: 3
+  substat:
+    stat: cd
+    value: 0.3124
+  text: Charged Attack hits on weak points deal an additional 100% ATK DMG as CRIT
+    DMG. Can only occur once every 10s.
+  weapon_type: bow
+mirror breaker:
+  base_atk: 0.0
+  name: Mirror Breaker
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: bow
 mistsplitter reforged:
   base_atk: 674
-  substat: {stat: cd, value: 0.662}
   effects:
-    - {stat: all_dmg%, value: 0.12, note: "Mistsplitter: +12% all elemental DMG"}
-    - {stat: electro_dmg%, value: 0.28, uptime: 1.0, note: "Mistsplitter 3 stacks (electro wielder only - adjust element per wielder)"}
-  text: "Mistsplitter's Emblem: Gain 12% All Elemental DMG Bonus and 1/2/3 stacks of Mistsplitter's Emblem. At 3 stacks, the wielder gains 28% Elemental DMG Bonus of their own element."
+  - note: 'Mistsplitter: +12% all elemental DMG'
+    stat: all_dmg%
+    value: 0.12
+  - note: Mistsplitter 3 stacks (electro wielder only - adjust element per wielder)
+    stat: electro_dmg%
+    uptime: 1.0
+    value: 0.28
+  substat:
+    stat: cd
+    value: 0.662
+  text: 'Mistsplitter''s Emblem: Gain 12% All Elemental DMG Bonus and 1/2/3 stacks
+    of Mistsplitter''s Emblem. At 3 stacks, the wielder gains 28% Elemental DMG Bonus
+    of their own element.'
+old merc's pal:
+  base_atk: 241.9
+  name: Old Merc's Pal
+  rarity: 2
+  substat: {}
+  text: ''
+  weapon_type: claymore
+one side:
+  base_atk: 0.0
+  name: One Side
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: sword_one_hand
+otherworldly story:
+  base_atk: 401.3
+  name: Otherworldly Story
+  rarity: 3
+  substat:
+    stat: er
+    value: 0.3905
+  text: Picking up an Elemental Energy Orb/Particle recovers 1% HP.
+  weapon_type: catalyst
+pocket grimoire:
+  base_atk: 241.9
+  name: Pocket Grimoire
+  rarity: 2
+  substat: {}
+  text: ''
+  weapon_type: catalyst
+primordial jade cutter:
+  base_atk: 541.8
+  effects:
+  - note: PJC passive
+    stat: hp%
+    value: 0.2
+  - note: 'PJC: 1.2% of Max HP as ATK'
+    stat: atk_from_hp
+    value: 0.012
+  name: Primordial Jade Cutter
+  rarity: 5
+  substat:
+    stat: cr
+    value: 0.441
+  text: ''
+  weapon_type: sword_one_hand
+primordial jade winged-spear:
+  base_atk: 674.3
+  name: Primordial Jade Winged-Spear
+  rarity: 5
+  substat:
+    stat: cr
+    value: 0.2205
+  text: On hit, increases ATK by 3.2% for 6s. Max 7 stacks. This effect can only occur
+    once every 0.3s. While in possession of the maximum possible stacks, DMG dealt
+    is increased by 12%.
+  weapon_type: pole
+prototype amber:
+  base_atk: 509.6
+  name: Prototype Amber
+  rarity: 4
+  substat:
+    stat: hp%
+    value: 0.4135
+  text: Using an Elemental Burst regenerates 4 Energy every 2s for 6s. All party members
+    will regenerate 4% HP every 2s for this duration.
+  weapon_type: catalyst
+prototype archaic:
+  base_atk: 564.8
+  name: Prototype Archaic
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: On hit, Normal or Charged Attacks have a 50% chance to deal an additional
+    240% ATK DMG to opponents within a small AoE. Can only occur once every 15s.
+  weapon_type: claymore
+prototype crescent:
+  base_atk: 509.6
+  name: Prototype Crescent
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Charged Attack hits on weak points increase Movement SPD by 10% and ATK by
+    36% for 10s.
+  weapon_type: bow
+prototype rancour:
+  base_atk: 564.8
+  name: Prototype Rancour
+  rarity: 4
+  substat:
+    stat: physical_dmg%
+    value: 0.3449
+  text: On hit, Normal or Charged Attacks increase ATK and DEF by 4% for 6s. Max 4
+    stacks. This effect can only occur once every 0.3s.
+  weapon_type: sword_one_hand
+prototype starglitter:
+  base_atk: 509.6
+  name: Prototype Starglitter
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.4594
+  text: After using an Elemental Skill, increases Normal and Charged Attack DMG by
+    8% for 12s. Max 2 stacks.
+  weapon_type: pole
+quartz:
+  base_atk: 0.0
+  name: Quartz
+  rarity: 3
+  substat: {}
+  text: Upon causing an Overloaded, Melt, Burning, Vaporize, or a Pyro-infused Swirl
+    reaction, ATK is increased by 20% for 12s.
+  weapon_type: claymore
+rainslasher:
+  base_atk: 509.6
+  name: Rainslasher
+  rarity: 4
+  substat:
+    stat: em
+    value: 165.384
+  text: Increases DMG against opponents affected by Hydro or Electro by 20%.
+  weapon_type: claymore
+raven bow:
+  base_atk: 448.2
+  name: Raven Bow
+  rarity: 3
+  substat:
+    stat: em
+    value: 93.7176
+  text: Increases DMG against opponents affected by Hydro or Pyro by 12%.
+  weapon_type: bow
+recurve bow:
+  base_atk: 354.4
+  name: Recurve Bow
+  rarity: 3
+  substat:
+    stat: hp%
+    value: 0.4692
+  text: Defeating an opponent restores 8% HP.
+  weapon_type: bow
+royal bow:
+  base_atk: 509.6
+  name: Royal Bow
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Upon damaging an opponent, increases CRIT Rate by 8%. Max 5 stacks. A CRIT
+    Hit removes all stacks.
+  weapon_type: bow
+royal greatsword:
+  base_atk: 564.8
+  name: Royal Greatsword
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: Upon damaging an opponent, increases CRIT Rate by 8%. Max 5 stacks. A CRIT
+    Hit removes all stacks.
+  weapon_type: claymore
+royal grimoire:
+  base_atk: 564.8
+  name: Royal Grimoire
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: Upon damaging an opponent, increases CRIT Rate by 8%. Max 5 stacks. A CRIT
+    Hit removes all stacks.
+  weapon_type: catalyst
+royal longsword:
+  base_atk: 509.6
+  name: Royal Longsword
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Upon damaging an opponent, increases CRIT Rate by 8%. Max 5 stacks. A CRIT
+    Hit removes all stacks.
+  weapon_type: sword_one_hand
+royal spear:
+  base_atk: 564.8
+  name: Royal Spear
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.2756
+  text: Upon damaging an opponent, increases CRIT Rate by 8%. Max 5 stacks. A CRIT
+    Hit removes all stacks.
+  weapon_type: pole
+rust:
+  base_atk: 509.6
+  name: Rust
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Increases Normal Attack DMG by 40% but decreases Charged Attack DMG by 10%.
+  weapon_type: bow
+sacrificial bow:
+  base_atk: 564.8
+  name: Sacrificial Bow
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.3063
+  text: After damaging an opponent with an Elemental Skill, the skill has a 40% chance
+    to end its own CD. Can only occur once every 30s.
+  weapon_type: bow
+sacrificial fragments:
+  base_atk: 454.4
+  name: Sacrificial Fragments
+  rarity: 4
+  substat:
+    stat: em
+    value: 220.512
+  text: After damaging an opponent with an Elemental Skill, the skill has a 40% chance
+    to end its own CD. Can only occur once every 30s.
+  weapon_type: catalyst
+sacrificial greatsword:
+  base_atk: 564.8
+  name: Sacrificial Greatsword
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.3063
+  text: After damaging an opponent with an Elemental Skill, the skill has a 40% chance
+    to end its own CD. Can only occur once every 30s.
+  weapon_type: claymore
+sacrificial sword:
+  base_atk: 454.4
+  name: Sacrificial Sword
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.6125
+  text: After damaging an opponent with an Elemental Skill, the skill has a 40% chance
+    to end its own CD. Can only occur once every 30s.
+  weapon_type: sword_one_hand
+seasoned hunter's bow:
+  base_atk: 241.9
+  name: Seasoned Hunter's Bow
+  rarity: 2
+  substat: {}
+  text: ''
+  weapon_type: bow
+serpent spine:
+  base_atk: 509.6
+  name: Serpent Spine
+  rarity: 4
+  substat:
+    stat: cr
+    value: 0.2756
+  text: Every 4s a character is on the field, they will deal 6% more DMG and take
+    3% more DMG. This effect has a maximum of 5 stacks and will not be reset if the
+    character leaves the field, but will be reduced by 1 stack when the character
+    takes DMG.
+  weapon_type: claymore
+sharpshooter's oath:
+  base_atk: 401.3
+  name: Sharpshooter's Oath
+  rarity: 3
+  substat:
+    stat: cd
+    value: 0.4686
+  text: Increases DMG against weak spots by 24%.
+  weapon_type: bow
+silver sword:
+  base_atk: 241.9
+  name: Silver Sword
+  rarity: 2
+  substat: {}
+  text: ''
+  weapon_type: sword_one_hand
+skyrider greatsword:
+  base_atk: 401.3
+  name: Skyrider Greatsword
+  rarity: 3
+  substat:
+    stat: physical_dmg%
+    value: 0.4392
+  text: On hit, Normal or Charged Attacks increase ATK by 6% for 6s. Max 4 stacks.
+    Can occur once every 0.5s.
+  weapon_type: claymore
+skyrider sword:
+  base_atk: 354.4
+  name: Skyrider Sword
+  rarity: 3
+  substat:
+    stat: er
+    value: 0.5207
+  text: Using an Elemental Burst grants a 12% increase in ATK and Movement SPD for
+    15s.
+  weapon_type: sword_one_hand
+skyward atlas:
+  base_atk: 674.3
+  name: Skyward Atlas
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.3308
+  text: Increases Elemental DMG Bonus by 12%. Normal Attack hits have a 50% chance
+    to earn the favor of the clouds, which actively seek out nearby opponents to attack
+    for 15s, dealing 160% ATK DMG. Can only occur once every 30s.
+  weapon_type: catalyst
+skyward blade:
+  base_atk: 608.1
+  name: Skyward Blade
+  rarity: 5
+  substat:
+    stat: er
+    value: 0.5513
+  text: 'CRIT Rate increased by 4%. Gains Skypiercing Might upon using an Elemental
+    Burst: Increases Movement SPD by 10%, increases ATK SPD by 10%, and Normal and
+    Charged hits deal additional DMG equal to 20% of ATK. Skypiercing Might lasts
+    for 12s.'
+  weapon_type: sword_one_hand
+skyward harp:
+  base_atk: 674.3
+  name: Skyward Harp
+  rarity: 5
+  substat:
+    stat: cr
+    value: 0.2205
+  text: Increases CRIT DMG by 20%. Hits have a 60% chance to inflict a small AoE attack,
+    dealing 125% Physical ATK DMG. Can only occur once every 4s.
+  weapon_type: bow
+skyward pride:
+  base_atk: 674.3
+  name: Skyward Pride
+  rarity: 5
+  substat:
+    stat: er
+    value: 0.3675
+  text: Increases all DMG by 8%. After using an Elemental Burst, Normal or Charged
+    Attack, on hit, creates a vacuum blade that does 80% of ATK as DMG to opponents
+    along its path. Lasts for 20s or 8 vacuum blades.
+  weapon_type: claymore
+skyward spine:
+  base_atk: 674.3
+  name: Skyward Spine
+  rarity: 5
+  substat:
+    stat: er
+    value: 0.3675
+  text: Increases CRIT Rate by 8% and increases Normal ATK SPD by 12%. Additionally,
+    Normal and Charged Attacks hits on opponents have a 50% chance to trigger a vacuum
+    blade that deals 40% of ATK as DMG in a small AoE. This effect can occur no more
+    than once every 2s.
+  weapon_type: pole
+slingshot:
+  base_atk: 354.4
+  name: Slingshot
+  rarity: 3
+  substat:
+    stat: cr
+    value: 0.3124
+  text: If a Normal or Charged Attack hits a target within 0.3s of being fired, increases
+    DMG by 36%. Otherwise, decreases DMG by 10%.
+  weapon_type: bow
+snow-tombed starsilver:
+  base_atk: 564.8
+  name: Snow-Tombed Starsilver
+  rarity: 4
+  substat:
+    stat: physical_dmg%
+    value: 0.3449
+  text: Hitting an opponent with Normal and Charged Attacks has a 60% chance of forming
+    and dropping an Everfrost Icicle above them, dealing AoE DMG equal to 80% of ATK.
+    Opponents affected by Cryo are instead dealt DMG equal to 200% of ATK. Can only
+    occur once every 10s.
+  weapon_type: claymore
+solar pearl:
+  base_atk: 509.6
+  name: Solar Pearl
+  rarity: 4
+  substat:
+    stat: cr
+    value: 0.2756
+  text: Normal Attack hits increase Elemental Skill and Elemental Burst DMG by 20%
+    for 6s. Likewise, Elemental Skill or Elemental Burst hits increase Normal Attack
+    DMG by 20% for 6s.
+  weapon_type: catalyst
+staff of homa:
+  base_atk: 608.1
+  effects:
+  - note: Homa passive
+    stat: hp%
+    value: 0.2
+  - note: 'Homa: 0.8% of Max HP as ATK'
+    stat: atk_from_hp
+    value: 0.008
+  - note: 'Homa: +12% DMG'
+    stat: all_dmg%
+    value: 0.12
+  name: Staff of Homa
+  rarity: 5
+  substat:
+    stat: cd
+    value: 0.6615
+  text: HP increased by 20%. Additionally, provides an ATK Bonus based on 0.8% of
+    the wielder's Max HP. When the wielder's HP is less than 50%, this ATK Bonus is
+    increased by an additional 1% of Max HP.
+  weapon_type: pole
+summit shaper:
+  base_atk: 608.1
+  name: Summit Shaper
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases Shield Strength by 20%. Scoring hits on opponents increases ATK
+    by 4% for 8s. Max 5 stacks. Can only occur once every 0.3s. While protected by
+    a shield, this ATK increase effect is increased by 100%.
+  weapon_type: sword_one_hand
+sword of descension:
+  base_atk: 440.2
+  name: Sword of Descension
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.3519
+  text: Hitting opponents with Normal and Charged Attacks grants a 50% chance to deal
+    200% ATK as DMG in a small AoE. This effect can only occur once every 10s. Additionally,
+    if the Traveler equips the Sword of Descension, their ATK is increased by 66.
+  weapon_type: sword_one_hand
+the alley flash:
+  base_atk: 620.0
+  name: The Alley Flash
+  rarity: 4
+  substat:
+    stat: em
+    value: 55.1279
+  text: Increases DMG dealt by the character equipping this weapon by 12%. Taking
+    DMG disables this effect for 5s.
+  weapon_type: sword_one_hand
+the bell:
+  base_atk: 509.6
+  name: The Bell
+  rarity: 4
+  substat:
+    stat: hp%
+    value: 0.4135
+  text: Taking DMG generates a shield which absorbs DMG up to 20% of Max HP. This
+    shield lasts for 10s or until broken, and can only be triggered once every 45s.
+    While protected by the shield, the character gains 12% increased DMG.
+  weapon_type: claymore
+the black sword:
+  base_atk: 509.6
+  name: The Black Sword
+  rarity: 4
+  substat:
+    stat: cr
+    value: 0.2756
+  text: Increases DMG dealt by Normal and Charged Attacks by 20%. Additionally, regenerates
+    60% of ATK as HP when Normal and Charged Attacks score a CRIT Hit. This effect
+    can occur once every 5s.
+  weapon_type: sword_one_hand
+the catch:
+  base_atk: 510
+  effects:
+  - note: 'The Catch R5: +32% burst DMG'
+    stat: burst_dmg%
+    value: 0.32
+  substat:
+    stat: er
+    value: 0.459
+  text: 'Shanty: Increases Elemental Burst DMG by 32% (R5) and CRIT Rate by 12%.'
+the flagstaff:
+  base_atk: 0.0
+  name: The Flagstaff
+  rarity: 3
+  substat: {}
+  text: Defeating an opponent restores 8% HP.
+  weapon_type: pole
+the flute:
+  base_atk: 509.6
+  name: The Flute
+  rarity: 4
+  substat:
+    stat: atk%
+    value: 0.4135
+  text: Normal or Charged Attacks grant a Harmonic on hits. Gaining 5 Harmonics triggers
+    the power of music and deals 100% ATK DMG to surrounding opponents. Harmonics
+    last up to 30s, and a maximum of 1 can be gained every 0.5s.
+  weapon_type: sword_one_hand
+the other side:
+  base_atk: 0.0
+  name: The Other Side
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: claymore
 the stringless:
-  base_atk: 510
-  substat: {stat: em, value: 165}
+  base_atk: 509.6
   effects:
-    - {stat: skill_dmg%, value: 0.48, note: "Stringless R5"}
-    - {stat: burst_dmg%, value: 0.48, note: "Stringless R5"}
-  text: "Arrowless Song: Increases Elemental Skill and Elemental Burst DMG by 48% (R5)."
-xiphos' moonlight:
-  base_atk: 542
-  substat: {stat: em, value: 165}
-  text: "Jinni's Whisper: for every 1000 EM the wielder has, ER +0.36%? Model via buffs if needed."
-iron sting:
-  base_atk: 510
-  substat: {stat: em, value: 165}
-  text: "Infusion Arrow: dealing Elemental DMG increases DMG by 6%/stack (model via buffs if needed)."
+  - note: Stringless R5
+    stat: skill_dmg%
+    value: 0.48
+  - note: Stringless R5
+    stat: burst_dmg%
+    value: 0.48
+  name: The Stringless
+  rarity: 4
+  substat:
+    stat: em
+    value: 165.384
+  text: Increases Elemental Skill and Elemental Burst DMG by 24%.
+  weapon_type: bow
+the unforged:
+  base_atk: 608.1
+  name: The Unforged
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases Shield Strength by 20%. Scoring hits on opponents increases ATK
+    by 4% for 8s. Max 5 stacks. Can only occur once every 0.3s. While protected by
+    a shield, this ATK increase effect is increased by 100%.
+  weapon_type: claymore
+the viridescent hunt:
+  base_atk: 509.6
+  name: The Viridescent Hunt
+  rarity: 4
+  substat:
+    stat: cr
+    value: 0.2756
+  text: Upon hit, Normal and Aimed Shot Attacks have a 50% chance to generate a Cyclone,
+    which will continuously attract surrounding opponents, dealing 40% of ATK as DMG
+    to these opponents every 0.5s for 4s. This effect can only occur once every 14s.
+  weapon_type: bow
+the widsith:
+  base_atk: 509.6
+  name: The Widsith
+  rarity: 4
+  substat:
+    stat: cd
+    value: 0.5513
+  text: 'When the character takes the field, they will gain a random theme song for
+    10s. This can only occur once every 30s. Recitative: ATK is increased by 60%.
+    Aria: Increases all Elemental DMG by 48%. Interlude: Elemental Mastery is increased
+    by 240.'
+  weapon_type: catalyst
+thrilling tales of dragon slayers:
+  base_atk: 401.3
+  name: Thrilling Tales of Dragon Slayers
+  rarity: 3
+  substat:
+    stat: hp%
+    value: 0.3519
+  text: When switching characters, the new character taking the field has their ATK
+    increased by 24% for 10s. This effect can only occur once every 20s.
+  weapon_type: catalyst
+traveler's handy sword:
+  base_atk: 448.2
+  name: Traveler's Handy Sword
+  rarity: 3
+  substat:
+    stat: def%
+    value: 0.2928
+  text: Each Elemental Orb or Particle collected restores 1% HP.
+  weapon_type: sword_one_hand
+twin nephrite:
+  base_atk: 448.2
+  name: Twin Nephrite
+  rarity: 3
+  substat:
+    stat: cr
+    value: 0.1562
+  text: Defeating an opponent increases Movement SPD and ATK by 12% for 15s.
+  weapon_type: catalyst
+uprising satire:
+  base_atk: 0.0
+  name: Uprising Satire
+  rarity: 5
+  substat: {}
+  text: ''
+  weapon_type: claymore
 viridescent hunt:
   base_atk: 510
-  substat: {stat: cr, value: 0.276}
-  text: "Verdant Wind: chance to summon a Cyclone. Not modelled."
-skyward harp:
-  base_atk: 674
-  substat: {stat: cr, value: 0.221}
-  text: "Echoing Ballad: chance for AoE ATK. Not modelled."
-black tassel:
-  base_atk: 354
-  substat: {stat: hp%, value: 0.469}
-  text: "Sharp: increases DMG against slimes. Not modelled."
+  substat:
+    stat: cr
+    value: 0.276
+  text: 'Verdant Wind: chance to summon a Cyclone. Not modelled.'
+vortex vanquisher:
+  base_atk: 608.1
+  name: Vortex Vanquisher
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases Shield Strength by 20%. Scoring hits on opponents increases ATK
+    by 4% for 8s. Max 5 stacks. Can only occur once every 0.3s. While protected by
+    a shield, this ATK increase effect is increased by 100%.
+  weapon_type: pole
+waster greatsword:
+  base_atk: 170.8
+  name: Waster Greatsword
+  rarity: 1
+  substat: {}
+  text: ''
+  weapon_type: claymore
+white iron greatsword:
+  base_atk: 401.3
+  name: White Iron Greatsword
+  rarity: 3
+  substat:
+    stat: def%
+    value: 0.4392
+  text: Defeating an opponent restores 8% HP.
+  weapon_type: claymore
 white tassel:
-  base_atk: 401
-  substat: {stat: atk%, value: 0.348}
-  text: "Sharp: +25%? Normal Attack DMG (model via na_dmg% if needed)."
+  base_atk: 401.3
+  name: White Tassel
+  rarity: 3
+  substat:
+    stat: cr
+    value: 0.2343
+  text: Increases Normal Attack DMG by 24%.
+  weapon_type: pole
+whiteblind:
+  base_atk: 509.6
+  name: Whiteblind
+  rarity: 4
+  substat:
+    stat: def%
+    value: 0.5173
+  text: On hit, Normal or Charged Attacks increase ATK and DEF by 6% for 6s. Max 4
+    stacks. This effect can only occur once every 0.5s.
+  weapon_type: claymore
+windblume ode:
+  base_atk: 509.6
+  name: Windblume Ode
+  rarity: 4
+  substat:
+    stat: em
+    value: 165.384
+  text: After using an Elemental Skill, receive a boon from the ancient wish of the
+    Windblume, increasing ATK by 16% for 6s.
+  weapon_type: bow
+wine and song:
+  base_atk: 564.8
+  name: Wine and Song
+  rarity: 4
+  substat:
+    stat: er
+    value: 0.3063
+  text: Hitting an opponent with a Normal Attack decreases the Stamina consumption
+    of Sprint or Alternate Sprint by 14% for 5s. Additionally, using a Sprint or Alternate
+    Sprint ability increases ATK by 20% for 5s.
+  weapon_type: catalyst
+wolf's gravestone:
+  base_atk: 608.1
+  name: Wolf's Gravestone
+  rarity: 5
+  substat:
+    stat: atk%
+    value: 0.4962
+  text: Increases ATK by 20%. On hit, attacks against opponents with less than 30%
+    HP increase all party members' ATK by 40% for 12s. Can only occur once every 30s.
+  weapon_type: claymore
+xiphos' moonlight:
+  base_atk: 542
+  substat:
+    stat: em
+    value: 165
+  text: 'Jinni''s Whisper: for every 1000 EM the wielder has, ER +0.36%? Model via
+    buffs if needed.'

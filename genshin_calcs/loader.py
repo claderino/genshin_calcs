@@ -44,6 +44,7 @@ def _resolve_character(d: dict, char_db: dict) -> dict:
         d.setdefault("base_def", entry.get("base_def", 0.0))
         asc = entry.get("ascension") or {}
         d.setdefault("ascension", asc)
+        d.setdefault("kit_text", entry.get("kit_text", ""))
     return d
 
 

@@ -62,9 +62,9 @@ def parse_kit_text(text: str) -> dict:
         if not m:
             continue
         label = m.group("label").strip(" :-")
-        if not label or "dmg" not in label.lower():
-            # keep any line that looks like "Something DMG ..." only; this keeps
-            # tables readable, other lines are ignored
+        low = label.lower()
+        if not label or ("dmg" not in low and "charged attack" not in low):
+            # keep damage lines only; other lines are ignored
             continue
         mult = float(m.group("mult")) / 100.0
         count = int(m.group("count") or 1)
@@ -124,6 +124,16 @@ def parse_effect_text(text: str) -> list[dict]:
     for m in re.finditer(r"atk\s+(?:is\s+)?increased\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s*(?:energy\s+recharge|er)\b", t, re.I):
         out.append({"stat": "atk_from_er", "value": float(m.group(1)) / 100.0,
                     "note": "text: ATK from ER"})
+
+    # --- enemy RES shred: "Decreases opponent's Pyro RES by 40%" / "...Elemental RES ... by 40%" ---
+    for m in re.finditer(
+        r"decreas\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%",
+        t, re.I,
+    ):
+        elem = (m.group(1) or "").lower()
+        stat = f"enemy_res_shred:{elem}" if elem else "enemy_res_shred"
+        out.append({"stat": stat, "value": float(m.group(2)) / 100.0,
+                    "scope": "enemy", "note": "text: RES shred"})
 
     # --- elemental DMG bonuses ---
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s*" + _ELEM_RE + r"\s+dmg(?:\s+bonus)?\b", t, re.I):

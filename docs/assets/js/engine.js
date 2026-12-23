@@ -60,7 +60,7 @@
       const m = line.match(KIT_LINE);
       if (!m) return;
       const label = m[1].replace(/[:\-\s]+$/, "");
-      if (!label || !/dmg/i.test(label)) return;
+      if (!label || !/dmg|charged attack/i.test(label)) return;
       const mult = parseFloat(m[2]) / 100.0;
       const count = parseInt(m[3] || "1", 10);
       out[label] = (out[label] || 0) + mult * count;
@@ -107,6 +107,12 @@
     while ((m = re2.exec(t))) out.push({ stat: "atk_from_hp", value: parseFloat(m[1]) / 100, note: "text: ATK from Max HP" });
     const re3 = new RegExp("atk\\s+(?:is\\s+)?increased\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*(?:energy\\s+recharge|er)\\b", "gi");
     while ((m = re3.exec(t))) out.push({ stat: "atk_from_er", value: parseFloat(m[1]) / 100, note: "text: ATK from ER" });
+
+    const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = reShred.exec(t))) {
+      const elem = (m[1] || "").toLowerCase();
+      out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
+    }
 
     const re4 = new RegExp("(\\d+(?:\\.\\d+)?)\\s*%\\s*" + ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\b", "gi");
     while ((m = re4.exec(t))) out.push({ stat: m[2].toLowerCase() + "_dmg%", value: parseFloat(m[1]) / 100, note: "text: DMG bonus" });
@@ -287,8 +293,15 @@
     Object.entries(counts).forEach(([setName, n]) => {
       const entry = setDb[String(setName).toLowerCase()];
       if (!entry) return;
-      Object.entries(entry.effects || {}).forEach(([req, effects]) => {
-        if (n >= Number(req)) effects.forEach((e) => out.push(effectFromDict({ ...e, note: e.note || `${setName} ${req}pc` })));
+      const text = entry.text || {};
+      [2, 4].forEach((req) => {
+        if (n < req) return;
+        let effects = (entry.effects || {})[String(req)];
+        if (!effects && text) {
+          const raw = typeof text === "object" ? text[String(req)] : text;
+          if (raw) effects = GC.parseEffectText(raw);
+        }
+        (effects || []).forEach((e) => out.push(effectFromDict({ ...e, scope: e.scope || "self", note: e.note || `${setName} ${req}pc` })));
       });
     });
     return out;
@@ -443,6 +456,7 @@
         cd.base_hp = cd.base_hp ?? ce.base_hp;
         cd.base_def = cd.base_def ?? ce.base_def;
         cd.ascension = cd.ascension ?? ce.ascension;
+        cd.kit_text = cd.kit_text ?? ce.kit_text ?? "";
       }
       const we = cd.weapon && db.weapons[String(cd.weapon.name || "").toLowerCase()];
       if (we && cd.weapon) {

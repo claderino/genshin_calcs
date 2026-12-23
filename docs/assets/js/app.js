@@ -160,10 +160,11 @@
     const db = DB();
     el("gc-team").innerHTML = teamSettingsHtml();
     el("gc-chars").innerHTML = state.characters.map((c, i) => charCardHtml(c, i)).join("");
+    const named = (obj) => Object.entries(obj).map(([k, v]) => ({ key: k, label: (v && v.name) || k }));
     el("gc-datalists").innerHTML =
-      datalist("charlist", Object.keys(db.characters).map((k) => db.characters[k] && k)) +
-      datalist("weaponlist", Object.keys(db.weapons)) +
-      datalist("setlist", Object.keys(db.sets)) +
+      `<datalist id="charlist">${named(db.characters).map((c) => `<option value="${esc(c.key)}">${esc(c.label)}</option>`).join("")}</datalist>` +
+      `<datalist id="weaponlist">${named(db.weapons).map((w) => `<option value="${esc(w.key)}">${esc(w.label)}</option>`).join("")}</datalist>` +
+      `<datalist id="setlist">${named(db.sets).map((s) => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join("")}</datalist>` +
       datalist("statopts", F.STAT_OPTIONS);
     // example select
     const sel = el("gc-example");
@@ -225,6 +226,26 @@
       if (pv) pv.innerHTML = labels.length ? "parsed: " + labels.map((l) => `<code>${esc(l)}</code>`).join(" ") : "no multipliers parsed yet";
     }
     if (p === "enemy.res_all") setPath("enemy.res_all", Number(e.target.value) / 100);
+  });
+
+  // when a character name is picked from the db, autofill element/base stats/kit
+  document.addEventListener("change", (e) => {
+    const p = e.target.dataset && e.target.dataset.path;
+    if (!p) return;
+    const m = p.match(/^characters\.(\d+)\.name$/);
+    if (!m) return;
+    const i = Number(m[1]);
+    const ce = globalThis.GC_DATA.characters[String(state.characters[i].name).toLowerCase()];
+    if (ce) {
+      const c = state.characters[i];
+      c.element = ce.element || c.element;
+      if (ce.base_atk) c.base_atk = ce.base_atk;
+      if (ce.base_hp) c.base_hp = ce.base_hp;
+      if (ce.base_def) c.base_def = ce.base_def;
+      if (ce.ascension && ce.ascension.stat) { c.ascension_stat = ce.ascension.stat; c.ascension_value = ce.ascension.value; }
+      if (!c.kit_text && ce.kit_text) c.kit_text = ce.kit_text;
+      render();
+    }
   });
 
   document.addEventListener("click", (e) => {

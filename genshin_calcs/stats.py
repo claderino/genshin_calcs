@@ -76,19 +76,30 @@ def apply_effect(s: dict, eff: Effect, enemy_mods: dict | None = None) -> None:
 
 
 def collect_set_effects(team: Team, char: Character, set_db: dict) -> list[Effect]:
-    """Look up set bonuses for the pieces this character wears."""
+    """Look up set bonuses for the pieces this character wears.
+    Structured `effects` win; otherwise the set's raw `text` (per piece-count)
+    is parsed with the kit parser."""
     from collections import Counter
+    from . import kitparser
     counts = Counter(p.set_name for p in char.artifacts.pieces)
     out: list[Effect] = []
     for set_name, n in counts.items():
         entry = set_db.get(set_name.lower())
         if not entry:
-            # try to parse the set text the user supplied on the pieces
             continue
-        for req, effects in entry.get("effects", {}).items():
-            if n >= int(req):
-                for e in effects:
-                    out.append(Effect.from_dict({**e, "note": e.get("note", f"{set_name} {req}pc")}))
+        effects_map = entry.get("effects") or {}
+        text = entry.get("text") or {}
+        for req in (2, 4):
+            if n < req:
+                continue
+            effects = effects_map.get(str(req)) or effects_map.get(req)
+            if not effects and text:
+                raw = text.get(str(req)) if isinstance(text, dict) else text
+                if raw:
+                    effects = kitparser.parse_effect_text(raw)
+            for e in effects or []:
+                out.append(Effect.from_dict({**e, "scope": e.get("scope", "self"),
+                                              "note": e.get("note", f"{set_name} {req}pc")}))
     return out
 
 

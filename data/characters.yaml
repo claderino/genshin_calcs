@@ -1,124 +1,1360 @@
-# Bundled character base data (level 90, no weapon).
-# Percent ascension values are fractions (0.288 == 28.8%).
-# Override any of these per-character in a team file with base_atk / base_hp /
-# base_def / ascension fields.
-hu tao:
-  element: pyro
-  base_atk: 106
-  base_hp: 15552
-  base_def: 876
-  ascension: {stat: hp%, value: 0.288}
-xiangling:
-  element: pyro
-  base_atk: 225
-  base_hp: 10875
-  base_def: 669
-  ascension: {stat: er, value: 0.32}
-xingqiu:
-  element: hydro
-  base_atk: 202
-  base_hp: 10222
-  base_def: 758
-  ascension: {stat: atk%, value: 0.24}
-bennett:
-  element: pyro
-  base_atk: 191
-  base_hp: 12506
-  base_def: 672
-  ascension: {stat: er, value: 0.267}
-fischl:
-  element: electro
-  base_atk: 244
-  base_hp: 9342
-  base_def: 594
-  ascension: {stat: atk%, value: 0.24}
-yelan:
-  element: hydro
-  base_atk: 244
-  base_hp: 14413
-  base_def: 703
-  ascension: {stat: hp%, value: 0.288}
-kazuha:
-  element: anemo
-  base_atk: 252
-  base_hp: 13348
-  base_def: 806
-  ascension: {stat: em, value: 115.2}
-raiden shogun:
-  element: electro
-  base_atk: 337
-  base_hp: 12907
-  base_def: 789
-  ascension: {stat: er, value: 0.32}
-nahida:
-  element: dendro
-  base_atk: 299
-  base_hp: 10438
-  base_def: 630
-  ascension: {stat: em, value: 187.0}
-zhongli:
-  element: geo
-  base_atk: 251
-  base_hp: 15905
-  base_def: 738
-  ascension: {stat: hp%, value: 0.288}
-venti:
-  element: anemo
-  base_atk: 263
-  base_hp: 9791
-  base_def: 618
-  ascension: {stat: er, value: 0.32}
-ganyu:
+adult female body test:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 834891.6
+  base_def: 834891.6
+  base_hp: 834891.6
   element: cryo
-  base_atk: 335
-  base_hp: 9796
-  base_def: 630
-  ascension: {stat: cd, value: 0.288}
-ayaka:
-  element: cryo
-  base_atk: 342
-  base_hp: 12858
-  base_def: 784
-  ascension: {stat: cd, value: 0.288}
-xiao:
-  element: anemo
-  base_atk: 349
-  base_hp: 12736
-  base_def: 799
-  ascension: {stat: cr, value: 0.276}
-shenhe:
-  element: cryo
-  base_atk: 320
-  base_hp: 13270
-  base_def: 830
-  ascension: {stat: atk%, value: 0.288}
-mona:
-  element: hydro
-  base_atk: 282
-  base_hp: 10410
-  base_def: 653
-  ascension: {stat: er, value: 0.32}
+  kit_text: ''
+  name: Adult Female Body Test
+  rarity: 4
+  weapon_type: sword_one_hand
+adult male body test:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Adult Male Body Test
+  rarity: 4
+  weapon_type: sword_one_hand
+akuliya:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: Akuliya
+  rarity: 4
+  weapon_type: weapon_bow
 albedo:
+  ascension: {}
+  base_atk: 251.1
+  base_def: 876.2
+  base_hp: 13225.6
   element: geo
-  base_atk: 251
-  base_hp: 13226
-  base_def: 876
-  ascension: {stat: def%, value: 0.288}
-diluc:
+  kit_text: 'NA 1-Hit DMG 72.62%
+
+    NA 2-Hit DMG 72.62%
+
+    NA 3-Hit DMG 93.81%
+
+    NA 4-Hit DMG 98.34%
+
+    NA 5-Hit DMG 122.70%
+
+    NA Charged Attack DMG 212.50%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 234.72%
+
+    E Transient Blossom DMG 240.48%
+
+    Q Elemental Burst DMG 660.96%
+
+    Q Fatal Blossom DMG 129.60%'
+  name: Albedo
+  rarity: 5
+  weapon_type: sword
+amber:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 223.0
+  base_def: 600.6
+  base_hp: 9461.2
   element: pyro
-  base_atk: 335
-  base_hp: 12980
+  kit_text: 'NA 1-Hit DMG 71.40%
+
+    NA 2-Hit DMG 71.40%
+
+    NA 3-Hit DMG 91.80%
+
+    NA 4-Hit DMG 93.50%
+
+    NA 5-Hit DMG 117.30%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Explosion DMG 221.76%
+
+    Q Fiery Rain DMG Per Wave 50.54%
+
+    Q Total Fiery Rain DMG 909.79%'
+  name: Amber
+  rarity: 4
+  weapon_type: bow
+ayaka:
+  ascension:
+    stat: cd
+    value: 0.288
+  base_atk: 342
   base_def: 784
-  ascension: {stat: cr, value: 0.288}
-keqing:
-  element: electro
-  base_atk: 323
-  base_hp: 12506
-  base_def: 769
-  ascension: {stat: cd, value: 0.288}
-tartaglia:
+  base_hp: 12858
+  element: cryo
+barbara:
+  ascension:
+    stat: hp%
+    value: 0.24
+  base_atk: 159.3
+  base_def: 668.9
+  base_hp: 9787.4
   element: hydro
-  base_atk: 301
-  base_hp: 13103
-  base_def: 815
-  ascension: {stat: hp%, value: 0.288}
+  kit_text: 'NA 1-Hit DMG 68.11%
+
+    NA 2-Hit DMG 63.94%
+
+    NA 3-Hit DMG 73.87%
+
+    NA 4-Hit DMG 99.36%
+
+    NA Charged Attack DMG 299.23%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Droplet DMG 105.12%'
+  name: Barbara
+  rarity: 4
+  weapon_type: catalyst
+beidou:
+  ascension: {}
+  base_atk: 225.1
+  base_def: 648.4
+  base_hp: 13049.9
+  element: electro
+  kit_text: 'NA 1-hit DMG 140.59%
+
+    NA 2-Hit DMG 140.08%
+
+    NA 3-hit DMG 174.59%
+
+    NA 4-hit DMG 171.02%
+
+    NA 5-Hit DMG 221.68%
+
+    NA Charged Attack Cycling DMG 111.18%
+
+    NA Charged Attack Final DMG 201.28%
+
+    NA Plunge DMG 147.44%
+
+    NA Low/High Plunge DMG 663.07%
+
+    E Shield DMG Absorption 305049.97%
+
+    E Base DMG 218.88%
+
+    E DMG Bonus on Hit Taken 288.00%
+
+    Q Skill DMG 218.88%
+
+    Q Lightning DMG 172.80%
+
+    Q DMG Reduction 34.00%'
+  name: Beidou
+  rarity: 4
+  weapon_type: claymore
+bennett:
+  ascension:
+    stat: er
+    value: 0.2667
+  base_atk: 191.2
+  base_def: 771.2
+  base_hp: 12397.4
+  element: pyro
+  kit_text: 'NA 1-Hit DMG 88.06%
+
+    NA 2-Hit DMG 84.49%
+
+    NA 3-hit DMG 107.95%
+
+    NA 4-hit DMG 117.98%
+
+    NA 5-Hit DMG 142.12%
+
+    NA Charged Attack DMG 230.52%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E DMG 247.68%
+
+    E Charge Level 1 DMG 316.80%
+
+    E Charge Level 2 DMG 331.20%
+
+    E Explosion DMG 237.60%
+
+    Q Skill DMG 419.04%'
+  name: Bennett
+  rarity: 4
+  weapon_type: sword
+boy body test:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Boy Body Test
+  rarity: 4
+  weapon_type: sword_one_hand
+chongyun:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 223.0
+  base_def: 648.4
+  base_hp: 10983.7
+  element: cryo
+  kit_text: 'NA 1-hit DMG 138.38%
+
+    NA 2-Hit DMG 124.78%
+
+    NA 3-hit DMG 158.78%
+
+    NA 4-hit DMG 200.09%
+
+    NA Charged Attack Spinning DMG 111.26%
+
+    NA Charged Attack Final DMG 201.20%
+
+    NA Plunge DMG 147.44%
+
+    NA Low/High Plunge DMG 663.07%
+
+    E Skill DMG 309.67%
+
+    Q Skill DMG 256.32%'
+  name: Chongyun
+  rarity: 4
+  weapon_type: claymore
+chongyun (test):
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 147.2
+  base_def: 133.4
+  base_hp: 3689.8
+  element: physical
+  kit_text: ''
+  name: Chongyun (Test)
+  rarity: 4
+  weapon_type: sword_one_hand
+diluc:
+  ascension:
+    stat: cr
+    value: 0.192
+  base_atk: 334.8
+  base_def: 783.9
+  base_hp: 12980.7
+  element: pyro
+  kit_text: 'NA 1-hit DMG 177.31%
+
+    NA 2-Hit DMG 173.23%
+
+    NA 3-hit DMG 195.33%
+
+    NA 4-hit DMG 264.86%
+
+    NA Charged Attack Spinning DMG 136.00%
+
+    NA Charged Attack Final DMG 246.50%
+
+    NA Plunge DMG 176.93%
+
+    NA Low/High Plunge DMG 795.68%
+
+    E 1-hit DMG 169.92%
+
+    E 2-Hit DMG 175.68%
+
+    E 3-hit DMG 231.84%
+
+    Q Slashing DMG 367.20%
+
+    Q Explosion DMG 367.20%'
+  name: Diluc
+  rarity: 5
+  weapon_type: claymore
+diona:
+  ascension: {}
+  base_atk: 212.4
+  base_def: 600.6
+  base_hp: 9569.9
+  element: cryo
+  kit_text: 'NA 1-Hit DMG 71.40%
+
+    NA 2-Hit DMG 66.30%
+
+    NA 3-Hit DMG 90.10%
+
+    NA 4-Hit DMG 85.00%
+
+    NA 5-Hit DMG 106.25%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Icy Paw DMG 75.46%
+
+    E Base Shield DMG Absorption 152441.96%
+
+    Q Skill DMG 144.00%
+
+    Q Continuous Field DMG 94.75%'
+  name: Diona
+  rarity: 4
+  weapon_type: bow
+diona (test):
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 834891.6
+  base_def: 834891.6
+  base_hp: 834891.6
+  element: cryo
+  kit_text: ''
+  name: Diona (Test)
+  rarity: 4
+  weapon_type: bow
+female lead new normal attack:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: 'NA 1-Hit DMG 87.89%
+
+    NA 2-Hit DMG 85.85%
+
+    NA 3-hit DMG 104.72%
+
+    NA 4-hit DMG 115.26%
+
+    NA 5-Hit DMG 139.91%
+
+    NA Charged Attack DMG 253.30%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%'
+  name: Female Lead New Normal Attack
+  rarity: 5
+  weapon_type: weapon_sword_one_hand
+fischl:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 244.3
+  base_def: 593.8
+  base_hp: 9189.3
+  element: electro
+  kit_text: 'NA 1-Hit DMG 87.21%
+
+    NA 2-Hit DMG 92.48%
+
+    NA 3-hit DMG 114.92%
+
+    NA 4-hit DMG 114.07%
+
+    NA 5-Hit DMG 142.46%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Oz''s ATK DMG 159.84%
+
+    E Summoning DMG 207.79%
+
+    Q Falling Thunder DMG 374.40%'
+  name: Fischl
+  rarity: 4
+  weapon_type: bow
+ganyu:
+  ascension:
+    stat: cd
+    value: 0.384
+  base_atk: 334.8
+  base_def: 630.2
+  base_hp: 9796.7
+  element: cryo
+  kit_text: 'NA 1-Hit DMG 62.73%
+
+    NA 2-Hit DMG 70.38%
+
+    NA 3-Hit DMG 89.93%
+
+    NA 4-Hit DMG 89.93%
+
+    NA 5-Hit DMG 95.37%
+
+    NA 6-Hit DMG 113.90%
+
+    NA Frostflake Arrow DMG 230.40%
+
+    NA Frostflake Arrow Bloom DMG 391.68%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Skill DMG 237.60%
+
+    Q Ice Shard DMG 126.49%'
+  name: Ganyu
+  rarity: 5
+  weapon_type: bow
+girl body test:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 834891.6
+  base_def: 834891.6
+  base_hp: 834891.6
+  element: cryo
+  kit_text: ''
+  name: Girl Body Test
+  rarity: 4
+  weapon_type: sword_one_hand
+'girl body test - #2 machine':
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: 'Girl Body Test - #2 Machine'
+  rarity: 4
+  weapon_type: sword_one_hand
+greatsword maiden:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: Greatsword Maiden
+  rarity: 4
+  weapon_type: weapon_claymore
+hu tao:
+  ascension:
+    stat: cd
+    value: 0.384
+  base_atk: 106.4
+  base_def: 876.2
+  base_hp: 15552.3
+  element: pyro
+  kit_text: 'NA 1-Hit DMG 83.65%
+
+    NA 2-Hit DMG 86.09%
+
+    NA 3-Hit DMG 108.92%
+
+    NA 4-Hit DMG 117.11%
+
+    NA 5-Hit DMG 122.16%
+
+    NA 6-Hit DMG 153.36%
+
+    NA Charged Attack 242.56%
+
+    NA Plunge DMG 116.71%
+
+    NA Low/High Plunge DMG 524.88%
+
+    E Blood Blossom DMG 115.20%
+
+    Q Skill DMG 493.95%
+
+    Q Low HP Skill DMG 617.44%'
+  name: Hu Tao
+  rarity: 5
+  weapon_type: polearm
+jean:
+  ascension:
+    stat: healing%
+    value: 0.2215
+  base_atk: 239.2
+  base_def: 768.6
+  base_hp: 14695.1
+  element: anemo
+  kit_text: 'NA 1-Hit DMG 95.54%
+
+    NA 2-Hit DMG 90.10%
+
+    NA 3-hit DMG 119.17%
+
+    NA 4-hit DMG 130.22%
+
+    NA 5-Hit DMG 156.57%
+
+    NA Charged Attack DMG 320.28%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 525.60%
+
+    Q Elemental Burst DMG 764.64%
+
+    Q Field Entering/Exiting DMG 141.12%'
+  name: Jean
+  rarity: 5
+  weapon_type: sword
+kaeya:
+  ascension:
+    stat: er
+    value: 0.2667
+  base_atk: 223.0
+  base_def: 791.7
+  base_hp: 11636.2
+  element: cryo
+  kit_text: 'NA 1-hit DMG 106.25%
+
+    NA 2-Hit DMG 102.17%
+
+    NA 3-hit DMG 129.03%
+
+    NA 4-hit DMG 140.08%
+
+    NA 5-Hit DMG 174.42%
+
+    NA Charged Attack DMG 253.30%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 344.16%
+
+    Q Skill DMG 139.68%'
+  name: Kaeya
+  rarity: 4
+  weapon_type: sword
+kamisato ayaka:
+  ascension:
+    stat: cd
+    value: 0.384
+  base_atk: 342.0
+  base_def: 783.9
+  base_hp: 12858.2
+  element: cryo
+  kit_text: ''
+  name: Kamisato Ayaka
+  rarity: 5
+  weapon_type: sword
+kate:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: Kate
+  rarity: 4
+  weapon_type: weapon_sword_one_hand
+kazuha:
+  ascension:
+    stat: em
+    value: 115.2
+  base_atk: 252
+  base_def: 806
+  base_hp: 13348
+  element: anemo
+keqing:
+  ascension:
+    stat: cd
+    value: 0.384
+  base_atk: 322.9
+  base_def: 799.3
+  base_hp: 13103.1
+  element: electro
+  kit_text: 'NA 1-Hit DMG 81.09%
+
+    NA 2-Hit DMG 81.09%
+
+    NA 3-hit DMG 107.61%
+
+    NA 4-Hit DMG 130.22%
+
+    NA 5-Hit DMG 132.43%
+
+    NA Charged Attack DMG 321.81%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Lightning Stiletto DMG 90.72%
+
+    E Slashing DMG 302.40%
+
+    E Thunderclap Slash DMG 302.40%
+
+    Q Skill DMG 158.40%
+
+    Q Consecutive Slash DMG 43.20%
+
+    Q Last Attack DMG 339.84%'
+  name: Keqing
+  rarity: 5
+  weapon_type: sword
+klee:
+  ascension: {}
+  base_atk: 310.9
+  base_def: 614.8
+  base_hp: 10286.6
+  element: pyro
+  kit_text: 'NA 1-hit DMG 129.89%
+
+    NA 2-Hit DMG 112.32%
+
+    NA 3-hit DMG 161.86%
+
+    NA Charged Attack DMG 283.25%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Jumpy Dumpty DMG 171.36%
+
+    E Mine DMG 59.04%
+
+    Q Sparks ''n'' Splash DMG 76.75%'
+  name: Klee
+  rarity: 5
+  weapon_type: catalyst
+lance warrioress:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: Lance Warrioress
+  rarity: 4
+  weapon_type: weapon_pole
+late weapon test a:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Late Weapon Test A
+  rarity: 4
+  weapon_type: sword_one_hand
+late weapon test b:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Late Weapon Test B
+  rarity: 4
+  weapon_type: sword_one_hand
+late weapon test c:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Late Weapon Test C
+  rarity: 4
+  weapon_type: sword_one_hand
+late weapon test d:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Late Weapon Test D
+  rarity: 4
+  weapon_type: sword_one_hand
+lisa:
+  ascension:
+    stat: em
+    value: 96
+  base_atk: 231.5
+  base_def: 573.3
+  base_hp: 9569.9
+  element: electro
+  kit_text: 'NA 1-Hit DMG 71.28%
+
+    NA 2-Hit DMG 64.66%
+
+    NA 3-Hit DMG 77.04%
+
+    NA 4-Hit DMG 98.93%
+
+    NA Charged Attack DMG 318.82%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E DMG 144.00%
+
+    E Non-Conductive Hold DMG 576.00%
+
+    E Stack 1 Conductive Hold DMG 662.40%
+
+    E Stack 2 Conductive Hold DMG 763.20%
+
+    E Stack 3 Conductive Hold DMG 876.96%
+
+    Q Discharge DMG 65.81%'
+  name: Lisa
+  rarity: 4
+  weapon_type: catalyst
+male lead new normal attack:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: 'NA 1-Hit DMG 87.89%
+
+    NA 2-Hit DMG 85.85%
+
+    NA 3-hit DMG 104.72%
+
+    NA 4-hit DMG 115.26%
+
+    NA 5-Hit DMG 139.91%
+
+    NA Charged Attack DMG 230.52%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%'
+  name: Male Lead New Normal Attack
+  rarity: 4
+  weapon_type: weapon_sword_one_hand
+mona:
+  ascension:
+    stat: er
+    value: 0.32
+  base_atk: 287.0
+  base_def: 653.3
+  base_hp: 10409.0
+  element: hydro
+  kit_text: 'NA 1-Hit DMG 67.68%
+
+    NA 2-Hit DMG 64.80%
+
+    NA 3-Hit DMG 80.64%
+
+    NA 4-hit DMG 101.09%
+
+    NA Charged Attack DMG 269.50%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Explosion DMG 239.04%'
+  name: Mona
+  rarity: 5
+  weapon_type: catalyst
+nahida:
+  ascension:
+    stat: em
+    value: 187.0
+  base_atk: 299
+  base_def: 630
+  base_hp: 10438
+  element: dendro
+ningguang:
+  ascension: {}
+  base_atk: 212.4
+  base_def: 573.3
+  base_hp: 9787.4
+  element: geo
+  kit_text: 'NA Normal Attack DMG 50.40%
+
+    NA Charged Attack DMG 313.34%
+
+    NA DMG per Star Jade 89.28%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Skill DMG 414.72%
+
+    Q DMG Per Gem 156.53%'
+  name: Ningguang
+  rarity: 4
+  weapon_type: catalyst
+noelle:
+  ascension:
+    stat: def%
+    value: 0.3
+  base_atk: 191.2
+  base_def: 798.6
+  base_hp: 12071.2
+  element: geo
+  kit_text: 'NA 1-hit DMG 156.40%
+
+    NA 2-Hit DMG 145.01%
+
+    NA 3-hit DMG 170.51%
+
+    NA 4-hit DMG 224.23%
+
+    NA Charged Attack Spinning DMG 100.30%
+
+    NA Charged Attack Final DMG 178.84%
+
+    NA Plunge DMG 147.44%
+
+    NA Low/High Plunge DMG 663.07%
+
+    E Skill DMG 216.00%
+
+    E DMG Absorption 169653.55%
+
+    Q Elemental Burst DMG 120.96%
+
+    Q Skill DMG 167.04%'
+  name: Noelle
+  rarity: 4
+  weapon_type: claymore
+qiqi:
+  ascension:
+    stat: healing%
+    value: 0.2215
+  base_atk: 287.0
+  base_def: 922.3
+  base_hp: 12368.4
+  element: cryo
+  kit_text: 'NA 1-Hit DMG 74.63%
+
+    NA 2-Hit DMG 76.84%
+
+    NA 3-Hit DMG 95.54%
+
+    NA 4-Hit DMG 97.58%
+
+    NA 5-Hit DMG 124.61%
+
+    NA Charged Attack DMG 254.32%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 172.80%
+
+    E Herald of Frost DMG 64.80%
+
+    Q Skill DMG 512.64%'
+  name: Qiqi
+  rarity: 5
+  weapon_type: sword
+qiqi (test):
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 834891.6
+  base_def: 834891.6
+  base_hp: 834891.6
+  element: cryo
+  kit_text: ''
+  name: Qiqi (Test)
+  rarity: 4
+  weapon_type: sword_one_hand
+raiden shogun:
+  ascension:
+    stat: er
+    value: 0.32
+  base_atk: 337
+  base_def: 789
+  base_hp: 12907
+  element: electro
+razor:
+  ascension:
+    stat: physical_dmg%
+    value: 0.3
+  base_atk: 233.6
+  base_def: 750.8
+  base_hp: 11962.4
+  element: electro
+  kit_text: 'NA 1-hit DMG 171.13%
+
+    NA 2-Hit DMG 147.42%
+
+    NA 3-hit DMG 184.32%
+
+    NA 4-hit DMG 242.72%
+
+    NA Charged Attack Spinning DMG 123.62%
+
+    NA Charged Attack Final DMG 223.55%
+
+    NA Plunge DMG 162.19%
+
+    NA Low/High Plunge DMG 729.37%
+
+    E Skill DMG 358.56%
+
+    E Hold Skill DMG 531.36%
+
+    Q Elemental Burst DMG 288.00%
+
+    Q Soul Companion DMG 43.20%'
+  name: Razor
+  rarity: 4
+  weapon_type: claymore
+rosaria:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 240.0
+  base_def: 709.8
+  base_hp: 12288.7
+  element: cryo
+  kit_text: 'NA 1-Hit DMG 103.70%
+
+    NA 2-Hit DMG 102.00%
+
+    NA 3-Hit DMG 125.80%
+
+    NA 4-Hit DMG 137.70%
+
+    NA 5-Hit DMG 167.28%
+
+    NA Charged Attack DMG 270.30%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 349.92%
+
+    Q Skill DMG 460.80%'
+  name: Rosaria
+  rarity: 4
+  weapon_type: polearm
+rx white-box:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: Rx White-Box
+  rarity: 4
+  weapon_type: weapon_bow
+shenhe:
+  ascension:
+    stat: atk%
+    value: 0.288
+  base_atk: 320
+  base_def: 830
+  base_hp: 13270
+  element: cryo
+sucrose:
+  ascension: {}
+  base_atk: 169.9
+  base_def: 703.0
+  base_hp: 9243.7
+  element: anemo
+  kit_text: 'NA 1-Hit DMG 60.24%
+
+    NA 2-Hit DMG 55.11%
+
+    NA 3-Hit DMG 69.21%
+
+    NA 4-hit DMG 86.25%
+
+    NA Charged Attack DMG 216.29%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E Skill DMG 380.16%
+
+    Q Additional Elemental DMG 79.20%'
+  name: Sucrose
+  rarity: 4
+  weapon_type: catalyst
+sword woman test:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 41.7
+  base_def: 66.8
+  base_hp: 1385.9
+  element: physical
+  kit_text: ''
+  name: Sword Woman Test
+  rarity: 4
+  weapon_type: sword_one_hand
+tartaglia:
+  ascension: {}
+  base_atk: 301.4
+  base_def: 814.7
+  base_hp: 13103.1
+  element: hydro
+  kit_text: 'NA 1-Hit DMG 81.60%
+
+    NA 2-Hit DMG 91.46%
+
+    NA 3-Hit DMG 109.48%
+
+    NA 4-Hit DMG 112.71%
+
+    NA 5-Hit DMG 120.36%
+
+    NA 6-Hit DMG 143.82%
+
+    NA Riptide Flash DMG 66.96%
+
+    NA Riptide Burst DMG 111.60%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Stance Change DMG 129.60%
+
+    E 1-Hit DMG 76.84%
+
+    E 2-Hit DMG 82.28%
+
+    E 3-Hit DMG 111.35%
+
+    E 4-Hit DMG 118.49%
+
+    E 5-Hit DMG 109.31%
+
+    E 6-Hit DMG 144.50%
+
+    E Charged Attack DMG 261.29%
+
+    Q Skill DMG: Melee 835.20%
+
+    Q Skill DMG: Ranged 681.12%
+
+    Q Riptide Blast DMG 216.00%'
+  name: Tartaglia
+  rarity: 5
+  weapon_type: bow
+test character:
+  ascension:
+    stat: atk
+    value: 93.27900695800781
+  base_atk: 834891.6
+  base_def: 834891.6
+  base_hp: 834891.6
+  element: cryo
+  kit_text: ''
+  name: Test Character
+  rarity: 4
+  weapon_type: claymore
+traveler:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: 'NA 1-Hit DMG 87.89%
+
+    NA 2-Hit DMG 85.85%
+
+    NA 3-hit DMG 104.72%
+
+    NA 4-hit DMG 115.26%
+
+    NA 5-Hit DMG 139.91%
+
+    NA Charged Attack DMG 253.30%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%'
+  name: Traveler
+  rarity: 5
+  weapon_type: weapon_sword_one_hand
+venti:
+  ascension:
+    stat: er
+    value: 0.32
+  base_atk: 263.1
+  base_def: 668.6
+  base_hp: 10531.5
+  element: anemo
+  kit_text: 'NA 1-Hit DMG 80.58%
+
+    NA 2-Hit DMG 87.72%
+
+    NA 3-hit DMG 103.53%
+
+    NA 4-Hit DMG 103.02%
+
+    NA 5-Hit DMG 100.13%
+
+    NA 6-Hit DMG 140.25%
+
+    NA Plunge DMG 112.34%
+
+    NA Low/High Plunge DMG 505.19%
+
+    E DMG 496.80%
+
+    E Hold DMG 684.00%
+
+    Q Additional Elemental DMG 33.84%'
+  name: Venti
+  rarity: 5
+  weapon_type: bow
+white box girl:
+  ascension: {}
+  base_atk: 0.0
+  base_def: 0.0
+  base_hp: 0.0
+  element: physical
+  kit_text: ''
+  name: White box girl
+  rarity: 4
+  weapon_type: weapon_pole
+xiangling:
+  ascension:
+    stat: em
+    value: 96
+  base_atk: 225.1
+  base_def: 668.9
+  base_hp: 10874.9
+  element: pyro
+  kit_text: 'NA 1-Hit DMG 83.13%
+
+    NA 2-Hit DMG 83.30%
+
+    NA 3-Hit DMG 103.02%
+
+    NA 4-Hit DMG 27.88%
+
+    NA 5-Hit DMG 140.42%
+
+    NA Charged Attack DMG 240.55%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Flame DMG 200.30%
+
+    Q 1-Hit Swing DMG 129.60%
+
+    Q 2-Hit Swing DMG 158.40%
+
+    Q 3-Hit Swing DMG 197.28%
+
+    Q Pyronado DMG 201.60%'
+  name: Xiangling
+  rarity: 4
+  weapon_type: polearm
+xiao:
+  ascension:
+    stat: cr
+    value: 0.192
+  base_atk: 349.2
+  base_def: 799.3
+  base_hp: 12735.7
+  element: anemo
+  kit_text: 'NA 1-Hit DMG 98.28%
+
+    NA 2-Hit DMG 101.58%
+
+    NA 3-Hit DMG 122.30%
+
+    NA 4-Hit DMG 134.39%
+
+    NA 5-Hit DMG 127.64%
+
+    NA 6-Hit DMG 170.97%
+
+    NA Charged Attack DMG 216.03%
+
+    NA Plunge DMG 161.76%
+
+    NA Low/High Plunge DMG 727.48%
+
+    E Skill DMG 455.04%
+
+    Q Normal Attack/Charged Attack/Plunging Attack DMG Bonus 95.20%'
+  name: Xiao
+  rarity: 5
+  weapon_type: polearm
+xingqiu:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 201.8
+  base_def: 757.6
+  base_hp: 10222.4
+  element: hydro
+  kit_text: 'NA 1-Hit DMG 92.14%
+
+    NA 2-Hit DMG 94.18%
+
+    NA 3-Hit DMG 112.88%
+
+    NA 4-Hit DMG 110.67%
+
+    NA 5-Hit DMG 141.78%
+
+    NA Charged Attack DMG 204.51%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 646.56%
+
+    Q Sword Rain DMG 97.69%'
+  name: Xingqiu
+  rarity: 4
+  weapon_type: sword
+xinyan:
+  ascension:
+    stat: atk%
+    value: 0.24
+  base_atk: 248.5
+  base_def: 798.6
+  base_hp: 11201.2
+  element: pyro
+  kit_text: 'NA 1-Hit DMG 151.30%
+
+    NA 2-Hit DMG 146.20%
+
+    NA 3-Hit DMG 188.70%
+
+    NA 4-Hit DMG 228.99%
+
+    NA Charged Attack Spinning DMG 123.64%
+
+    NA Charged Attack Final DMG 223.55%
+
+    NA Plunge DMG 147.44%
+
+    NA Low/High Plunge DMG 663.07%
+
+    E Swing DMG 305.28%
+
+    E Shield Level 1 DMG Absorption 110317.23%
+
+    E Shield Level 2 DMG Absorption 129784.97%
+
+    E Shield Level 3 DMG Absorption 152688.20%
+
+    Q Skill DMG 613.44%'
+  name: Xinyan
+  rarity: 4
+  weapon_type: claymore
+yaoyao:
+  ascension:
+    stat: hp%
+    value: 0.24
+  base_atk: 212.4
+  base_def: 750.8
+  base_hp: 12288.7
+  element: dendro
+  kit_text: 'NA 1-hit DMG 106.25%
+
+    NA 2-Hit DMG 102.17%
+
+    NA 3-hit DMG 129.03%
+
+    NA 4-hit DMG 140.08%
+
+    NA 5-Hit DMG 174.42%
+
+    NA Charged Attack DMG 253.30%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Skill DMG 344.16%
+
+    Q Skill DMG 139.68%'
+  name: Yaoyao
+  rarity: 4
+  weapon_type: polearm
+yelan:
+  ascension:
+    stat: hp%
+    value: 0.288
+  base_atk: 244
+  base_def: 703
+  base_hp: 14413
+  element: hydro
+zhongli:
+  ascension: {}
+  base_atk: 251.1
+  base_def: 737.8
+  base_hp: 14695.1
+  element: geo
+  kit_text: 'NA 1-Hit DMG 60.82%
+
+    NA 2-Hit DMG 61.58%
+
+    NA 3-Hit DMG 76.26%
+
+    NA 4-Hit DMG 84.88%
+
+    NA 5-Hit DMG 85.00%
+
+    NA 6-Hit DMG 107.73%
+
+    NA Charged Attack DMG 219.47%
+
+    NA Plunge DMG 126.38%
+
+    NA Low/High Plunge DMG 568.34%
+
+    E Stone Stele/Resonance DMG 86.40%
+
+    E Hold DMG 144.00%
+
+    Q Skill DMG 899.72%'
+  name: Zhongli
+  rarity: 5
+  weapon_type: polearm

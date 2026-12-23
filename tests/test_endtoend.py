@@ -12,8 +12,9 @@ def test_example_team_runs():
     team = loader.load_team(EXAMPLE)
     assert len(team.characters) == 4
     assert team.characters[0].name == "Hu Tao"
-    # kit text parsed
-    assert "Charged Attack DMG" in team.characters[0].kit
+    # kit auto-filled from the db and parsed
+    assert "NA Charged Attack" in team.characters[0].kit
+    assert team.characters[0].base_atk == 106.4
     # weapon db resolved
     assert team.characters[0].weapon.base_atk == 608
 

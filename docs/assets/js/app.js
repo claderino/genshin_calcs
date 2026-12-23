@@ -46,7 +46,7 @@
           <select id="gc-example"></select></label>
         <label class="f" style="min-width:200px">Load .yaml file
           <input type="file" id="gc-file" accept=".yaml,.yml,.txt" style="padding:3px"></label>
-        <button class="ghost small" id="gc-addchar">+ add character</button>
+        <button class="ghost small" id="gc-addchar" data-act="add-char">+ add character</button>
       </div>
       <details class="teamrot-box" ${state.team_rotation.steps.length ? "open" : ""}>
         <summary>Team rotation (optional — one shared timeline across characters; overrides per-character rotation timing)</summary>

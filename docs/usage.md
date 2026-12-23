@@ -1,0 +1,88 @@
+---
+layout: default
+title: Usage
+---
+
+[Home](index.md) · [Usage](usage.md) · [Damage model](model.md) · [Example](examples.md) · [GitHub](https://github.com/claderino/genshin_calcs)
+
+# Usage
+
+## CLI
+
+```bash
+python -m genshin_calcs calc <team.yaml> [--json]   # compute team DPS
+python -m genshin_calcs template [--out FILE]       # print/write a starter template
+python -m genshin_calcs parse-kit "1-Hit DMG 53.1%"   # parse pasted kit text
+python -m genshin_calcs parse-effects "HP increased by 20% ..."  # parse passive text
+python -m genshin_calcs db characters|weapons|sets  # list bundled data
+```
+
+## Team file schema
+
+Top level: `name`, `settings`, `characters:` (1–4). All percentages are
+fractions (`0.466` = 46.6%).
+
+```yaml
+name: my team
+settings:
+  standard: kqm                 # Lv90 chars, 10/10/10 talents, Lv90 weapons
+  enemy: {level: 90, res: {all: 0.10}}   # per-element res overrides possible
+
+characters:
+  - name: Hu Tao                # names in data/characters.yaml auto-fill
+    talents: {na: 10, skill: 10, burst: 10}
+    weapon:
+      name: Staff of Homa       # names in data/weapons.yaml auto-fill the rest
+      refine: 1
+      # or explicit: base_atk / substat / effects / text (parsed)
+    artifacts:
+      kqm_standard: true        # add KQM-standard substats on top of mains
+      liquid: {cd: 8, cr: 4, atk%: 4, hp%: 4}   # 20 liquid rolls (must sum to 20)
+      pieces:
+        - {set: Crimson Witch of Flames, slot: flower,  main: {stat: hp, value: 4780}}
+        - {set: Crimson Witch of Flames, slot: goblet,  main: {stat: pyro_dmg%, value: 0.466}}
+        # ... 5 pieces total; explicit substats per piece also possible
+      # set_texts: {"Some Set": "2pc: ... 4pc: ..."}  # parsed if not in db
+    kit_text: |                  # pasted talent lines -> multipliers
+      1-Hit DMG 53.1%
+      Charged Attack DMG 135.6%
+    buffs:                      # outgoing effects
+      - {stat: atk_from_hp, value: 0.0626, scope: self, uptime: 0.85}
+      - {stat: atk, value: 1039, scope: team, target: "Hu Tao", uptime: 0.8}
+      - {stat: enemy_res_shred, value: 0.20, scope: enemy, uptime: 0.95}
+    rotation:
+      time: 18                  # total rotation seconds
+      actions:
+        - {name: N2C, time: 2.8, hits: [
+            {kit: "1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca,
+             reaction: vaporize, reaction_uptime: 1.0}]}
+```
+
+### Hit fields
+
+| field | values |
+|---|---|
+| `kit` | label from `kit_text` (`mult` then acts as a repeat count, e.g. `mult: 5` = 5 waves) |
+| `mult` | direct multiplier as fraction (`0.531`), used when no `kit` |
+| `element` | `physical` `anemo` `geo` `electro` `hydro` `pyro` `cryo` `dendro` |
+| `scaling` | `atk` (default) `hp` `def` |
+| `dmg_type` | `na` `ca` `plunge` `skill` `burst` `other` |
+| `reaction` | `vaporize` `melt` `overload` `electrocharged` `superconduct` `swirl` `shattered` `bloom` `hyperbloom` `burgeon` `burning` `aggravate` `spread` |
+| `reaction_uptime` | fraction of the time the reaction triggers (default 1.0) |
+
+### Buff/effect fields
+
+`{stat, value, scope, target, uptime, note}` — `scope` is `self`, `team`
+(optionally `target`: a character name) or `enemy`. Useful special stats:
+`atk_from_hp` (capped at 400% base ATK), `atk_from_er`, `burst_dmg_from_er`
+(Emblem), `enemy_res_shred[:element]`, `enemy_def_shred`, plus all
+`<element>_dmg%`, `<reaction>_dmg%`, and typed `na_dmg%`/`skill_dmg%`/…
+
+Elemental resonance is applied automatically from team elements.
+
+## Limitations
+
+Rotations (and thus energy economy, ICDs, aura uptime) are defined by you —
+annotate reactions with `reaction_uptime`. Weapon passives are modelled at R1;
+use structured `effects` with `uptime` for conditional passives.

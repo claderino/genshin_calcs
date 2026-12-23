@@ -183,7 +183,7 @@ def main():
         base_def = stat90("base_def", "fight_prop_base_defense")
         asc_stat, asc_val = "", 0.0
         for prop, val in asc_last.items():
-            key = PROP_MAP.get(prop)
+            key = PROP_MAP.get(str(prop).upper())
             if key and key not in ("hp", "atk", "def") and val:
                 asc_stat, asc_val = key, float(val)
 

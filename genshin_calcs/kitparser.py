@@ -170,7 +170,9 @@ def parse_effect_text(text: str) -> list[dict]:
         r"elemental\s+mastery\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:their|the\s+equip\w*\s+character'?s)\s+max\s*hp",
         t, re.I,
     ):
-        out.append({"stat": "em_from_hp", "value": float(m.group(1)) / 100.0,
+        stacks = re.search(r"max\s+(\d+)\s+stacks", t[m.end():m.end() + 120], re.I)
+        val = float(m.group(1)) / 100.0 * (int(stacks.group(1)) if stacks else 1)
+        out.append({"stat": "em_from_hp", "value": val,
                     "scope": "self", "note": "text: EM from Max HP"})
     for m in re.finditer(
         r"elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp",

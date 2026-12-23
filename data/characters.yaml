@@ -23,7 +23,9 @@ adult male body test:
   rarity: 4
   weapon_type: sword_one_hand
 aino:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 242.1
   base_def: 607.4
   base_hp: 11201.2
@@ -272,7 +274,9 @@ akuliya:
   rarity: 4
   weapon_type: weapon_bow
 albedo:
-  ascension: {}
+  ascension:
+    stat: geo_dmg%
+    value: 0.288
   base_atk: 251.1
   base_def: 876.2
   base_hp: 13225.6
@@ -556,7 +560,9 @@ albedo:
     '5': burst
   weapon_type: sword_one_hand
 alhaitham:
-  ascension: {}
+  ascension:
+    stat: dendro_dmg%
+    value: 0.288
   base_atk: 313.3
   base_def: 781.6
   base_hp: 13348.0
@@ -845,7 +851,9 @@ alhaitham:
     '5': burst
   weapon_type: sword_one_hand
 aloy:
-  ascension: {}
+  ascension:
+    stat: cryo_dmg%
+    value: 0.288
   base_atk: 233.9
   base_def: 676.3
   base_hp: 10898.9
@@ -1073,7 +1081,9 @@ aloy:
   talent_boost: {}
   weapon_type: bow
 alyosha:
-  ascension: {}
+  ascension:
+    stat: er
+    value: 0.2667
   base_atk: 265.5
   base_def: 703.0
   base_hp: 11962.4
@@ -1536,7 +1546,9 @@ amber:
     '5': skill
   weapon_type: bow
 anastasya:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 356.4
   base_def: 778.5
   base_hp: 12735.7
@@ -2130,7 +2142,9 @@ anastasya:
     '5': skill
   weapon_type: bow
 arataki itto:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 227.2
   base_def: 959.2
   base_hp: 12858.2
@@ -2359,7 +2373,9 @@ arataki itto:
     '5': burst
   weapon_type: claymore
 arlecchino:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 342.0
   base_def: 764.7
   base_hp: 13103.1
@@ -2649,7 +2665,9 @@ ayaka:
   base_hp: 12858
   element: cryo
 baizhu:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.288
   base_atk: 192.5
   base_def: 499.6
   base_hp: 13348.0
@@ -3090,7 +3108,9 @@ barbara:
     '5': skill
   weapon_type: catalyst
 beidou:
-  ascension: {}
+  ascension:
+    stat: electro_dmg%
+    value: 0.24
   base_atk: 225.1
   base_def: 648.4
   base_hp: 13049.9
@@ -3709,7 +3729,9 @@ boy body test:
   rarity: 4
   weapon_type: sword_one_hand
 candace:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 212.4
   base_def: 682.5
   base_hp: 10874.9
@@ -3977,7 +3999,9 @@ candace:
     '5': skill
   weapon_type: pole
 charlotte:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 173.1
   base_def: 546.0
   base_hp: 10766.2
@@ -4266,7 +4290,9 @@ charlotte:
     '5': skill
   weapon_type: catalyst
 chasca:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 346.8
   base_def: 614.8
   base_hp: 9796.7
@@ -4590,7 +4616,9 @@ chasca:
     '5': burst
   weapon_type: bow
 chevreuse:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 193.3
   base_def: 604.7
   base_hp: 11962.4
@@ -4880,7 +4908,9 @@ chevreuse:
     '5': burst
   weapon_type: pole
 chiori:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 322.9
   base_def: 953.0
   base_hp: 11437.7
@@ -5399,7 +5429,9 @@ chongyun (test):
   rarity: 4
   weapon_type: sword_one_hand
 citlali:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 115.2
   base_atk: 126.8
   base_def: 763.2
   base_hp: 11633.6
@@ -5705,7 +5737,9 @@ citlali:
     '5': burst
   weapon_type: catalyst
 clorinde:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 337.2
   base_def: 783.9
   base_hp: 12956.2
@@ -5990,7 +6024,9 @@ clorinde:
     '5': burst
   weapon_type: sword_one_hand
 collei:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 199.7
   base_def: 600.6
   base_hp: 9787.4
@@ -6217,7 +6253,9 @@ collei:
     '5': burst
   weapon_type: bow
 columbina:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 95.7
   base_def: 514.9
   base_hp: 14695.1
@@ -6574,7 +6612,9 @@ columbina:
     '5': burst
   weapon_type: catalyst
 cyno:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 318.1
   base_def: 859.2
   base_hp: 12490.8
@@ -6936,7 +6976,9 @@ cyno:
     '5': skill
   weapon_type: pole
 dahlia:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 189.0
   base_def: 559.7
   base_hp: 12506.2
@@ -7165,7 +7207,9 @@ dahlia:
     '5': skill
   weapon_type: sword_one_hand
 danica:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.288
   base_atk: 337.2
   base_def: 776.2
   base_hp: 13041.9
@@ -7622,7 +7666,9 @@ danica:
     '5': skill
   weapon_type: claymore
 dehya:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.288
   base_atk: 265.5
   base_def: 627.9
   base_hp: 15674.8
@@ -8184,7 +8230,9 @@ diluc:
     '5': burst
   weapon_type: claymore
 diona:
-  ascension: {}
+  ascension:
+    stat: cryo_dmg%
+    value: 0.24
   base_atk: 212.4
   base_def: 600.6
   base_hp: 9569.9
@@ -8447,7 +8495,9 @@ diona (test):
   rarity: 4
   weapon_type: bow
 dori:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 223.0
   base_def: 723.5
   base_hp: 12397.4
@@ -8680,7 +8730,9 @@ dori:
     '5': skill
   weapon_type: claymore
 durin:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 346.8
   base_def: 822.4
   base_hp: 12429.6
@@ -9005,7 +9057,9 @@ durin:
     '5': skill
   weapon_type: sword_one_hand
 emilie:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 334.8
   base_def: 730.1
   base_hp: 13568.5
@@ -9275,7 +9329,9 @@ emilie:
     '5': burst
   weapon_type: pole
 escoffier:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 346.8
   base_def: 731.7
   base_hp: 13348.0
@@ -9532,7 +9588,9 @@ escoffier:
     '5': burst
   weapon_type: pole
 eula:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 342.0
   base_def: 750.9
   base_hp: 13225.6
@@ -9836,7 +9894,9 @@ eula:
     '5': skill
   weapon_type: claymore
 faruzan:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 196.5
   base_def: 627.9
   base_hp: 9569.9
@@ -10330,7 +10390,9 @@ fischl:
     '5': burst
   weapon_type: bow
 flins:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 351.6
   base_def: 808.5
   base_hp: 12490.8
@@ -10748,7 +10810,9 @@ flins:
     '5': skill
   weapon_type: pole
 freminet:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 254.9
   base_def: 708.5
   base_hp: 12071.2
@@ -11079,7 +11143,9 @@ freminet:
     '5': skill
   weapon_type: claymore
 furina:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 244.0
   base_def: 695.5
   base_hp: 15307.4
@@ -11415,7 +11481,9 @@ furina:
     '5': skill
   weapon_type: sword_one_hand
 gaming:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 301.6
   base_def: 703.0
   base_hp: 11418.7
@@ -11972,7 +12040,9 @@ girl body test:
   rarity: 4
   weapon_type: sword_one_hand
 gorou:
-  ascension: {}
+  ascension:
+    stat: geo_dmg%
+    value: 0.24
   base_atk: 182.7
   base_def: 648.4
   base_hp: 9569.9
@@ -12492,7 +12562,9 @@ hu tao:
     '5': burst
   weapon_type: pole
 iansan:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 257.0
   base_def: 638.2
   base_hp: 10657.4
@@ -12732,7 +12804,9 @@ iansan:
     '5': burst
   weapon_type: pole
 ifa:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 178.4
   base_def: 605.4
   base_hp: 10081.0
@@ -12957,7 +13031,9 @@ ifa:
     '5': burst
   weapon_type: catalyst
 illuga:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 191.2
   base_def: 813.6
   base_hp: 11962.4
@@ -13246,7 +13322,9 @@ illuga:
     '5': skill
   weapon_type: pole
 ineffa:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 330.1
   base_def: 827.7
   base_hp: 12613.3
@@ -13508,7 +13586,9 @@ ineffa:
     '5': burst
   weapon_type: pole
 jahoda:
-  ascension: {}
+  ascension:
+    stat: healing%
+    value: 0.1846
   base_atk: 223.0
   base_def: 580.1
   base_hp: 9646.0
@@ -14018,7 +14098,9 @@ jean:
     '5': skill
   weapon_type: sword_one_hand
 kachina:
-  ascension: {}
+  ascension:
+    stat: geo_dmg%
+    value: 0.24
   base_atk: 216.6
   base_def: 792.4
   base_hp: 11799.3
@@ -14254,7 +14336,9 @@ kachina:
     '5': burst
   weapon_type: pole
 kaedehara kazuha:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 115.2
   base_atk: 296.6
   base_def: 807.0
   base_hp: 13348.0
@@ -14948,7 +15032,9 @@ kamisato ayaka:
     '5': skill
   weapon_type: sword_one_hand
 kamisato ayato:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 299.0
   base_def: 768.6
   base_hp: 13715.4
@@ -15264,7 +15350,9 @@ kate:
   rarity: 4
   weapon_type: weapon_sword_one_hand
 kaveh:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 233.6
   base_def: 750.8
   base_hp: 11962.4
@@ -15816,7 +15904,9 @@ keqing:
     '5': skill
   weapon_type: sword_one_hand
 kinich:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 332.5
   base_def: 801.6
   base_hp: 12858.2
@@ -16103,7 +16193,9 @@ kinich:
     '5': burst
   weapon_type: claymore
 kirara:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 223.0
   base_def: 546.0
   base_hp: 12179.9
@@ -16400,7 +16492,9 @@ kirara:
     '5': burst
   weapon_type: sword_one_hand
 klee:
-  ascension: {}
+  ascension:
+    stat: pyro_dmg%
+    value: 0.288
   base_atk: 310.9
   base_def: 614.8
   base_hp: 10286.6
@@ -16619,7 +16713,9 @@ klee:
     '5': burst
   weapon_type: catalyst
 kujou sara:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 195.4
   base_def: 627.9
   base_hp: 9569.9
@@ -16839,7 +16935,9 @@ kujou sara:
     '5': skill
   weapon_type: bow
 kuki shinobu:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 212.4
   base_def: 750.8
   base_hp: 12288.7
@@ -17078,7 +17176,9 @@ kuki shinobu:
     '5': burst
   weapon_type: sword_one_hand
 lan yan:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 250.6
   base_def: 580.1
   base_hp: 9243.7
@@ -17364,7 +17464,9 @@ late weapon test d:
   rarity: 4
   weapon_type: sword_one_hand
 lauma:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 115.2
   base_atk: 255.0
   base_def: 668.6
   base_hp: 10653.9
@@ -17682,7 +17784,9 @@ lauma:
     '5': skill
   weapon_type: catalyst
 layla:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 216.6
   base_def: 655.2
   base_hp: 11092.4
@@ -17915,7 +18019,9 @@ layla:
     '5': burst
   weapon_type: sword_one_hand
 linnea:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 143.5
   base_def: 906.9
   base_hp: 9894.7
@@ -18160,7 +18266,7 @@ linnea:
 lisa:
   ascension:
     stat: em
-    value: 96
+    value: 96.0
   base_atk: 231.5
   base_def: 573.3
   base_hp: 9569.9
@@ -18428,7 +18534,9 @@ lisa:
     '5': skill
   weapon_type: catalyst
 lohen:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 344.4
   base_def: 783.9
   base_hp: 12858.2
@@ -18854,7 +18962,9 @@ lohen:
     '5': burst
   weapon_type: pole
 lynette:
-  ascension: {}
+  ascension:
+    stat: anemo_dmg%
+    value: 0.24
   base_atk: 231.5
   base_def: 711.9
   base_hp: 12397.4
@@ -19106,7 +19216,9 @@ lynette:
     '5': skill
   weapon_type: sword_one_hand
 lyney:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 318.1
   base_def: 538.0
   base_hp: 11021.3
@@ -19409,7 +19521,9 @@ male lead new normal attack:
   rarity: 4
   weapon_type: weapon_sword_one_hand
 manekin:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 212.4
   base_def: 682.5
   base_hp: 10874.9
@@ -19596,7 +19710,9 @@ manekin:
   talent_boost: {}
   weapon_type: sword_one_hand
 manekina:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 212.4
   base_def: 682.5
   base_hp: 10874.9
@@ -19783,7 +19899,9 @@ manekina:
   talent_boost: {}
   weapon_type: sword_one_hand
 mavuika:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 358.8
   base_def: 791.6
   base_hp: 12552.1
@@ -20231,7 +20349,9 @@ mavuika:
     '5': skill
   weapon_type: claymore
 mika:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.24
   base_atk: 223.0
   base_def: 713.2
   base_hp: 12506.2
@@ -20488,7 +20608,9 @@ mika:
     '5': skill
   weapon_type: pole
 mitya:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 263.1
   base_def: 791.6
   base_hp: 11633.6
@@ -21057,7 +21179,9 @@ mona:
     '5': skill
   weapon_type: catalyst
 mualani:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 181.8
   base_def: 570.3
   base_hp: 15184.9
@@ -21307,7 +21431,7 @@ mualani:
 nahida:
   ascension:
     stat: em
-    value: 187.0
+    value: 115.2
   base_atk: 299.0
   base_def: 630.2
   base_hp: 10360.0
@@ -21571,7 +21695,9 @@ nahida:
     '5': burst
   weapon_type: catalyst
 navia:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 351.6
   base_def: 793.1
   base_hp: 12650.0
@@ -21835,7 +21961,9 @@ navia:
     '5': burst
   weapon_type: claymore
 nefer:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 344.4
   base_def: 799.3
   base_hp: 12703.9
@@ -22215,7 +22343,9 @@ nefer:
     '5': burst
   weapon_type: catalyst
 neuvillette:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 208.3
   base_def: 576.4
   base_hp: 14695.1
@@ -22466,7 +22596,9 @@ neuvillette:
     '5': burst
   weapon_type: catalyst
 nicole:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.288
   base_atk: 342.0
   base_def: 562.6
   base_hp: 10409.0
@@ -22741,7 +22873,9 @@ nicole:
     '5': burst
   weapon_type: catalyst
 nilou:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.288
   base_atk: 229.6
   base_def: 728.6
   base_hp: 15184.9
@@ -23034,7 +23168,9 @@ nilou:
     '5': skill
   weapon_type: sword_one_hand
 ningguang:
-  ascension: {}
+  ascension:
+    stat: geo_dmg%
+    value: 0.24
   base_atk: 212.4
   base_def: 573.3
   base_hp: 9787.4
@@ -23457,7 +23593,9 @@ noelle:
     '5': burst
   weapon_type: claymore
 odette:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 334.8
   base_def: 787.0
   base_hp: 12980.7
@@ -23836,7 +23974,9 @@ odette:
     '5': burst
   weapon_type: sword_one_hand
 ororon:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 244.3
   base_def: 587.0
   base_hp: 9243.7
@@ -24101,7 +24241,9 @@ ororon:
     '5': skill
   weapon_type: bow
 pingmo:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 358.8
   base_def: 810.8
   base_hp: 12368.4
@@ -24433,7 +24575,9 @@ pingmo:
     '5': burst
   weapon_type: pole
 prune:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 220.9
   base_def: 580.1
   base_hp: 9678.7
@@ -24687,7 +24831,9 @@ prune:
     '5': skill
   weapon_type: catalyst
 qingping:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 267.6
   base_def: 569.9
   base_hp: 9080.6
@@ -26129,7 +26275,9 @@ rx white-box:
   rarity: 4
   weapon_type: weapon_bow
 sandrone:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 342.0
   base_def: 752.4
   base_hp: 13225.6
@@ -26495,7 +26643,9 @@ sandrone:
     '3': na
   weapon_type: claymore
 sangonomiya kokomi:
-  ascension: {}
+  ascension:
+    stat: hydro_dmg%
+    value: 0.288
   base_atk: 234.4
   base_def: 657.1
   base_hp: 13470.5
@@ -26745,7 +26895,9 @@ sangonomiya kokomi:
     '5': skill
   weapon_type: catalyst
 sayu:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 244.3
   base_def: 744.6
   base_hp: 11853.7
@@ -27064,7 +27216,9 @@ sayu:
     '5': skill
   weapon_type: claymore
 sethos:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 96.0
   base_atk: 227.3
   base_def: 559.7
   base_hp: 9787.4
@@ -27540,7 +27694,9 @@ shenhe:
     '5': burst
   weapon_type: pole
 shikanoin heizou:
-  ascension: {}
+  ascension:
+    stat: anemo_dmg%
+    value: 0.24
   base_atk: 225.1
   base_def: 683.9
   base_hp: 10657.4
@@ -27814,7 +27970,9 @@ shikanoin heizou:
     '5': burst
   weapon_type: catalyst
 sigewinne:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.288
   base_atk: 192.5
   base_def: 499.6
   base_hp: 13348.0
@@ -28049,7 +28207,9 @@ sigewinne:
     '5': burst
   weapon_type: bow
 skirk:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 358.8
   base_def: 806.2
   base_hp: 12417.4
@@ -28477,7 +28637,9 @@ skirk:
     '5': skill
   weapon_type: sword_one_hand
 sucrose:
-  ascension: {}
+  ascension:
+    stat: anemo_dmg%
+    value: 0.24
   base_atk: 169.9
   base_def: 703.0
   base_hp: 9243.7
@@ -28707,7 +28869,9 @@ sword woman test:
   rarity: 4
   weapon_type: sword_one_hand
 tartaglia:
-  ascension: {}
+  ascension:
+    stat: hydro_dmg%
+    value: 0.288
   base_atk: 301.4
   base_def: 814.7
   base_hp: 13103.1
@@ -29113,7 +29277,9 @@ test character:
   rarity: 4
   weapon_type: claymore
 thoma:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 201.8
   base_def: 750.8
   base_hp: 10331.2
@@ -29378,7 +29544,9 @@ thoma:
     '5': burst
   weapon_type: pole
 tighnari:
-  ascension: {}
+  ascension:
+    stat: dendro_dmg%
+    value: 0.288
   base_atk: 267.9
   base_def: 630.2
   base_hp: 10849.9
@@ -29636,7 +29804,9 @@ traveler:
   talent_boost: {}
   weapon_type: crossbow
 valeriy:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.24
   base_atk: 254.9
   base_def: 703.0
   base_hp: 10004.9
@@ -29944,7 +30114,9 @@ valeriy:
     '5': skill
   weapon_type: sword_one_hand
 varesa:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 356.4
   base_def: 781.6
   base_hp: 12699.0
@@ -30331,7 +30503,9 @@ varesa:
     '5': na
   weapon_type: catalyst
 varka:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 352.8
   base_def: 795.5
   base_hp: 12613.3
@@ -31033,7 +31207,9 @@ venti:
     '5': skill
   weapon_type: bow
 vesna:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 354.0
   base_def: 730.1
   base_hp: 13262.3
@@ -31481,7 +31657,9 @@ vesna:
     '5': burst
   weapon_type: sword_one_hand
 vodyanitsa:
-  ascension: {}
+  ascension:
+    stat: hp%
+    value: 0.288
   base_atk: 107.6
   base_def: 484.2
   base_hp: 14817.6
@@ -31758,7 +31936,9 @@ vodyanitsa:
     '5': burst
   weapon_type: catalyst
 wanderer:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 327.7
   base_def: 607.2
   base_hp: 10164.1
@@ -32025,7 +32205,9 @@ white box girl:
   rarity: 4
   weapon_type: weapon_pole
 wriothesley:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 310.9
   base_def: 763.2
   base_hp: 13593.0
@@ -32313,7 +32495,7 @@ wriothesley:
 xiangling:
   ascension:
     stat: em
-    value: 96
+    value: 96.0
   base_atk: 225.1
   base_def: 668.9
   base_hp: 10874.9
@@ -32581,7 +32763,9 @@ xiangling:
     '5': skill
   weapon_type: pole
 xianyun:
-  ascension: {}
+  ascension:
+    stat: atk%
+    value: 0.288
   base_atk: 334.8
   base_def: 572.6
   base_hp: 10409.0
@@ -33107,7 +33291,9 @@ xiao:
     '5': burst
   weapon_type: pole
 xilonen:
-  ascension: {}
+  ascension:
+    stat: def%
+    value: 0.36
   base_atk: 275.1
   base_def: 930.0
   base_hp: 12405.1
@@ -33940,7 +34126,9 @@ xinyan:
     '5': burst
   weapon_type: claymore
 yae miko:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 339.6
   base_def: 568.7
   base_hp: 10372.3
@@ -34197,7 +34385,9 @@ yae miko:
     '5': burst
   weapon_type: catalyst
 yanfei:
-  ascension: {}
+  ascension:
+    stat: pyro_dmg%
+    value: 0.24
   base_atk: 240.0
   base_def: 587.0
   base_hp: 9352.4
@@ -34646,8 +34836,8 @@ yaoyao:
   weapon_type: pole
 yelan:
   ascension:
-    stat: hp%
-    value: 0.288
+    stat: cr
+    value: 0.192
   base_atk: 244.0
   base_def: 548.0
   base_hp: 14450.2
@@ -34890,7 +35080,9 @@ yelan:
     '5': skill
   weapon_type: bow
 yoimiya:
-  ascension: {}
+  ascension:
+    stat: cr
+    value: 0.192
   base_atk: 322.9
   base_def: 614.8
   base_hp: 10164.1
@@ -35137,7 +35329,9 @@ yoimiya:
     '5': burst
   weapon_type: bow
 yumemizuki mizuki:
-  ascension: {}
+  ascension:
+    stat: em
+    value: 115.2
   base_atk: 215.3
   base_def: 757.0
   base_hp: 12735.7
@@ -35418,7 +35612,9 @@ yumemizuki mizuki:
     '5': burst
   weapon_type: catalyst
 yun jin:
-  ascension: {}
+  ascension:
+    stat: er
+    value: 0.2667
   base_atk: 191.2
   base_def: 734.4
   base_hp: 10657.4
@@ -35704,7 +35900,9 @@ yun jin:
     '5': skill
   weapon_type: pole
 zhongli:
-  ascension: {}
+  ascension:
+    stat: geo_dmg%
+    value: 0.288
   base_atk: 251.1
   base_def: 737.8
   base_hp: 14695.1
@@ -35987,7 +36185,9 @@ zhongli:
     '5': burst
   weapon_type: pole
 zibai:
-  ascension: {}
+  ascension:
+    stat: cd
+    value: 0.384
   base_atk: 224.8
   base_def: 956.9
   base_hp: 12919.4

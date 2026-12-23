@@ -145,7 +145,10 @@
     const re3 = new RegExp("atk\\s+(?:is\\s+)?increased\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*(?:energy\\s+recharge|er)\\b", "gi");
     while ((m = re3.exec(t))) out.push({ stat: "atk_from_er", value: parseFloat(m[1]) / 100, note: "text: ATK from ER" });
     const re3b = /elemental\s+mastery\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:their|the\s+equip\w*\s+character'?s)\s+max\s*hp/gi;
-    while ((m = re3b.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "self", note: "text: EM from Max HP" });
+    while ((m = re3b.exec(t))) {
+      const sm = /max\s+(\d+)\s+stacks/i.exec(t.slice(m.index + m[0].length, m.index + m[0].length + 120));
+      out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100 * (sm ? parseInt(sm[1]) : 1), scope: "self", note: "text: EM from Max HP" });
+    }
     const re3c = /elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp/gi;
     while ((m = re3c.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "team", note: "text: EM from Max HP (team)" });
 
@@ -426,7 +429,7 @@
     });
     char.buffs.filter((b) => b.scope === "self").forEach((b) => selfEffects.push(b));
     team.characters.forEach((other) => {
-      if (other.name === char.name) return;
+      // team-scope buffs also apply to their source ("all nearby party members")
       [...(other.buffs || []), ...(other._teamEffects || [])].forEach((b) => {
         if (b.scope === "team" && (b.target == null || b.target === char.name)) {
           if (b.stat === "em_from_hp") return; // resolved in computeAllStats with the source's HP
@@ -481,7 +484,6 @@
     // against the SOURCE character's final HP
     team.characters.forEach((c) => {
       team.characters.forEach((other) => {
-        if (other.name === c.name) return;
         [...(other.buffs || []), ...(other._teamEffects || [])].forEach((b) => {
           if (b.scope === "team" && b.stat === "em_from_hp" && (b.target == null || b.target === c.name)) {
             add(statsMap[c.name], "em", b.value * (b.uptime != null ? b.uptime : 1) * (statsMap[other.name].hp || 0));

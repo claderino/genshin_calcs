@@ -167,8 +167,7 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     # team-wide buffs from other characters (enemy-scope ones are collected
     # globally in compute_all_stats, not per character)
     for other in team.characters:
-        if other.name == char.name:
-            continue
+        # team-scope buffs also apply to their source ("all nearby party members")
         for b in list(other.buffs) + list(getattr(other, "_team_effects", [])):
             if b.scope == "team" and (b.target is None or b.target == char.name):
                 if b.stat in DERIVED_STATS:
@@ -237,8 +236,6 @@ def compute_all_stats(team: Team, set_db: dict) -> tuple[dict, dict]:
     # against the SOURCE character's final HP
     for char in team.characters:
         for other in team.characters:
-            if other.name == char.name:
-                continue
             for b in list(other.buffs) + list(getattr(other, "_team_effects", [])):
                 if b.scope == "team" and b.stat in DERIVED_STATS and (b.target is None or b.target == char.name):
                     if b.stat == "em_from_hp":

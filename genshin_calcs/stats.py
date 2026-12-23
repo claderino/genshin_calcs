@@ -28,6 +28,7 @@ def base_stats() -> dict:
     s = {k: 0.0 for k in list(PCT_STATS) + list(FLAT_STATS)}
     s["cr"] = C.BASE_CRIT_RATE
     s["cd"] = C.BASE_CRIT_DMG
+    s["er"] = 1.0   # base Energy Recharge is 100%
     return s
 
 

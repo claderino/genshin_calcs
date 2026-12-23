@@ -344,7 +344,7 @@
       ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
       "em_from_hp",
     ].forEach((k) => (s[k] = s[k] || 0));
-    s.cr = GC.BASE_CRIT_RATE; s.cd = GC.BASE_CRIT_DMG;
+    s.cr = GC.BASE_CRIT_RATE; s.cd = GC.BASE_CRIT_DMG; s.er = 1.0; // base ER is 100%
     return s;
   };
   const add = (s, stat, value) => { s[stat] = (s[stat] || 0) + value; };

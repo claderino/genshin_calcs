@@ -88,6 +88,17 @@
   }
 
   function buffsHtml(c, i) {
+    const db = DB();
+    const ce = db.characters[String(c.name).toLowerCase()];
+    let auto = "";
+    if (ce && globalThis.GC && GC.parseEffectText) {
+      const fx = [];
+      (ce.passives || []).forEach((p, pi) => GC.parseEffectText(p.desc || "").forEach((e) => fx.push({ ...e, src: "A" + (pi + 1) })));
+      (ce.constellations || []).forEach((con, ci) => {
+        if (ci < Number(c.constellation || 0)) (con.effects && con.effects.length ? con.effects : GC.parseEffectText(con.desc || "")).forEach((e) => fx.push({ ...e, src: "C" + (ci + 1) }));
+      });
+      if (fx.length) auto = `<div class="auto-fx" style="margin-bottom:6px;font-size:12px;color:var(--text-dim)">auto from kit: ${fx.map((e) => `<code title="${esc(e.note || "")}" style="margin-right:4px">${esc(e.src)} ${esc(e.stat)} ${typeof e.value === "number" ? (Math.abs(e.value) < 1 && String(e.stat).includes("%") ? (e.value * 100).toFixed(2) + "%" : e.value) : esc(e.value)}${e.scope && e.scope !== "self" ? " (" + e.scope + ")" : ""}</code>`).join("")}</div>`;
+    }
     const rows = c.buffs.map((b, j) => `
       <div class="buff-row">
         <label class="f">stat<input data-path="characters.${i}.buffs.${j}.stat" list="statopts" value="${esc(b.stat)}"></label>
@@ -98,7 +109,7 @@
         <label class="f">note<input data-path="characters.${i}.buffs.${j}.note" value="${esc(b.note)}"></label>
         <button class="danger small" data-act="del-buff" data-i="${i}" data-j="${j}">x</button>
       </div>`).join("");
-    return rows + `<button class="ghost small" data-act="add-buff" data-i="${i}">+ buff</button>`;
+    return auto + rows + `<button class="ghost small" data-act="add-buff" data-i="${i}">+ custom buff</button>`;
   }
 
   function hitRowHtml(c, i, a, h, j) {
@@ -197,7 +208,12 @@
     const named = (obj) => Object.entries(obj).map(([k, v]) => ({ key: k, label: ((v && v.name) || k) + (v && v.beta ? " (beta)" : "") }));
     el("gc-datalists").innerHTML =
       `<datalist id="charlist">${named(db.characters).map((c) => `<option value="${esc(c.key)}">${esc(c.label)}</option>`).join("")}</datalist>` +
-      `<datalist id="weaponlist">${named(db.weapons).map((w) => `<option value="${esc(w.key)}">${esc(w.label)}</option>`).join("")}</datalist>` +
+      state.characters.map((c, i) => {
+        const ce = db.characters[String(c.name).toLowerCase()];
+        const wt = ce && ce.weapon_type;
+        const ws = named(db.weapons).filter((w) => !wt || (db.weapons[w.key].weapon_type || "") === wt);
+        return `<datalist id="weaponlist-${i}">${ws.map((w) => `<option value="${esc(w.key)}">${esc(w.label)}</option>`).join("")}</datalist>`;
+      }).join("") +
       `<datalist id="setlist">${named(db.sets).map((s) => `<option value="${esc(s.key)}">${esc(s.label)}</option>`).join("")}</datalist>` +
       datalist("statopts", F.STAT_OPTIONS);
     // example select

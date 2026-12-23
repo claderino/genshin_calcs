@@ -31,7 +31,16 @@ def format_report(team, stats_map, enemy_mods, result) -> str:
         if dmg_bits:
             lines.append("  DMG bonuses: " + ", ".join(dmg_bits))
     lines.append("")
-    lines.append("=== Rotation DPS ===")
+    if result.get("team_rotation"):
+        tr = result["team_rotation"]
+        lines.append(f"=== Team rotation ({tr['time']:.1f}s) ===")
+        for st in tr["steps"]:
+            lines.append(f"  {st['start']:5.1f}s  {st['character']:<12} {st['action']:<18} "
+                         f"{st['time']:.2f}s  {st['damage']:.0f}")
+        lines.append("")
+        lines.append("=== Rotation DPS ===")
+    else:
+        lines.append("=== Rotation DPS ===")
     for c in result["characters"]:
         lines.append(f"{c['character']}: {c['dps']:.0f} DPS "
                      f"(rotation {c['rotation_time']:.1f}s, "

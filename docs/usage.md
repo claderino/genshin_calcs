@@ -59,6 +59,20 @@ characters:
              reaction: vaporize, reaction_uptime: 1.0}]}
 ```
 
+### Team-wide rotation (optional)
+
+By default each character's DPS is computed over its own `rotation.time` and the team DPS is the sum. If you instead want one shared timeline across the whole team (e.g. a 20s rotation: Nilou E → Nilou Q → Columbina E → ... → Nefer 6×CA), add a top-level `team_rotation`. Each step references an action name from that character's own `rotation.actions`:
+
+```yaml
+team_rotation:
+  time: 20                 # total rotation length (0 = sum of step times)
+  steps:
+    - {character: Nilou, action: E, time: 1.5}
+    - {character: Nefer, action: "CA 1", time: 1.4}
+```
+
+Team DPS is then `total damage of all steps / team_rotation.time`, and the report shows the full timeline with start times. On the website this is the "Team rotation" box in the Team panel.
+
 ### Hit fields
 
 | field | values |

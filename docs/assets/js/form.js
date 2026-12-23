@@ -59,7 +59,8 @@
   };
 
   F.defaultState = function () {
-    return { name: "my team", enemy: { level: 90, res_all: 0.10 }, characters: [F.defaultCharForm("Hu Tao")] };
+    return { name: "my team", enemy: { level: 90, res_all: 0.10 }, characters: [F.defaultCharForm("Hu Tao")],
+             team_rotation: { time: 0, steps: [] } };
   };
 
   function charToYaml(c, db) {
@@ -118,7 +119,7 @@
   }
 
   F.formStateToYaml = function (st, db) {
-    return {
+    const out = {
       name: st.name || "my team",
       settings: {
         standard: "kqm",
@@ -129,6 +130,15 @@
       },
       characters: st.characters.map((c) => charToYaml(c, db)),
     };
+    if (st.team_rotation && st.team_rotation.steps && st.team_rotation.steps.length) {
+      out.team_rotation = {
+        time: Number(st.team_rotation.time) || 0,
+        steps: st.team_rotation.steps.filter((s) => s.character && s.action).map((s) => ({
+          character: s.character, action: s.action, time: Number(s.time) || 0,
+        })),
+      };
+    }
+    return out;
   };
 
   function charFromYaml(c, db) {
@@ -174,10 +184,15 @@
     const s = obj.settings || {};
     const en = s.enemy || {};
     const res = typeof en.res === "object" && en.res !== null ? en.res.all ?? 0.10 : en.res ?? 0.10;
+    const tr = obj.team_rotation || {};
     return {
       name: obj.name || "my team",
       enemy: { level: en.level ?? 90, res_all: res },
       characters: (obj.characters || []).map((c) => charFromYaml(c, db)),
+      team_rotation: {
+        time: Number(tr.time || 0),
+        steps: (tr.steps || []).map((s) => ({ character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0) })),
+      },
     };
   };
 

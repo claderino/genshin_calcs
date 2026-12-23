@@ -40,7 +40,31 @@
         <label class="f" style="min-width:200px">Load .yaml file
           <input type="file" id="gc-file" accept=".yaml,.yml,.txt" style="padding:3px"></label>
         <button class="ghost small" id="gc-addchar">+ add character</button>
-      </div></div>`;
+      </div>
+      <details class="teamrot-box" ${state.team_rotation.steps.length ? "open" : ""}>
+        <summary>Team rotation (optional — one shared timeline across characters; overrides per-character rotation timing)</summary>
+        <div class="row" style="margin:8px 0">
+          <label class="f" style="max-width:140px">Total time (s)<input data-path="team_rotation.time" type="number" min="0" step="0.5" value="${state.team_rotation.time || 0}"></label>
+          <button class="ghost small" data-act="add-tstep">+ add step</button>
+        </div>
+        <table class="hits"><thead><tr><th>#</th><th>character</th><th>action (from that character's rotation)</th><th>time (s, 0=auto)</th><th></th></tr></thead>
+        <tbody>
+        ${state.team_rotation.steps.map((s, k) => {
+          const ch = state.characters.find((c) => c.name === s.character);
+          const acts = ch ? ch.rotation.actions.map((a) => a.name) : [];
+          return `<tr>
+            <td>${k + 1}</td>
+            <td><select data-path="team_rotation.steps.${k}.character">
+              ${state.characters.map((c) => `<option value="${esc(c.name)}" ${c.name === s.character ? "selected" : ""}>${esc(c.name || "?")}</option>`).join("")}
+            </select></td>
+            <td><input data-path="team_rotation.steps.${k}.action" list="tsacts-${k}" value="${esc(s.action)}">
+              <datalist id="tsacts-${k}">${acts.map((a) => `<option value="${esc(a)}">`).join("")}</datalist></td>
+            <td><input data-path="team_rotation.steps.${k}.time" type="number" min="0" step="0.1" value="${s.time || 0}" style="width:80px"></td>
+            <td><button class="danger small" data-act="del-tstep" data-i="${k}">✕</button></td>
+          </tr>`;
+        }).join("")}
+        </tbody></table>
+      </details></div>`;
   }
 
   function mainsHtml(c, i) {
@@ -250,6 +274,12 @@
       const sum = parts.map((p) => (p.n > 1 ? `${p.n}× ${esc(p.name)} ${p.time.toFixed(1)}s` : `${esc(p.name)} ${p.time.toFixed(1)}s`)).join(" → ");
       return `⏱ <b>${t.toFixed(1)}s</b> rotation${sum ? " — " + sum : ""}`;
     };
+    const teamRot = result.team_rotation || null;
+    const teamRotHtml = teamRot ? `
+      <div class="rep-teamrot">
+        <div class="rep-teamrot-title">Team rotation — ${teamRot.time.toFixed(1)}s</div>
+        ${teamRot.steps.map((st) => `<div class="rep-tstep"><span class="t">${st.start.toFixed(1)}s</span><span class="c" style="color:${F.ELEMENT_COLORS[(team.characters.find((x) => x.name === st.character) || {}).element] || "#9aa4bb"}">${esc(st.character)}</span><span class="a">${esc(st.action)}</span><span class="d">${st.time.toFixed(1)}s</span><span class="g">${num(st.damage)}</span></div>`).join("")}
+      </div>` : "";
     const chars = result.characters.map((c) => {
       const s = statsMap[c.character];
       const def = team.characters.find((t) => t.name === c.character);
@@ -260,14 +290,15 @@
       ].map(([k, v]) => `${k} <b>${v}</b>`).join("");
       const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0 && k === c.element + "_dmg%")
         .map(([, v]) => `${c.element} DMG <b>${pct(v)}</b>`).join("");
-      const sets = setsLine(def), mains = mainsLine(def), rot = rotLine(def, c);
+      const sets = setsLine(def), mains = mainsLine(def);
+      const rot = teamRot ? "" : rotLine(def, c);
       return `<div class="rep-char" style="--elem:${color}">
         <div class="rep-avatar">${esc(c.character[0] || "?")}</div>
         <div class="rep-main">
           <div class="rep-name">${esc(c.character)}<span class="cons">C${def ? def.constellation : 0}</span><span class="weap">${esc(def ? def.weapon.name : "")}</span></div>
           <div class="rep-stats">${stats}${dmg ? " · " + dmg : ""}</div>
           ${sets || mains ? `<div class="rep-sets">${[sets, mains].filter(Boolean).join(" &nbsp;·&nbsp; ")}</div>` : ""}
-          <div class="rep-rot">${rot}</div>
+          ${rot ? `<div class="rep-rot">${rot}</div>` : ""}
         </div>
         <div class="rep-right">
           <div class="rep-cdps">${num(c.dps)}</div>
@@ -282,6 +313,7 @@
         <div class="rep-dps"><span class="big">${num(result.team_dps)}</span><span class="lbl">team DPS</span></div>
       </div>
       <div class="rep-body">${chars}</div>
+      ${teamRotHtml}
       <div class="rep-foot"><span>genshin_calcs · KQM-standard theorycrafting</span><span>claderino.github.io/genshin_calcs</span></div>`;
   }
 
@@ -333,6 +365,8 @@
     if (act === "del-action") { state.characters[i].rotation.actions.splice(a, 1); render(); }
     if (act === "add-hit") { state.characters[i].rotation.actions[a].hits.push({ kit: "", label: "", mult: 1, element: "physical", scaling: "atk", dmg_type: "other", reaction: "", reaction_uptime: 1 }); render(); }
     if (act === "del-hit") { state.characters[i].rotation.actions[a].hits.splice(j, 1); render(); }
+    if (act === "add-tstep") { state.team_rotation.steps.push({ character: state.characters[0] ? state.characters[0].name : "", action: "", time: 0 }); render(); }
+    if (act === "del-tstep") { state.team_rotation.steps.splice(i, 1); render(); }
   });
 
   document.addEventListener("DOMContentLoaded", () => {

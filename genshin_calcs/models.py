@@ -154,6 +154,23 @@ class Action:
 
 
 @dataclass
+class RotationStep:
+    """One step of a team-wide rotation: `character` performs the rotation
+    action named `action` for `time` seconds (0 => the action's own time)."""
+    character: str
+    action: str
+    time: float = 0.0
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "RotationStep":
+        return cls(
+            character=str(d.get("character", "")),
+            action=str(d.get("action", "")),
+            time=float(d.get("time", 0.0)),
+        )
+
+
+@dataclass
 class Character:
     name: str
     element: str
@@ -264,3 +281,8 @@ class Team:
     name: str = "team"
     characters: list[Character] = field(default_factory=list)
     settings: Settings = field(default_factory=Settings)
+    # optional team-wide rotation: ordered steps across characters.
+    # when present, team DPS = total damage of all steps / team_rotation_time
+    # and each character's rotation is the subsequence of its own actions.
+    team_rotation: list = field(default_factory=list)          # list[RotationStep]
+    team_rotation_time: float = 0.0                             # 0 => sum of step times

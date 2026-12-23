@@ -1,0 +1,101 @@
+# Example with a team-wide rotation: one shared timeline across characters.
+# Each step references an action defined in that character's own rotation.
+# Team DPS = total damage of all steps / team_rotation.time.
+name: hutao double hydro (team rotation)
+
+settings:
+  standard: kqm
+  character_level: 90
+  default_talents: [10, 10, 10]
+  weapon_level: 90
+  enemy: {level: 90, res: {all: 0.10}}
+
+team_rotation:
+  time: 20
+  steps:
+    - {character: Xingqiu, action: E, time: 1.0}
+    - {character: Xingqiu, action: Q, time: 1.5}
+    - {character: Yelan, action: E, time: 1.0}
+    - {character: Yelan, action: Q, time: 1.5}
+    - {character: Hu Tao, action: E, time: 0.7}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+    - {character: Hu Tao, action: N2C, time: 2.8}
+
+characters:
+  - name: Hu Tao
+    weapon: {name: Staff of Homa, refine: 1}
+    artifacts:
+      kqm_standard: true
+      liquid: {cd: 8, cr: 4, atk%: 4, hp%: 4}
+      pieces:
+        - {set: Crimson Witch of Flames, slot: flower, main: {stat: hp, value: 4780}}
+        - {set: Crimson Witch of Flames, slot: plume, main: {stat: atk, value: 311}}
+        - {set: Crimson Witch of Flames, slot: sands, main: {stat: hp%, value: 0.466}}
+        - {set: Crimson Witch of Flames, slot: goblet, main: {stat: pyro_dmg%, value: 0.466}}
+        - {set: Crimson Witch of Flames, slot: circlet, main: {stat: cr, value: 0.311}}
+    kit_text: |
+      1-Hit DMG 53.1%
+      Charged Attack DMG 135.6%
+      Blood Blossom DMG 135.6%
+    buffs:
+      - {stat: atk_from_hp, value: 0.0626, scope: self, uptime: 0.85, note: "Guide to Afterlife"}
+    rotation:
+      time: 18
+      actions:
+        - {name: E, time: 0.7, hits: [{kit: "Blood Blossom DMG", element: pyro, dmg_type: skill}]}
+        - {name: N2C, time: 2.8, hits: [
+            {kit: "1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize},
+          ]}
+
+  - name: Xingqiu
+    weapon: {name: Sacrificial Sword, refine: 1}
+    artifacts:
+      kqm_standard: true
+      liquid: {er: 8, atk%: 6, cr: 3, cd: 3}
+      pieces:
+        - {set: Emblem of Severed Fate, slot: flower, main: {stat: hp, value: 4780}}
+        - {set: Emblem of Severed Fate, slot: plume, main: {stat: atk, value: 311}}
+        - {set: Emblem of Severed Fate, slot: sands, main: {stat: er, value: 0.518}}
+        - {set: Emblem of Severed Fate, slot: goblet, main: {stat: hydro_dmg%, value: 0.466}}
+        - {set: Emblem of Severed Fate, slot: circlet, main: {stat: cr, value: 0.311}}
+    kit_text: |
+      1-Hit DMG 46.6%
+      Skill DMG 239.0%
+      Burst DMG 157.5%
+    buffs:
+      - {stat: hydro_dmg%, value: 0.20, scope: team, uptime: 0.8, note: "Xingqiu C4-ish"}
+      - {stat: enemy_res_shred:hydro, value: 0.15, scope: enemy, uptime: 0.8, note: "C2"}
+    rotation:
+      time: 20
+      actions:
+        - {name: E, time: 1.0, hits: [{kit: "Skill DMG", element: hydro, dmg_type: skill}]}
+        - {name: Q, time: 1.5, hits: [{kit: "Burst DMG", element: hydro, dmg_type: burst}]}
+
+  - name: Yelan
+    weapon: {name: Favonius Warbow, refine: 1}
+    artifacts:
+      kqm_standard: true
+      liquid: {er: 6, hp%: 6, cr: 4, cd: 4}
+      pieces:
+        - {set: Emblem of Severed Fate, slot: flower, main: {stat: hp, value: 4780}}
+        - {set: Emblem of Severed Fate, slot: plume, main: {stat: atk, value: 311}}
+        - {set: Emblem of Severed Fate, slot: sands, main: {stat: er, value: 0.518}}
+        - {set: Emblem of Severed Fate, slot: goblet, main: {stat: hydro_dmg%, value: 0.466}}
+        - {set: Emblem of Severed Fate, slot: circlet, main: {stat: cd, value: 0.622}}
+    kit_text: |
+      1-Hit DMG 44.0%
+      Skill DMG 188.0%
+      Burst DMG 117.6%
+    buffs:
+      - {stat: hydro_dmg%, value: 0.35, scope: team, uptime: 0.7, note: "Yelan A4 ramp"}
+      - {stat: all_dmg%, value: 0.20, scope: team, uptime: 0.5, note: "Yelan burst"}
+    rotation:
+      time: 20
+      actions:
+        - {name: E, time: 1.0, hits: [{kit: "Skill DMG", element: hydro, dmg_type: skill}]}
+        - {name: Q, time: 1.5, hits: [{kit: "Burst DMG", element: hydro, dmg_type: burst}]}

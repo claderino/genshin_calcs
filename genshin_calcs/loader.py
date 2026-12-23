@@ -8,7 +8,7 @@ import os
 import yaml
 
 from . import kitparser
-from .models import Character, Effect, Settings, Team
+from .models import Character, Effect, RotationStep, Settings, Team
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
@@ -104,7 +104,10 @@ def load_team(path: str) -> Team:
                                                     "note": e.get("note", set_name)}))
         chars.append(char)
 
-    return Team(name=str(raw.get("name", "team")), characters=chars, settings=settings)
+    tr = raw.get("team_rotation") or {}
+    steps = [RotationStep.from_dict(s) for s in tr.get("steps", [])]
+    return Team(name=str(raw.get("name", "team")), characters=chars, settings=settings,
+                team_rotation=steps, team_rotation_time=float(tr.get("time", 0.0)))
 
 
 def team_to_dict(team: Team) -> dict:

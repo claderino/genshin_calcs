@@ -83,11 +83,13 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> 
             "reaction": hit.reaction, "total": detail["total"], "detail": detail}
 
 
-def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict) -> dict:
-    actions = []
+def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict,
+                       actions=None, rot_time=None) -> dict:
+    actions = char.rotation if actions is None else actions
+    acts = []
     total_damage = 0.0
     total_time = 0.0
-    for action in char.rotation:
+    for action in actions:
         hits = []
         action_damage = 0.0
         for hit in action.hits:
@@ -96,16 +98,56 @@ def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict) ->
             action_damage += h["total"]
         total_damage += action_damage
         total_time += action.time
-        actions.append({"name": action.name, "time": action.time,
-                        "damage": action_damage, "hits": hits})
-    rot_time = char.rotation_time or total_time
+        acts.append({"name": action.name, "time": action.time,
+                     "damage": action_damage, "hits": hits})
+    if rot_time is None:
+        rot_time = char.rotation_time or total_time
     dps = total_damage / rot_time if rot_time > 0 else 0.0
     return {"character": char.name, "element": char.element,
             "rotation_time": rot_time, "rotation_damage": total_damage,
-            "dps": dps, "actions": actions}
+            "dps": dps, "actions": acts}
 
 
 def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
+    if team.team_rotation:
+        by_name = {c.name.lower(): c for c in team.characters}
+        per_char_actions: dict[str, list] = {c.name: [] for c in team.characters}
+        for step in team.team_rotation:
+            char = by_name.get(step.character.lower())
+            if char is None:
+                raise ValueError(f"team_rotation references unknown character '{step.character}'")
+            action = next((a for a in char.rotation if a.name == step.action), None)
+            if action is None:
+                raise ValueError(f"{char.name}: team_rotation references unknown action '{step.action}'")
+            per_char_actions[char.name].append(action)
+        evals = {c.name: evaluate_character(c, stats_map[c.name], team.settings.enemy,
+                                             enemy_mods, actions=per_char_actions[c.name])
+                 for c in team.characters}
+        # walk the steps, assigning start time + evaluated damage to each
+        cursors = {name: 0 for name in evals}
+        timeline = []
+        start = 0.0
+        for step in team.team_rotation:
+            char = by_name[step.character.lower()]
+            ev = evals[char.name]["actions"][cursors[char.name]]
+            cursors[char.name] += 1
+            time = step.time or ev["time"]
+            timeline.append({"start": start, "character": char.name,
+                             "action": step.action, "time": time,
+                             "damage": ev["damage"], "hits": ev["hits"]})
+            start += time
+        total_time = team.team_rotation_time or start
+        chars = []
+        for c in team.characters:
+            ev = evals[c.name]
+            dps = ev["rotation_damage"] / total_time if total_time > 0 else 0.0
+            chars.append({**ev, "rotation_time": total_time, "dps": dps})
+        return {
+            "team": team.name,
+            "team_dps": sum(c["dps"] for c in chars),
+            "characters": chars,
+            "team_rotation": {"time": total_time, "steps": timeline},
+        }
     chars = []
     for char in team.characters:
         chars.append(evaluate_character(char, stats_map[char.name],

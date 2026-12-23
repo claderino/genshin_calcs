@@ -454,22 +454,56 @@
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };
 
-  const evaluateCharacter = (char, stats, enemy, enemyMods) => {
+  const evaluateCharacter = (char, stats, enemy, enemyMods, actionsIn, rotTimeIn) => {
     const actions = [];
     let totalDamage = 0, totalTime = 0;
-    char.rotation.forEach((a) => {
+    (actionsIn || char.rotation).forEach((a) => {
       const hits = [];
       let ad = 0;
       a.hits.forEach((h) => { const r = evaluateHit(char, stats, enemy, enemyMods, h); hits.push(r); ad += r.total; });
       totalDamage += ad; totalTime += a.time;
       actions.push({ name: a.name, time: a.time, damage: ad, hits });
     });
-    const rotTime = char.rotation_time || totalTime;
+    const rotTime = rotTimeIn != null ? rotTimeIn : (char.rotation_time || totalTime);
     return { character: char.name, element: char.element, rotation_time: rotTime,
              rotation_damage: totalDamage, dps: rotTime > 0 ? totalDamage / rotTime : 0, actions };
   };
 
   const evaluateTeam = (team, statsMap, enemyMods) => {
+    if (team.team_rotation && team.team_rotation.length) {
+      const byName = {};
+      team.characters.forEach((c) => { byName[c.name.toLowerCase()] = c; });
+      const perChar = {};
+      team.characters.forEach((c) => { perChar[c.name] = []; });
+      team.team_rotation.forEach((step) => {
+        const char = byName[String(step.character || "").toLowerCase()];
+        if (!char) throw new Error(`team_rotation references unknown character '${step.character}'`);
+        const action = char.rotation.find((a) => a.name === step.action);
+        if (!action) throw new Error(`${char.name}: team_rotation references unknown action '${step.action}'`);
+        perChar[char.name].push(action);
+      });
+      const evals = {};
+      team.characters.forEach((c) => { evals[c.name] = evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods, perChar[c.name]); });
+      const cursors = {};
+      team.characters.forEach((c) => { cursors[c.name] = 0; });
+      const timeline = [];
+      let start = 0;
+      team.team_rotation.forEach((step) => {
+        const char = byName[String(step.character || "").toLowerCase()];
+        const ev = evals[char.name].actions[cursors[char.name]];
+        cursors[char.name] += 1;
+        const time = step.time || ev.time;
+        timeline.push({ start, character: char.name, action: step.action, time, damage: ev.damage, hits: ev.hits });
+        start += time;
+      });
+      const totalTime = team.team_rotation_time || start;
+      const chars = team.characters.map((c) => {
+        const ev = evals[c.name];
+        return { ...ev, rotation_time: totalTime, dps: totalTime > 0 ? ev.rotation_damage / totalTime : 0 };
+      });
+      return { team: team.name, team_dps: chars.reduce((a, c) => a + c.dps, 0),
+               characters: chars, team_rotation: { time: totalTime, steps: timeline } };
+    }
     const chars = team.characters.map((c) => evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods));
     return { team: team.name, team_dps: chars.reduce((a, c) => a + c.dps, 0), characters: chars };
   };
@@ -512,7 +546,10 @@
       });
       return char;
     });
-    return { name: String(raw.name || "team"), characters: chars, settings };
+    const tr = raw.team_rotation || {};
+    return { name: String(raw.name || "team"), characters: chars, settings,
+             team_rotation: (tr.steps || []).map((s) => ({ character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0) })),
+             team_rotation_time: Number(tr.time || 0) };
   };
 
   // ---------------- report ----------------
@@ -531,7 +568,17 @@
       const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0).map(([k, v]) => `${k}=${fmtPct(v)}`);
       if (dmg.length) L.push("  DMG bonuses: " + dmg.join(", "));
     });
-    L.push(""); L.push("=== Rotation DPS ===");
+    L.push("");
+    if (result.team_rotation) {
+      L.push(`=== Team rotation (${result.team_rotation.time.toFixed(1)}s) ===`);
+      result.team_rotation.steps.forEach((st) => {
+        L.push(`  ${st.start.toFixed(1).padStart(5)}s  ${st.character.padEnd(12)} ${st.action.padEnd(18)} ${st.time.toFixed(2)}s  ${st.damage.toFixed(0)}`);
+      });
+      L.push("");
+      L.push("=== Rotation DPS ===");
+    } else {
+      L.push("=== Rotation DPS ===");
+    }
     result.characters.forEach((c) => {
       L.push(`${c.character}: ${c.dps.toFixed(0)} DPS (rotation ${c.rotation_time.toFixed(1)}s, dmg/rot ${c.rotation_damage.toFixed(0)})`);
       c.actions.forEach((a) => {

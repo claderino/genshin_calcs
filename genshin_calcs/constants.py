@@ -98,6 +98,12 @@ def reaction_crit_stats(reaction: str) -> tuple[str, str]:
     return reaction + "_cr", reaction + "_cd"
 
 
+def reaction_elevation_stat(reaction: str) -> str:
+    """'<reaction>_elevation': lunar reaction Elevation, a separate multiplier
+    bracket (1 + elevation) per the KQM lunar guide (independent of dmg%)."""
+    return reaction + "_elevation"
+
+
 def reaction_base_stat(reaction: str) -> str:
     """Stat key holding a fractional bonus to the reaction's BASE damage
     (e.g. 'lunarbloom_base%'), per the KQM formula base x (1 + base bonus)."""

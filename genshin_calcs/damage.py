@@ -81,7 +81,7 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                trigger_element: str = "physical", em: float = 0.0,
                reaction_bonus: float = 0.0, char_level: int = 90,
                em_scaling: bool = False, base_bonus: float = 0.0,
-               reaction_crit: tuple | None = None) -> dict:
+               reaction_crit: tuple | None = None, elevation: float = 0.0) -> dict:
     """Expected damage of one hit, including its reaction if any.
 
     em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
@@ -100,7 +100,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
         # x (1 + EM bonus + reaction dmg%) x RES (x CRIT if the reaction can crit).
         # No DEF, no level multiplier, regular dmg% does not apply.
         t = (scaling_stat * mult * (1.0 + base_bonus)
-             * (1.0 + C.em_bonus_transformative(em) + reaction_bonus) * res_m * reaction_uptime)
+             * (1.0 + C.em_bonus_transformative(em) + reaction_bonus)
+             * (1.0 + elevation) * res_m * reaction_uptime)
         if reaction_crit:
             t *= crit_expectation(reaction_crit[0], reaction_crit[1])
         return {"raw": scaling_stat * mult, "crit": 1.0, "def": 1.0, "res": res_m,

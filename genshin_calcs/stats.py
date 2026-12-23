@@ -14,6 +14,8 @@ PCT_STATS = {"hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%"} | {
     f"{r}_base%" for r in C.TRANSFORMATIVE_COEF
 } | {
     f"{r}_{k}" for r in C.TRANSFORMATIVE_COEF for k in ("cr", "cd")
+} | {
+    f"{r}_elevation" for r in C.LUNAR_REACTIONS
 }
 FLAT_STATS = {"hp", "atk", "def", "em"}
 

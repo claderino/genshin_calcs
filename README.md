@@ -27,6 +27,14 @@ python -m genshin_calcs db characters                          # list bundled da
 Docs live in `docs/` (GitHub Pages). After changing `data/` or `examples/`,
 regenerate the web bundle with `python scripts/build_web.py`.
 
+The bundled game database (`data/*.yaml`) is generated from live game data —
+characters with real talent-10 kit multipliers, lv90 base stats, weapons
+with lv90 base ATK/substat/R1 passive text, artifact set bonuses:
+`python scripts/fetch_data.py` (sources: Milkve/GenshinData mirror +
+genshin-db; cached in `data/_src/`, which is gitignored). In the web form,
+picking a character from the dropdown auto-fills its kit; weapons and
+artifact sets resolve automatically by name.
+
 ## How to describe a team
 
 See `examples/template.yaml` for a fully commented template and

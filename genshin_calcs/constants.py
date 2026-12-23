@@ -90,6 +90,12 @@ def em_bonus_additive(em: float) -> float:
 
 
 # Reaction -> stat key that boosts that reaction's damage (e.g. VV swirl+60%).
+def reaction_base_stat(reaction: str) -> str:
+    """Stat key holding a fractional bonus to the reaction's BASE damage
+    (e.g. 'lunarbloom_base%'), per the KQM formula base x (1 + base bonus)."""
+    return reaction + "_base%"
+
+
 def reaction_bonus_stat(reaction: str) -> str:
     return f"{reaction}_dmg%"
 

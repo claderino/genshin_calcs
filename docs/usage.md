@@ -85,6 +85,17 @@ Team DPS is then `total damage of all steps / team_rotation.time`, and the repor
 | `reaction` | `vaporize` `melt` `overload` `electrocharged` `superconduct` `swirl` `shattered` `bloom` `hyperbloom` `burgeon` `burning` `aggravate` `spread` |
 | `reaction_uptime` | fraction of the time the reaction triggers (default 1.0) |
 
+### Reaction base bonus (`<reaction>_base%`)
+
+Per the KQM damage formula, transformative reaction damage is
+`coef × levelMult × (1 + base bonus) × (1 + EM bonus + reaction DMG bonus) × RES`.
+Some effects modify the reaction's **Base DMG** (e.g. Nefer C1 "Base DMG +60% of EM",
+Lauma/Nefer/Columbina benedictions "+0.0175% Base DMG per EM, max 14%") — those go
+into the `(1 + base bonus)` term, NOT into `<reaction>_dmg%`. Use the stat
+`{reaction}_base%` (e.g. `lunarbloom_base%`) for them. Lunar-Bloom's reaction
+coefficient is 4 (= 2x Bloom's 2), level multiplier 1446.85 at Lv90, and like all
+transformative reactions it does not crit and ignores DEF.
+
 ### Buff/effect fields
 
 `{stat, value, scope, target, uptime, note}` — `scope` is `self`, `team`

@@ -60,10 +60,17 @@ def additive_flat(reaction: str, em: float, level: int = 90,
 
 
 def transformative_damage(reaction: str, em: float, res_mult: float, level: int = 90,
-                          reaction_bonus: float = 0.0) -> float:
-    """Damage of a transformative reaction instance (no crit, no DEF)."""
+                          reaction_bonus: float = 0.0, base_bonus: float = 0.0) -> float:
+    """Damage of a transformative reaction instance (no crit, no DEF).
+
+    base_bonus: fractional increase of the reaction's BASE damage
+    (e.g. Nefer C1 "Base DMG +60% of EM" -> base_bonus = 0.006 * EM;
+    benedictions "+0.0175% Base DMG per EM, max 14%" -> min(0.14, 0.000175*EM)).
+    Per the KQM formula this multiplies the base (coef x level mult), NOT the
+    (1 + EM bonus + reaction dmg%) term.
+    """
     coef = C.TRANSFORMATIVE_COEF[reaction]
-    return (coef * level_mult(level)
+    return (coef * level_mult(level) * (1.0 + base_bonus)
             * (1.0 + C.em_bonus_transformative(em) + reaction_bonus)
             * res_mult)
 
@@ -73,7 +80,7 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                reaction: str | None = None, reaction_uptime: float = 1.0,
                trigger_element: str = "physical", em: float = 0.0,
                reaction_bonus: float = 0.0, char_level: int = 90,
-               em_scaling: bool = False) -> dict:
+               em_scaling: bool = False, base_bonus: float = 0.0) -> dict:
     """Expected damage of one hit, including its reaction if any.
 
     em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
@@ -89,7 +96,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
     reaction_add = 0.0
     if em_scaling and reaction in C.TRANSFORMATIVE_COEF:
         # flat EM damage that is considered transformative reaction DMG
-        reaction_add = mult * em * (1.0 + reaction_bonus) * res_m * reaction_uptime
+        reaction_add = (mult * em * (1.0 + base_bonus) * (1.0 + reaction_bonus)
+                        * res_m * reaction_uptime)
         return {"raw": mult * em, "crit": 1.0, "def": 1.0, "res": res_m,
                 "reaction_mult": 1.0, "reaction_add": reaction_add,
                 "total": reaction_add}
@@ -105,7 +113,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
         reaction_add = add * (1.0 + dmg_bonus) * crit * def_m * res_m * reaction_uptime
         total = body + reaction_add
     elif reaction in C.TRANSFORMATIVE_COEF:
-        t = transformative_damage(reaction, em, res_m, char_level, reaction_bonus)
+        t = transformative_damage(reaction, em, res_m, char_level, reaction_bonus,
+                                   base_bonus=base_bonus)
         reaction_add = t * reaction_uptime
         total = body + reaction_add
     else:

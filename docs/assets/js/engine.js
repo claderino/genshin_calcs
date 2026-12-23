@@ -33,6 +33,7 @@
   GC.emBonusAmplifying = (em) => 2.78 * em / (1400.0 + em);
   GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);
   GC.reactionBonusStat = (r) => r + "_dmg%";
+  GC.reactionBaseStat = (r) => r + "_base%";
 
   GC.resonanceEffects = function (elements) {
     const counts = {};
@@ -248,6 +249,7 @@
       "na_dmg%", "ca_dmg%", "plunge_dmg%", "skill_dmg%", "burst_dmg%",
       ...GC.ELEMENTS.map((e) => e + "_dmg%"),
       ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_dmg%"),
+      ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_base%"),
       ...Object.keys(GC.AMPLIFYING).map((r) => r + "_dmg%"),
       ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
     ].forEach((k) => (s[k] = s[k] || 0));
@@ -389,16 +391,17 @@
     GC.AMPLIFYING[reaction][elem] * (1 + GC.emBonusAmplifying(em) + (rb || 0));
   const additiveFlat = (reaction, em, level, rb) =>
     GC.ADDITIVE_COEF[reaction] * levelMult(level) * (1 + GC.emBonusAdditive(em) + (rb || 0));
-  const transformativeDamage = (reaction, em, resM, level, rb) =>
-    GC.TRANSFORMATIVE_COEF[reaction] * levelMult(level) * (1 + GC.emBonusTransformative(em) + (rb || 0)) * resM;
+  const transformativeDamage = (reaction, em, resM, level, rb, baseBonus) =>
+    GC.TRANSFORMATIVE_COEF[reaction] * levelMult(level) * (1 + (baseBonus || 0))
+      * (1 + GC.emBonusTransformative(em) + (rb || 0)) * resM;
 
   const hitDamage = (p) => {
     const crit = critExpectation(p.cr, p.cd);
     let reactionMult = 1, reactionAdd = 0, total;
     if (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
       // flat EM damage considered transformative reaction DMG:
-      // scales with the reaction bonus and RES, but not EM bonus / DEF / crit
-      reactionAdd = p.mult * p.em * (1 + (p.rb || 0)) * p.resM * p.uptime;
+      // scales with base bonus + reaction bonus and RES, but not EM bonus / DEF / crit
+      reactionAdd = p.mult * p.em * (1 + (p.baseBonus || 0)) * (1 + (p.rb || 0)) * p.resM * p.uptime;
       return { raw: p.mult * p.em, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: reactionAdd, total: reactionAdd };
     }
     const raw = p.scalingStat * p.mult * (1 + p.dmgBonus);
@@ -412,7 +415,7 @@
       reactionAdd = a * (1 + p.dmgBonus) * crit * p.defM * p.resM * p.uptime;
       total = body + reactionAdd;
     } else if (p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
-      reactionAdd = transformativeDamage(p.reaction, p.em, p.resM, p.level, p.rb) * p.uptime;
+      reactionAdd = transformativeDamage(p.reaction, p.em, p.resM, p.level, p.rb, p.baseBonus) * p.uptime;
       total = body + reactionAdd;
     } else total = body;
     return { raw, crit, def: p.defM, res: p.resM, reaction_mult: reactionMult, reaction_add: reactionAdd, total };
@@ -456,10 +459,11 @@
     const resShred = enemy.res_shred + (enemyMods.enemy_res_shred || 0) + (enemyMods["enemy_res_shred:" + hit.element] || 0);
     const resM = resMultiplier(baseRes, resShred);
     const rb = hit.reaction ? stats[GC.reactionBonusStat(hit.reaction)] || 0 : 0;
+    const baseBonus = hit.reaction ? stats[GC.reactionBaseStat(hit.reaction)] || 0 : 0;
     const detail = hitDamage({
       scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
-      em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em",
+      em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em", baseBonus,
     });
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };

@@ -10,6 +10,8 @@ PCT_STATS = {"hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%"} | {
     f"{e}_dmg%" for e in C.ELEMENTS
 } | {"na_dmg%", "ca_dmg%", "plunge_dmg%", "skill_dmg%", "burst_dmg%"} | {
     f"{r}_dmg%" for r in list(C.TRANSFORMATIVE_COEF) + list(C.AMPLIFYING) + list(C.ADDITIVE_COEF)
+} | {
+    f"{r}_base%" for r in C.TRANSFORMATIVE_COEF
 }
 FLAT_STATS = {"hp", "atk", "def", "em"}
 

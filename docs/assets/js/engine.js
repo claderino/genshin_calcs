@@ -37,6 +37,7 @@
   GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);
   GC.reactionBonusStat = (r) => r + "_dmg%";
   GC.reactionBaseStat = (r) => r + "_base%";
+  GC.reactionBaseEmStat = (r) => r + "_base_em";
   GC.reactionElevationStat = (r) => r + "_elevation";
   GC.reactionCritStats = (r) => [r + "_cr", r + "_cd"];
   // lunar reactions deal DIRECT ability damage (KQM lunar guide), not transformative:
@@ -351,6 +352,7 @@
       ...Object.keys(GC.TRANSFORMATIVE_COEF).flatMap((r) => [r + "_cr", r + "_cd"]),
       ...Object.keys(GC.LUNAR_REACTIONS).map((r) => r + "_elevation"),
       ...Object.keys(GC.LUNAR_REACTIONS).map((r) => r + "_additive"),
+      ...Object.keys(GC.LUNAR_REACTIONS).map((r) => r + "_base_em"),
       ...Object.keys(GC.AMPLIFYING).map((r) => r + "_dmg%"),
       ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
       "em_from_hp",
@@ -523,14 +525,14 @@
     GC.TRANSFORMATIVE_COEF[reaction] * levelMult(level) * (1 + (baseBonus || 0))
       * (1 + GC.emBonusTransformative(em) + (rb || 0)) * resM;
 
-  const hitDamage = (p) => {
+  const hitDamage = (p) => { // p.baseAddEm: added to talent mult per EM
     const crit = critExpectation(p.cr, p.cd);
     let reactionMult = 1, reactionAdd = 0, total;
     if ((p.reaction && GC.LUNAR_REACTIONS[p.reaction]) || (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction])) {
       // direct lunar damage (KQM lunar guide + gcsim): no DEF, no level mult, regular dmg% does not apply
       // Talent% x scaling x (1+base bonus) x (1+6*EM/(EM+2000)+RB) + additive base [Pale Hymn, after EM bracket]
       // x (1+elev) x RES
-      let t = (p.scalingStat * p.mult * (1 + (p.baseBonus || 0))
+      let t = (p.scalingStat * (p.mult * (1 + (p.baseBonus || 0)) + (p.baseAddEm || 0) * p.em)
         * (1 + GC.emBonusLunar(p.em) + (p.rb || 0)) + (p.additiveBase || 0))
         * (1 + (p.elevation || 0)) * p.resM * p.uptime;
       if (p.reactionCrit) t *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
@@ -603,6 +605,7 @@
     const baseBonus = hit.reaction ? stats[GC.reactionBaseStat(hit.reaction)] || 0 : 0;
     const elevation = hit.reaction ? stats[GC.reactionElevationStat(hit.reaction)] || 0 : 0;
     const additiveBase = hit.reaction ? stats[hit.reaction + "_additive"] || 0 : 0;
+    const baseAddEm = hit.reaction ? stats[GC.reactionBaseEmStat(hit.reaction)] || 0 : 0;
     let reactionCrit = null;
     if (hit.reaction) {
       const [crKey, cdKey] = GC.reactionCritStats(hit.reaction);
@@ -612,7 +615,7 @@
       scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
       em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em", baseBonus,
-      reactionCrit, elevation, additiveBase,
+      reactionCrit, elevation, additiveBase, baseAddEm,
     });
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };

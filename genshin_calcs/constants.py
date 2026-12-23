@@ -121,6 +121,14 @@ def reaction_base_stat(reaction: str) -> str:
     return reaction + "_base%"
 
 
+def reaction_base_em_stat(reaction: str) -> str:
+    """Stat key for a coefficient added to the talent multiplier per point of
+    EM (e.g. 'lunarbloom_base_em'): mult_eff = mult + value*EM. Used for effects
+    like Nefer C1 'Base DMG +60% of EM' which the in-game log shows is ADDED to
+    the talent multiplier, not multiplied into the base."""
+    return reaction + "_base_em"
+
+
 def reaction_additive_stat(reaction: str) -> str:
     """Stat key holding FLAT additive base damage for a lunar reaction
     (e.g. 'lunarbloom_additive'), per the KQM lunar guide's "Additive Base DMG

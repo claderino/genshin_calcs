@@ -76,6 +76,7 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> 
     base_b = stats.get(C.reaction_base_stat(hit.reaction), 0.0) if hit.reaction else 0.0
     elev = stats.get(C.reaction_elevation_stat(hit.reaction), 0.0) if hit.reaction else 0.0
     add_base = stats.get(C.reaction_additive_stat(hit.reaction), 0.0) if hit.reaction else 0.0
+    base_em = stats.get(C.reaction_base_em_stat(hit.reaction), 0.0) if hit.reaction else 0.0
     reaction_crit = None
     if hit.reaction:
         cr_key, cd_key = C.reaction_crit_stats(hit.reaction)
@@ -89,7 +90,7 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> 
         trigger_element=hit.element, em=stats.get("em", 0.0),
         reaction_bonus=rb, char_level=char.level,
         em_scaling=(hit.scaling == "em"), base_bonus=base_b,
-        reaction_crit=reaction_crit, elevation=elev, additive_base=add_base,
+        reaction_crit=reaction_crit, elevation=elev, additive_base=add_base, base_add_em=base_em,
     )
     return {"label": hit.label or hit.kit, "mult": mult, "element": hit.element,
             "reaction": hit.reaction, "total": detail["total"], "detail": detail}

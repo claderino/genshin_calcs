@@ -19,6 +19,8 @@ PCT_STATS = {"hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%"} | {
 }
 FLAT_STATS = {"hp", "atk", "def", "em"} | {
     f"{r}_additive" for r in C.LUNAR_REACTIONS
+} | {
+    f"{r}_base_em" for r in C.LUNAR_REACTIONS
 }
 # derived stats that convert another stat into EM (e.g. Key of Khaj-Nisut)
 DERIVED_STATS = {"em_from_hp"}

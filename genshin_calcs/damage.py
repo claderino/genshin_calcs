@@ -82,7 +82,7 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                reaction_bonus: float = 0.0, char_level: int = 90,
                em_scaling: bool = False, base_bonus: float = 0.0,
                reaction_crit: tuple | None = None, elevation: float = 0.0,
-               additive_base: float = 0.0) -> dict:
+               additive_base: float = 0.0, base_add_em: float = 0.0) -> dict:
     """Expected damage of one hit, including its reaction if any.
 
     em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
@@ -102,7 +102,7 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
         #   + additive base (Pale Hymn flat, added AFTER the EM bracket per gcsim)
         #   x (1 + elevation) x RES (x CRIT if enabled)
         # No DEF, no level multiplier, regular dmg% does not apply.
-        t = (scaling_stat * mult * (1.0 + base_bonus)
+        t = (scaling_stat * (mult * (1.0 + base_bonus) + base_add_em * em)
              * (1.0 + C.em_bonus_lunar(em) + reaction_bonus)
              + additive_base) * (1.0 + elevation) * res_m * reaction_uptime
         if reaction_crit:

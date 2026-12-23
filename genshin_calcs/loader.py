@@ -47,6 +47,13 @@ def _resolve_character(d: dict, char_db: dict) -> dict:
         d.setdefault("kit_text", entry.get("kit_text", ""))
         d.setdefault("kit_levels", entry.get("kit_levels", {}))
         d.setdefault("constellations", entry.get("constellations", []))
+        # parse passive/constellation descriptions into structured effects when missing
+        from . import kitparser as _kp
+        d.setdefault("passive_effects", _kp.parse_effect_text(" ".join(
+            p.get("desc", "") for p in (entry.get("passives") or []))))
+        for con in d["constellations"]:
+            if not con.get("effects") and con.get("desc"):
+                con["effects"] = _kp.parse_effect_text(con["desc"])
         d.setdefault("talent_boost", entry.get("talent_boost", {}))
     return d
 

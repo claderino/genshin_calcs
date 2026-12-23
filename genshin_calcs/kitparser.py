@@ -173,6 +173,22 @@ def parse_effect_text(text: str) -> list[dict]:
     ):
         add_lunar(m.group(1), "elevation", float(m.group(2)) / 100.0, "text: lunar elevation")
 
+    # --- "Base DMG ... increased by X% of EM" on a lunar reaction -> added to talent mult per EM ---
+    for m in re.finditer(
+        r"base\s+dmg[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:?her|their|the\s+equip\w*\s+character'?s)?\s*elemental\s+mastery",
+        t, re.I,
+    ):
+        ctx = t[max(0, m.start() - 50):m.end() + 80].lower()
+        for r in ("lunar-bloom", "lunar-charged", "lunar-crystallize", "lunar bloom", "lunar charged", "lunar crystallize"):
+            if r in ctx:
+                key = r.replace("lunar ", "lunar").replace("-", "")
+                out.append({"stat": f"{key}_base_em", "value": float(m.group(1)) / 100.0,
+                            "note": "text: lunar base DMG +X% of EM (added to talent mult)"})
+                break
+        else:
+            out.append({"stat": "all_base_em", "value": float(m.group(1)) / 100.0,
+                        "note": "text: base DMG +X% of EM (added to talent mult)"})
+
     # --- special derived passives ---
     # "EM by 0.12% of their Max HP" (self) / "party members' EM ... by 0.2% of the equipping character's max HP" (team)
     for m in re.finditer(

@@ -190,6 +190,7 @@ class Character:
     kit: dict = field(default_factory=dict)       # label -> multiplier at talent 10 (parsed kit text)
     kit_levels: dict = field(default_factory=dict)  # prefix -> label -> [mult per talent level 1..13]
     constellations: list = field(default_factory=list)  # [{name, desc, effects}]
+    passive_effects: list = field(default_factory=list)  # parsed from passives[].desc
     talent_boost: dict = field(default_factory=dict)     # {"3": "skill", "5": "burst"}
     kit_text: str = ""
     rotation: list[Action] = field(default_factory=list)
@@ -223,6 +224,7 @@ class Character:
             kit=d.get("kit") or {},
             kit_levels=d.get("kit_levels") or {},
             constellations=d.get("constellations") or [],
+            passive_effects=[Effect.from_dict(e) for e in (d.get("passive_effects") or [])],
             talent_boost={str(k): str(v) for k, v in (d.get("talent_boost") or {}).items()},
             kit_text=str(d.get("kit_text", "")),
             rotation=[Action.from_dict(a) for a in d.get("rotation", {}).get("actions", [])],

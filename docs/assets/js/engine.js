@@ -158,6 +158,20 @@
     const re3c = /elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp/gi;
     while ((m = re3c.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "team", note: "text: EM from Max HP (team)" });
 
+    // "Base DMG ... increased by X% of ... Elemental Mastery" (lunar -> added to talent mult per EM)
+    const reBE = /base\s+dmg[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:\w+\s+)?elemental\s+mastery/gi;
+    while ((m = reBE.exec(t))) {
+      const ctx = t.slice(Math.max(0, m.index - 50), m.index + m[0].length + 80).toLowerCase();
+      let done = false;
+      for (const r of ["lunar-bloom", "lunar-charged", "lunar-crystallize", "lunar bloom", "lunar charged", "lunar crystallize"]) {
+        if (ctx.includes(r)) {
+          out.push({ stat: r.replace("lunar ", "lunar").replace("-", "") + "_base_em", value: parseFloat(m[1]) / 100, note: "text: lunar base DMG +X% of EM (added to talent mult)" });
+          done = true; break;
+        }
+      }
+      if (!done) out.push({ stat: "all_base_em", value: parseFloat(m[1]) / 100, note: "text: base DMG +X% of EM (added to talent mult)" });
+    }
+
     const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
     while ((m = reShred.exec(t))) {
       const elem = (m[1] || "").toLowerCase();
@@ -315,7 +329,7 @@
       talents: { na: Number(talents.na ?? dt[0]), skill: Number(talents.skill ?? dt[1]), burst: Number(talents.burst ?? dt[2]) },
       constellation: Number(d.constellation || 0),
       kit: d.kit || {}, kit_levels: d.kit_levels || {},
-      constellations: d.constellations || [], talent_boost: d.talent_boost || {},
+      constellations: d.constellations || [], passive_effects: d.passive_effects || [], talent_boost: d.talent_boost || {},
       kit_text: String(d.kit_text || ""),
       rotation: (rot.actions || []).map(actionFromDict), rotation_time: Number(rot.time || 0),
       buffs: (d.buffs || []).map(effectFromDict), artifacts: artifactsFromDict(d.artifacts),
@@ -429,6 +443,7 @@
     if (w.substat_stat) selfEffects.push(effectFromDict({ stat: w.substat_stat, value: w.substat_value, note: w.name + " substat" }));
     const teamEffects = [];
     w.effects.forEach((e) => (e.scope === "team" ? teamEffects : selfEffects).push(e));
+    (char.passive_effects || []).forEach((e) => { const ef = effectFromDict(e); (ef.scope === "team" ? teamEffects : selfEffects).push(ef); });
     collectSetEffects(char, setDb).forEach((e) => (e.scope === "team" ? teamEffects : selfEffects).push(e));
     char._teamEffects = teamEffects;
     (char.constellations || []).forEach((con, ci) => {
@@ -717,6 +732,14 @@
         const rt = we.refine_text || {};
         cd.weapon.text = cd.weapon.text ?? rt[String(r)] ?? we.text ?? "";
       }
+      // parse passive/constellation descriptions into effects when missing
+      if (ce && cd.passives == null && ce.passives) cd.passives = ce.passives;
+      if (cd.passives && cd.passive_effects == null)
+        cd.passive_effects = GC.parseEffectText((cd.passives || []).map((p) => p.desc || "").join(" "));
+      if (cd.constellations) cd.constellations.forEach((con) => {
+        if (!con.effects && con.desc) con.effects = GC.parseEffectText(con.desc);
+        else if (!con.effects) con.effects = [];
+      });
       const char = characterFromDict(cd, settings.character_level, settings.default_talents);
       if (!(cd.weapon && cd.weapon.level)) char.weapon.level = settings.weapon_level;
       if (char.kit_text && !Object.keys(char.kit).length) char.kit = GC.parseKitText(char.kit_text);

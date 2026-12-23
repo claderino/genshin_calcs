@@ -121,6 +121,7 @@ def collect_team_effects(char: Character, set_db: dict) -> list:
     if getattr(char, "_team_effects", None) is not None:
         return char._team_effects
     out = [e for e in char.weapon.effects if e.scope == "team"]
+    out += [e for e in getattr(char, "passive_effects", []) if e.scope == "team"]
     for e in collect_set_effects(None, char, set_db):
         if e.scope == "team":
             out.append(e)
@@ -164,6 +165,7 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
                     self_effects.append(eff)
 
     # character's own buffs (scope self)
+    self_effects.extend(e for e in getattr(char, "passive_effects", []) if e.scope != "team")
     self_effects.extend(b for b in char.buffs if b.scope == "self")
 
     # team-wide buffs from other characters (enemy-scope ones are collected

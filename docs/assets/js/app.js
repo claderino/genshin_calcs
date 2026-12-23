@@ -51,8 +51,8 @@
         <button class="ghost small" id="gc-addchar" data-act="add-char">+ add character</button>
         <button class="ghost small" id="gc-share" title="copy share link">share link</button>
       </div>
-      <details class="teamrot-box" ${state.team_rotation.steps.length ? "open" : ""}>
-        <summary>Team rotation — node editor (optional; one shared timeline across characters, overrides per-character rotation timing. Click a node's right port, then another node's left port, to connect flow)</summary>
+      <details class="teamrot-box" open>
+        <summary>Team rotation — node editor (one shared timeline across characters; overrides per-character rotation timing. Click a node's ▶ right port, then another node's ◀ left port, to connect flow)</summary>
         <div class="row" style="margin:8px 0">
           <label class="f" style="max-width:140px">Total time (s)<input data-path="team_rotation.time" type="number" min="0" step="0.5" value="${state.team_rotation.time || 0}"></label>
           <button class="ghost small" data-act="add-tstep">+ add node</button>

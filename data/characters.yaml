@@ -2701,11 +2701,6 @@ baizhu:
       scope: team
       stat: em
       value: 80.0
-    - duration: 15.0
-      note: 'text: flat stat buff'
-      scope: team
-      stat: em
-      value: 80.0
     name: Ancient Art of Perception
   - desc: 'Increases the Level of Universal Diagnosis by 3.
 
@@ -28026,10 +28021,6 @@ sigewinne:
       note: 'text: stat buff'
       stat: cr
       value: 0.004
-    - duration: 15.0
-      note: 'text: flat stat buff'
-      stat: cr
-      value: 0.0
     name: '"Can the Most Radiant of Spirits Pray For Me?"'
   element: hydro
   icon: UI_AvatarIcon_Sigewinne

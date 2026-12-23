@@ -54,9 +54,6 @@ aubade of morningstar and moon:
     - note: 'text: stat buff'
       stat: em
       value: 80.0
-    - note: 'text: flat stat buff'
-      stat: em
-      value: 80.0
     '4':
     - note: 'text: lunar reaction DMG'
       scope: self
@@ -389,9 +386,6 @@ flower of paradise lost:
     - note: 'text: stat buff'
       stat: em
       value: 80.0
-    - note: 'text: flat stat buff'
-      stat: em
-      value: 80.0
   icon: UI_RelicIcon_15028_4
   name: Flower of Paradise Lost
   text:
@@ -435,9 +429,6 @@ gilded dreams:
   effects:
     '2':
     - note: 'text: stat buff'
-      stat: em
-      value: 80.0
-    - note: 'text: flat stat buff'
       stat: em
       value: 80.0
     '4':
@@ -600,17 +591,9 @@ instructor:
     - note: 'text: stat buff'
       stat: em
       value: 80.0
-    - note: 'text: flat stat buff'
-      stat: em
-      value: 80.0
     '4':
     - duration: 8.0
       note: 'text: stat buff'
-      scope: team
-      stat: em
-      value: 120.0
-    - duration: 8.0
-      note: 'text: flat stat buff'
       scope: team
       stat: em
       value: 120.0
@@ -711,9 +694,6 @@ night of the sky's unveiling:
   effects:
     '2':
     - note: 'text: stat buff'
-      stat: em
-      value: 80.0
-    - note: 'text: flat stat buff'
       stat: em
       value: 80.0
     '4':
@@ -1009,11 +989,6 @@ silken moon's serenade:
       scope: team
       stat: em
       value: 120.0
-    - duration: 8.0
-      note: 'text: flat stat buff'
-      scope: team
-      stat: em
-      value: 60.0
   icon: UI_RelicIcon_15042_4
   name: Silken Moon's Serenade
   text:
@@ -1216,9 +1191,6 @@ wanderer's troupe:
   effects:
     '2':
     - note: 'text: stat buff'
-      stat: em
-      value: 80.0
-    - note: 'text: flat stat buff'
       stat: em
       value: 80.0
     '4':

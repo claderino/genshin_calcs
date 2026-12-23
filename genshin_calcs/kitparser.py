@@ -104,10 +104,19 @@ def parse_effect_text(text: str) -> list[dict]:
     out: list[dict] = []
     t = text
 
-    def add_stat(word: str, raw: float, has_pct: bool, note: str, scope: str | None = None) -> None:
+    taken_spans: list[tuple[int, int]] = []
+
+    def add_stat(word: str, raw: float, has_pct: bool, note: str, scope: str | None = None,
+                 span: tuple[int, int] | None = None) -> None:
         stat = _STAT_WORDS_ALL.get(_norm(word))
         if stat is None:
             return
+        # dedupe overlapping matches (e.g. "Elemental Mastery by 80" matches both the
+        # %-pattern and the flat-pattern; "60/120" dual values must only count once)
+        if span is not None and any(a < span[1] and span[0] < b for a, b in taken_spans):
+            return
+        if span is not None:
+            taken_spans.append(span)
         if stat == "em" or not has_pct:
             eff = {"stat": "em" if stat == "em" else stat.replace("%", ""),
                    "value": raw, "note": note}
@@ -267,33 +276,37 @@ def parse_effect_text(text: str) -> list[dict]:
 
     # --- plain stat buffs, word-first: "HP increased by 20%", "Elemental Mastery +165", "CRIT Rate +3.9%" ---
     for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%(?!\s*/\s*\d)", t, re.I):
-        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     # "A%/B%" dual values (e.g. "15%/30%" by Moonsign) -> take the max
     for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%?\s*/\s*(\d+(?:\.\d+)?)\s*%?", t, re.I):
-        add_stat(m.group(1), max(float(m.group(2)), float(m.group(3))), True, "text: stat buff (max of dual)", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(1), max(float(m.group(2)), float(m.group(3))), True, "text: stat buff (max of dual)", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     # flat (non-%) stat buffs: "Increases Elemental Mastery by 80"
     for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*(?![%\d])", t, re.I):
-        add_stat(m.group(1), float(m.group(2)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(1), float(m.group(2)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     # verb-first: "Increases [all party members'] CRIT Rate by 15%/30%", "Increases Elemental Mastery by 80"
     for m in re.finditer(
         r"increas\w*\s+(?:(?:all\s+(?:nearby\s+)?)?party\s+members'?|the\s+equip\w*\s+character'?s)?\s*(" + _STAT_WORDS_RE + r")\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%?(\s*/\s*(\d+(?:\.\d+)?)\s*%?)?",
         t, re.I,
     ):
         raw = max(float(m.group(3)), float(m.group(5) or 0))
-        add_stat(m.group(2), raw, True, "text: stat buff", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(2), raw, True, "text: stat buff", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     for m in re.finditer(
         r"increas\w*\s+(?:(?:all\s+(?:nearby\s+)?)?party\s+members'?|the\s+equip\w*\s+character'?s)?\s*(" + _STAT_WORDS_RE + r")\s+by\s+(\d+(?:\.\d+)?)\s*(?![%\d])",
         t, re.I,
     ):
-        add_stat(m.group(2), float(m.group(3)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(2), float(m.group(3)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     for m in re.finditer(_STAT_WORDS_RE + r"\s*\+\s*(\d+(?:\.\d+)?)\s*%?", t, re.I):
-        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)))
+        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
     # --- plain stat buffs, number-first: "+20% HP", "+6.48% Energy Recharge", "+165 EM" ---
     for m in re.finditer(r"\+\s*(\d+(?:\.\d+)?)\s*%\s*" + _STAT_WORDS_RE + r"\b", t, re.I):
-        add_stat(m.group(2), float(m.group(1)), True, "text: stat buff")
+        add_stat(m.group(2), float(m.group(1)), True, "text: stat buff", None, (m.start(), m.end()))
     for m in re.finditer(r"\+\s*(\d+(?:\.\d+)?)\s*(elemental\s+mastery|hp|atk|def)\b", t, re.I):
         word = _norm(m.group(2))
         stat = _STAT_WORDS_ALL.get(word, word)
+        span = (m.start(), m.end())
+        if any(a < span[1] and span[0] < b for a, b in taken_spans):
+            continue
+        taken_spans.append(span)
         out.append({"stat": "em" if stat == "em" else stat.replace("%", ""),
                     "value": float(m.group(1)), "note": "text: flat stat"})
 

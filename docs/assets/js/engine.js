@@ -104,9 +104,12 @@
   GC.parseEffectText = function (text) {
     const out = [];
     const t = String(text);
-    const addStat = (word, raw, hasPct, note) => {
+    const takenSpans = [];
+    const addStat = (word, raw, hasPct, note, span) => {
       const stat = STAT_WORDS[norm(word)];
       if (!stat) return null;
+      if (span && takenSpans.some(([a, b]) => a < span[1] && span[0] < b)) return null; // dedupe overlapping matches
+      if (span) takenSpans.push(span);
       const eff = (stat === "em" || !hasPct)
         ? { stat: stat === "em" ? "em" : stat.replace("%", ""), value: raw, note }
         : { stat, value: raw / 100.0, note };
@@ -209,22 +212,25 @@
       return ctx.includes("party member") ? "team" : undefined;
     };
     const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%(?!\\s*/\\s*\\d)", "gi");
-    while ((m = re8.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re8.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re8b = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%?\\s*/\\s*(\\d+(?:\\.\\d+)?)\\s*%?", "gi");
-    while ((m = re8b.exec(t))) { const e = addStat(m[1], Math.max(parseFloat(m[2]), parseFloat(m[3])), true, "text: stat buff (max of dual)"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re8b.exec(t))) { const e = addStat(m[1], Math.max(parseFloat(m[2]), parseFloat(m[3])), true, "text: stat buff (max of dual)", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re8c = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)(?![%\\d])", "gi");
-    while ((m = re8c.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), false, "text: flat stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re8c.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), false, "text: flat stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const VF = "increas\\w*\\s+(?:(?:all\\s+(?:nearby\\s+)?)?party\\s+members'?|the\\s+equip\\w*\\s+character'?s)?\\s*(" + STAT_WORDS_RE + ")\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%?(\\s*/\\s*(\\d+(?:\\.\\d+)?)\\s*%?)?";
     const re8d = new RegExp(VF, "gi");
-    while ((m = re8d.exec(t))) { const e = addStat(m[2], Math.max(parseFloat(m[3]), parseFloat(m[5] || 0)), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re8d.exec(t))) { const e = addStat(m[2], Math.max(parseFloat(m[3]), parseFloat(m[5] || 0)), true, "text: stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re8e = new RegExp("increas\\w*\\s+(?:(?:all\\s+(?:nearby\\s+)?)?party\\s+members'?|the\\s+equip\\w*\\s+character'?s)?\\s*(" + STAT_WORDS_RE + ")\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)(?![%\\d])", "gi");
-    while ((m = re8e.exec(t))) { const e = addStat(m[2], parseFloat(m[3]), false, "text: flat stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re8e.exec(t))) { const e = addStat(m[2], parseFloat(m[3]), false, "text: flat stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re9 = new RegExp(STAT_WORDS_RE + "\\s*\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%?", "gi");
-    while ((m = re9.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    while ((m = re9.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re10 = new RegExp("\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*" + STAT_WORDS_RE + "\\b", "gi");
-    while ((m = re10.exec(t))) addStat(m[2], parseFloat(m[1]), true, "text: stat buff");
+    while ((m = re10.exec(t))) addStat(m[2], parseFloat(m[1]), true, "text: stat buff", [m.index, m.index + m[0].length]);
     const re11 = /\+\s*(\d+(?:\.\d+)?)\s*(elemental\s+mastery|hp|atk|def)\b/gi;
     while ((m = re11.exec(t))) {
+      const span = [m.index, m.index + m[0].length];
+      if (takenSpans.some(([a, b]) => a < span[1] && span[0] < b)) continue;
+      takenSpans.push(span);
       const stat = STAT_WORDS[norm(m[2])] || m[2].toLowerCase();
       out.push({ stat: stat === "em" ? "em" : stat.replace("%", ""), value: parseFloat(m[1]), note: "text: flat stat" });
     }

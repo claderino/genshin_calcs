@@ -22,13 +22,14 @@
   GC.DEFAULT_ENEMY_LEVEL = 90;
   GC.DEFAULT_ENEMY_RES = 0.10;
   GC.REACTION_LEVEL_MULT = { 90: 1446.85 };
+  // KQM TCL transformative-reaction multipliers; lunar-bloom = 2x bloom
   GC.TRANSFORMATIVE_COEF = {
-    superconduct: 0.5, swirl: 1.2, electrocharged: 2.4, shattered: 3.0,
-    overload: 4.0, bloom: 2.0, hyperbloom: 3.0, burgeon: 3.0, burning: 0.5,
-    lunarbloom: 4.0,  // Lunar-Bloom: base = 2x Bloom
+    superconduct: 1.5, swirl: 0.6, electrocharged: 2.0, shattered: 3.0,
+    overload: 2.75, bloom: 2.0, hyperbloom: 3.0, burgeon: 3.0, burning: 0.25,
+    lunarbloom: 4.0,
   };
   GC.AMPLIFYING = { vaporize: { hydro: 2.0, pyro: 1.5 }, melt: { pyro: 2.0, cryo: 1.5 } };
-  GC.ADDITIVE_COEF = { aggravate: 1.75, spread: 1.25 };
+  GC.ADDITIVE_COEF = { aggravate: 1.15, spread: 1.25 }; // KQM TCL
   GC.emBonusTransformative = (em) => 16.0 * em / (em + 2000.0);
   GC.emBonusAmplifying = (em) => 2.78 * em / (1400.0 + em);
   GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);

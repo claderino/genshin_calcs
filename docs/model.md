@@ -61,3 +61,8 @@ team DPS      = sum of character DPS
 | DEF | 19.68 | CR | 3.31% |
 | HP% | 4.95% | CD | 6.62% |
 | ATK% | 4.95% | DEF% | 6.20% |
+
+
+## References
+
+Reaction multipliers, RES/DEF formulas, EM bonuses and crit rules follow the [KQM Theorycrafting Library](https://library.keqingmains.com/combat-mechanics) (transformative reaction multipliers, additive 1.15/1.25, amplifying 2.0/1.5, RES and DEF formulas). Lunar-Bloom uses 2x Bloom's multiplier; lunar base-DMG bonuses (Nefer C1, benedictions) multiply the reaction base per the KQM formula; lunar-bloom crits (Lauma A1) use `<reaction>_cr`/`_cd` bonuses.

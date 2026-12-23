@@ -51,17 +51,11 @@ REACTION_LEVEL_MULT = {90: 1446.85}
 
 # Transformative reaction coefficients (x reaction level multiplier).
 # Damage = coef * level_mult * (1 + 16*EM/(EM+2000) + reaction_bonus) * RES.
+# KQM TCL (library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions)
+# lunar-bloom = 2x bloom per the lunar reactions guide
 TRANSFORMATIVE_COEF = {
-    "superconduct": 0.5,
-    "swirl": 1.2,
-    "electrocharged": 2.4,
-    "shattered": 3.0,
-    "overload": 4.0,
-    "bloom": 2.0,
-    "hyperbloom": 3.0,
-    "burgeon": 3.0,
-    "burning": 0.5,
-    # Lunar-Bloom (Nod-Krai): base = 2x Bloom
+    "superconduct": 1.5, "swirl": 0.6, "electrocharged": 2.0, "shattered": 3.0,
+    "overload": 2.75, "bloom": 2.0, "hyperbloom": 3.0, "burgeon": 3.0, "burning": 0.25,
     "lunarbloom": 4.0,
 }
 
@@ -74,7 +68,7 @@ AMPLIFYING = {
 
 # Additive reactions: flat damage added to the hit (can crit, uses DEF/RES).
 # add = coef * level_mult * (1 + 5*EM/(EM+1200) + reaction_bonus).
-ADDITIVE_COEF = {"aggravate": 1.75, "spread": 1.25}
+ADDITIVE_COEF = {"aggravate": 1.15, "spread": 1.25}
 
 
 def em_bonus_transformative(em: float) -> float:

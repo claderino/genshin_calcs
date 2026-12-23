@@ -39,9 +39,9 @@ def test_amplifying_vape():
 
 
 def test_transformative_swirl_0em():
-    # swirl at lvl 90, 0 EM, 10% res: 1.2 * 1446.85 * 0.9
+    # swirl at lvl 90, 0 EM, 10% res: 0.6 * 1446.85 * 0.9 (KQM TCL)
     d = D.transformative_damage("swirl", 0, D.res_multiplier(0.10), level=90)
-    assert math.isclose(d, 1.2 * 1446.85 * 0.9)
+    assert math.isclose(d, 0.6 * 1446.85 * 0.9)
 
 
 def test_transformative_hyperbloom_1000em():
@@ -52,7 +52,7 @@ def test_transformative_hyperbloom_1000em():
 
 def test_additive_aggravate():
     add = D.additive_flat("aggravate", 0, level=90)
-    assert math.isclose(add, 1.75 * 1446.85)
+    assert math.isclose(add, 1.15 * 1446.85)  # aggravate 1.15 per KQM TCL
 
 
 def test_hit_damage_plain():
@@ -76,5 +76,5 @@ def test_hit_damage_overload_adds_reaction():
     plain = D.hit_damage(2000, 1.0, 0.0, 0.05, 0.50, 0.5, 0.9)
     ol = D.hit_damage(2000, 1.0, 0.0, 0.05, 0.50, 0.5, 0.9,
                       reaction="overload", em=0)
-    expected_add = 4.0 * 1446.85 * 0.9  # transformative: res only
+    expected_add = 2.75 * 1446.85 * 0.9  # overload 2.75 per KQM TCL; transformative: res only
     assert math.isclose(ol["total"], plain["total"] + expected_add)

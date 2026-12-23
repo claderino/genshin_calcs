@@ -428,7 +428,7 @@
       if (p.main_stat) add(s, p.main_stat, p.main_value);
       Object.entries(p.substats).forEach(([k, v]) => add(s, k, v));
     });
-    if (artifacts.use_kqm_standard) {
+    if (artifacts.use_kqm_standard && !artifacts.pieces.some((p) => p.substats && Object.keys(p.substats).length)) {
       const subs = GC.kqmStandardSubstats(Object.keys(artifacts.liquid).length ? artifacts.liquid : null);
       Object.entries(subs).forEach(([k, v]) => add(s, k, v));
     }

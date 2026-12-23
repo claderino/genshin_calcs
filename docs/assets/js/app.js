@@ -86,6 +86,17 @@
         </select></label>`).join("");
   }
 
+  function subsHtml(c, i) {
+    if (!c.artifacts.substats) c.artifacts.substats = {};
+    return F.SLOTS.map((slot) => {
+      const subs = (c.artifacts.substats[slot] = c.artifacts.substats[slot] || []);
+      while (subs.length < 4) subs.push({ stat: "", value: 0 });
+      return `<div class="sub-row"><span class="sub-slot">${slot}</span>` + subs.map((sb, k) => `
+        <label class="f" style="min-width:74px;flex:0 1 90px"><select data-path="characters.${i}.artifacts.substats.${slot}.${k}.stat">${F.SUBSTAT_OPTIONS.map((o) => `<option value="${o}" ${sb.stat === o ? "selected" : ""}>${o || "—"}</option>`).join("")}</select></label>
+        <label class="f" style="min-width:60px;max-width:84px"><input data-path="characters.${i}.artifacts.substats.${slot}.${k}.value" type="number" step="any" value="${sb.value}"></label>`).join("") + `</div>`;
+    }).join("");
+  }
+
   function liquidHtml(c, i) {
     return F.LIQUID_STATS.map((s) => `
       <label class="f">${s}<input data-path="characters.${i}.artifacts.liquid.${s}" type="number" min="0" step="1" value="${c.artifacts.liquid[s] || 0}"></label>`).join("");
@@ -188,6 +199,9 @@
             <label class="f" style="flex-direction:row;align-items:center;gap:6px"><input data-path="characters.${i}.artifacts.kqm_standard" type="checkbox" ${c.artifacts.kqm_standard ? "checked" : ""} style="width:auto"> KQM-standard substats</label>
           </div>
           <div class="mains-grid" style="margin-top:8px">${mainsHtml(c, i)}</div>
+          <details style="margin-top:8px"><summary style="font-size:12px;color:var(--text-dim)">piece substats (entering any disables KQM-standard auto substats)</summary>
+            <div style="margin-top:6px;display:grid;gap:6px">${subsHtml(c, i)}</div>
+          </details>
           <details style="margin-top:8px"><summary style="font-size:12px;color:var(--text-dim)">liquid roll allocation (20 rolls total)</summary>
             <div class="liquid-grid" style="margin-top:6px">${liquidHtml(c, i)}</div>
           </details>
@@ -428,6 +442,17 @@
       try { el("gc-yaml").value = decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(3))))); loadYamlIntoForm(); } catch (e) {}
     }
     el("gc-load-yaml").addEventListener("click", loadYamlIntoForm);
+    el("gc-import-good").addEventListener("click", () => {
+      try {
+        const partial = F.importGood(el("gc-good").value, DB());
+        state.name = partial.name;
+        state.characters = partial.characters;
+        render();
+        el("gc-yaml").value = dumpYaml(F.formStateToYaml(state, DB()));
+      } catch (err) {
+        el("gc-output").innerHTML = `<p class="gc-error">Import error: ${esc(err.message || String(err))}</p>`;
+      }
+    });
     el("gc-sync-yaml").addEventListener("click", syncYaml);
     el("gc-calc").addEventListener("click", () => {
       el("gc-output").innerHTML = ""; el("gc-raw").textContent = "";

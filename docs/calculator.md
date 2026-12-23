@@ -21,6 +21,13 @@ Fill in the form (or paste/load a team YAML below) and hit **Calculate DPS**. Ev
       </div>
       <textarea id="gc-yaml" spellcheck="false"></textarea>
     </details>
+    <details class="yaml-box panel" style="margin-top:10px">
+      <summary>Import from GOOD JSON (akasha / celestia.cv / enka export paste)</summary>
+      <div class="calc-actions" style="margin-top:10px">
+        <button class="ghost small" id="gc-import-good">Import JSON into form</button>
+      </div>
+      <textarea id="gc-good" spellcheck="false" placeholder='{"format":"GOOD","characters":[...]}' style="min-height:90px"></textarea>
+    </details>
   </div>
   <div>
     <div class="panel">

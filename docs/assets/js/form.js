@@ -29,6 +29,7 @@
     circlet: ["hp%", "atk%", "def%", "em", "cr", "cd", "healing%"],
   };
   F.LIQUID_STATS = ["cr", "cd", "atk%", "hp%", "def%", "er", "em", "hp", "atk", "def"];
+  F.SUBSTAT_OPTIONS = ["", "hp", "atk", "def", "hp%", "atk%", "def%", "em", "er", "cr", "cd"];
   F.REACTIONS = ["", "vaporize", "melt", "overload", "electrocharged", "superconduct", "swirl", "shattered", "bloom", "hyperbloom", "burgeon", "burning", "aggravate", "spread", "lunarbloom", "lunarcharged", "lunarcrystallize"];
   F.SCOPES = ["self", "team", "enemy"];
   F.STAT_OPTIONS = [
@@ -54,14 +55,17 @@
   F.defaultCharForm = function (name) {
     return {
       name: name || "",
+      level: 90,
       constellation: 0,
       element: "physical", base_atk: 0, base_hp: 0, base_def: 0, ascension_stat: "", ascension_value: 0,
       weapon: { name: "", refine: 1 },
       artifacts: {
         set: "",
+        sets: {},
         mains: { flower: { stat: "hp" }, plume: { stat: "atk" }, sands: { stat: "er" }, goblet: { stat: "physical_dmg%" }, circlet: { stat: "cr" } },
         kqm_standard: true,
         liquid: { cd: 8, cr: 4, "atk%": 4, er: 2, em: 2 },
+        substats: {},
       },
       kit_text: "",
       buffs: [],
@@ -96,7 +100,12 @@
       if (!st) return;
       const val = c.artifacts.mains[slot].value != null && c.artifacts.mains[slot].value !== ""
         ? Number(c.artifacts.mains[slot].value) : F.MAIN_STAT_VALUE[st];
-      arts.pieces.push({ set: (c.artifacts.sets && c.artifacts.sets[slot]) || c.artifacts.set, slot, main: { stat: st, value: val } });
+      const piece = { set: (c.artifacts.sets && c.artifacts.sets[slot]) || c.artifacts.set, slot, main: { stat: st, value: val } };
+      const subs = (c.artifacts.substats && c.artifacts.substats[slot]) || [];
+      const subObj = {};
+      subs.forEach((sb) => { if (sb && sb.stat && Number(sb.value)) subObj[sb.stat] = Number(sb.value); });
+      if (Object.keys(subObj).length) piece.substats = subObj;
+      arts.pieces.push(piece);
     });
     out.artifacts = arts;
     if (c.kit_text && c.kit_text.trim()) out.kit_text = c.kit_text;
@@ -177,8 +186,12 @@
     cf.artifacts.set = (arts.pieces && arts.pieces[0] && arts.pieces[0].set) || "";
     cf.artifacts.sets = {};
     (arts.pieces || []).forEach((p) => { cf.artifacts.sets[p.slot] = p.set; });
+    cf.artifacts.substats = {};
     (arts.pieces || []).forEach((p) => {
-      if (p.slot) cf.artifacts.mains[p.slot] = { stat: (p.main && p.main.stat) || "", value: p.main ? p.main.value : "" };
+      if (!p.slot) return;
+      cf.artifacts.mains[p.slot] = { stat: (p.main && p.main.stat) || "", value: p.main ? p.main.value : "" };
+      const subs = p.substats || {};
+      cf.artifacts.substats[p.slot] = Object.entries(subs).map(([stat, value]) => ({ stat, value: Number(value) || 0 }));
     });
     cf.kit_text = c.kit_text || "";
     cf.buffs = (c.buffs || []).map((b) => ({
@@ -201,6 +214,53 @@
     };
     return cf;
   }
+
+  // ---- GOOD (akasha/celestia/enka-style) JSON import ----
+  const GOOD_STAT_MAP = {
+    hp: "hp", hp_: "hp%", atk: "atk", atk_: "atk%", def: "def", def_: "def%",
+    enerRech_: "er", critRate_: "cr", critDMG_: "cd", eleMas: "em", heal_: "healing%",
+    physical_dmg_: "physical_dmg%", anemo_dmg_: "anemo_dmg%", geo_dmg_: "geo_dmg%",
+    electro_dmg_: "electro_dmg%", hydro_dmg_: "hydro_dmg%", pyro_dmg_: "pyro_dmg%",
+    cryo_dmg_: "cryo_dmg%", dendro_dmg_: "dendro_dmg%",
+  };
+  const GOOD_SLOT_MAP = { EQUIP_BRACER: "flower", EQUIP_NECKLACE: "plume", EQUIP_SHOES: "sands", EQUIP_RING: "goblet", EQUIP_DRESS: "circlet" };
+  const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  F.importGood = function (text, db) {
+    const j = JSON.parse(text);
+    if (!j || (j.format !== "GOOD" && !Array.isArray(j.characters))) throw new Error("not a GOOD/enka-style JSON (missing format/characters)");
+    const chars = j.characters || [];
+    if (!chars.length) throw new Error("no characters found in JSON");
+    const charKeys = Object.keys(db.characters).map((k) => [norm(k), k]);
+    const setKeys = Object.keys(db.sets || {}).map((k) => [norm(k), k]);
+    const weapKeys = Object.keys(db.weapons || {}).map((k) => [norm(k), k]);
+    const findKey = (keys, name) => { const n = norm(name); const hit = keys.find(([nk]) => nk === n); return hit ? hit[1] : null; };
+    const out = [];
+    for (const gc of chars) {
+      const dbKey = findKey(charKeys, gc.key || gc.name || "");
+      const cf = F.defaultCharForm(dbKey ? (db.characters[dbKey].name || dbKey) : (gc.name || gc.key || ""));
+      if (gc.level) cf.level = Number(gc.level);
+      if (gc.constellation != null) cf.constellation = Number(gc.constellation);
+      if (gc.weapon && gc.weapon.key) {
+        const wk = findKey(weapKeys, gc.weapon.key);
+        cf.weapon = { name: wk ? (db.weapons[wk].name || wk) : gc.weapon.key, refine: Math.min(5, Math.max(1, (Number(gc.weapon.affix ?? gc.weapon.refine) || 0) + (gc.weapon.affix != null ? 1 : 0))) || 1 };
+      }
+      cf.artifacts.kqm_standard = false;
+      cf.artifacts.substats = {};
+      (gc.artifacts || []).forEach((a) => {
+        const slot = GOOD_SLOT_MAP[a.slot] || String(a.slot || "").toLowerCase();
+        if (!slot || !F.SLOTS.includes(slot)) return;
+        const sk = findKey(setKeys, a.setKey || "");
+        cf.artifacts.sets[slot] = sk ? (db.sets[sk].name || sk) : (a.setKey || "");
+        if (cf.artifacts.set === "") cf.artifacts.set = cf.artifacts.sets[slot];
+        const ms = GOOD_STAT_MAP[a.mainStatKey] || a.mainStatKey || "";
+        cf.artifacts.mains[slot] = { stat: ms, value: a.mainStatValue != null ? Number(a.mainStatValue) : (F.MAIN_STAT_VALUE[ms] || 0) };
+        cf.artifacts.substats[slot] = (a.substats || []).map((sb) => ({ stat: GOOD_STAT_MAP[sb.statKey] || sb.statKey || "", value: Number(sb.value) || 0 }));
+      });
+      out.push(cf);
+    }
+    return { name: j.source ? String(j.source) + " import" : "imported team", characters: out };
+  };
 
   F.yamlToFormState = function (obj, db) {
     const s = obj.settings || {};

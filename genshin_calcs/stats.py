@@ -67,7 +67,8 @@ def artifact_stats(artifacts, set_effects: list[Effect]) -> dict:
             add(s, p.main_stat, p.main_value)
         for stat, val in p.substats.items():
             add(s, stat, val)
-    if artifacts.use_kqm_standard:
+    has_explicit_subs = any(p.substats for p in artifacts.pieces)
+    if artifacts.use_kqm_standard and not has_explicit_subs:
         liquid = artifacts.liquid or None
         for stat, val in kqm_standard_substats(liquid).items():
             add(s, stat, val)

@@ -1,0 +1,110 @@
+# Bundled artifact set bonuses. effects: {pieces_required: [effects]}.
+# scope: self (default) | team | enemy. Percent values are fractions.
+crimson witch of flames:
+  effects:
+    2: [{stat: pyro_dmg%, value: 0.15}]
+    4:
+      - {stat: overload_dmg%, value: 0.50}
+      - {stat: burning_dmg%, value: 0.50}
+      - {stat: burgeon_dmg%, value: 0.50}
+      - {stat: vaporize_dmg%, value: 0.15}
+      - {stat: melt_dmg%, value: 0.15}
+  text: "2pc: Pyro DMG Bonus +15%. 4pc: Increases Overloaded, Burning and Burgeon DMG by 50%. Increases Vaporize and Melt DMG by 15%."
+shimenawa's reminiscence:
+  effects:
+    2: [{stat: atk%, value: 0.18}]
+    4:
+      - {stat: na_dmg%, value: 0.50, uptime: 0.9}
+      - {stat: ca_dmg%, value: 0.50, uptime: 0.9}
+      - {stat: plunge_dmg%, value: 0.50, uptime: 0.9}
+  text: "2pc: ATK +18%. 4pc: After using Elemental Skill, lose 15 Energy, NA/CA/Plunge DMG +50% for 10s."
+marechaussee hunter:
+  effects:
+    2:
+      - {stat: na_dmg%, value: 0.15}
+      - {stat: ca_dmg%, value: 0.15}
+    4: [{stat: cr, value: 0.36, uptime: 1.0, note: "3 stacks assumed"}]
+  text: "2pc: NA/CA DMG +15%. 4pc: When HP changes, CRIT Rate +12% per stack, max 3 stacks."
+gladiator's finale:
+  effects:
+    2: [{stat: atk%, value: 0.18}]
+    4: [{stat: na_dmg%, value: 0.35, note: "sword/polearm/claymore only"}]
+  text: "2pc: ATK +18%. 4pc: Normal Attack DMG +35% (melee weapons)."
+viridescent venerer:
+  effects:
+    2: [{stat: anemo_dmg%, value: 0.15}]
+    4:
+      - {stat: swirl_dmg%, value: 0.60}
+      - {stat: enemy_res_shred:anemo, value: 0.40, scope: enemy, note: "VV 4pc shred"}
+  text: "2pc: Anemo DMG Bonus +15%. 4pc: Swirl DMG +60%; enemies hit by Swirl have their Anemo RES and RES of the swirled element reduced by 40% for 10s."
+noblesse oblige:
+  effects:
+    2: [{stat: burst_dmg%, value: 0.20}]
+    4: [{stat: atk%, value: 0.20, scope: team, uptime: 0.6, note: "12s/20s"}]
+  text: "2pc: Burst DMG +20%. 4pc: After using Elemental Burst, all party members' ATK +20% for 12s."
+tenacity of the millelith:
+  effects:
+    2: [{stat: hp%, value: 0.20}]
+    4:
+      - {stat: atk%, value: 0.20, scope: team, uptime: 1.0}
+      - {stat: shield%, value: 0.30}
+  text: "2pc: HP +20%. 4pc: When an Elemental Skill hits an opponent, all nearby party members' ATK +20% and Shield Strength +30% for 3s."
+emblem of severed fate:
+  effects:
+    2: [{stat: er, value: 0.20}]
+    4: [{stat: burst_dmg_from_er, value: 0.25, note: "burst DMG += 25% of ER, max 75%"}]
+  text: "2pc: Energy Recharge +20%. 4pc: Increases Elemental Burst DMG by 25% of Energy Recharge. Max 75%."
+thundering fury:
+  effects:
+    2: [{stat: electro_dmg%, value: 0.15}]
+    4:
+      - {stat: overload_dmg%, value: 0.40}
+      - {stat: electrocharged_dmg%, value: 0.40}
+      - {stat: superconduct_dmg%, value: 0.40}
+      - {stat: hyperbloom_dmg%, value: 0.40}
+  text: "2pc: Electro DMG Bonus +15%. 4pc: Increases DMG caused by Overloaded, Electro-Charged, Superconduct, Hyperbloom by 40%."
+blizzard strayer:
+  effects:
+    2: [{stat: cryo_dmg%, value: 0.15}]
+    4: [{stat: cr, value: 0.40, uptime: 1.0, note: "vs frozen/cryo-aura enemies assumed"}]
+  text: "2pc: Cryo DMG Bonus +15%. 4pc: CRIT Rate +40% against enemies affected by Cryo or Frozen."
+wanderer's troupe:
+  effects:
+    2: [{stat: em, value: 80}]
+    4: [{stat: ca_dmg%, value: 0.35, note: "catalyst only"}]
+  text: "2pc: Elemental Mastery +80. 4pc: Charged Attack DMG +35% (catalyst)."
+deepwood memories:
+  effects:
+    4: [{stat: enemy_res_shred:dendro, value: 0.30, scope: enemy, note: "Deepwood 4pc"}]
+  text: "4pc: After Elemental Skill/Burst hits, Dendro RES of opponents -30% for 8s."
+gilded dreams:
+  effects:
+    4: [{stat: em, value: 150, uptime: 0.8, note: "approx. uptime after reaction"}]
+  text: "4pc: Within 3s of triggering a reaction, EM +50/80/150 depending on team composition (approximated)."
+instructor:
+  effects:
+    4: [{stat: em, value: 120, scope: team, uptime: 0.6, note: "8s/15s? approx"}]
+  text: "4pc: After triggering a reaction, all nearby party members' EM +120 for 8s."
+paradise lost:
+  effects:
+    4:
+      - {stat: bloom_dmg%, value: 0.80, note: "4 stacks assumed"}
+      - {stat: hyperbloom_dmg%, value: 0.80, note: "4 stacks assumed"}
+      - {stat: burgeon_dmg%, value: 0.80, note: "4 stacks assumed"}
+  text: "4pc: Bloom/Hyperbloom/Burgeon DMG +25% per stack, max 4 stacks."
+bloodstained chivalry:
+  effects:
+    2: [{stat: physical_dmg%, value: 0.25}]
+  text: "2pc: Physical DMG Bonus +25%."
+archaic petra:
+  effects:
+    2: [{stat: geo_dmg%, value: 0.15}]
+  text: "2pc: Geo DMG Bonus +15%."
+thundersoother:
+  effects:
+    2: [{stat: electro_dmg%, value: 0.15}]
+    4:
+      - {stat: overload_dmg%, value: 0.40}
+      - {stat: electrocharged_dmg%, value: 0.40}
+      - {stat: superconduct_dmg%, value: 0.40}
+  text: "2pc: Electro DMG Bonus +15%. 4pc: DMG caused by Overloaded, Electro-Charged, Superconduct +40%."

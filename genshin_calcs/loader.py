@@ -1,0 +1,129 @@
+"""Load a team YAML file into the model, resolving names against the bundled
+data/ databases (characters, weapons, artifact sets) and parsing any pasted
+description text (kit / passives / set bonuses)."""
+from __future__ import annotations
+
+import os
+
+import yaml
+
+from . import kitparser
+from .models import Character, Effect, Settings, Team
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+
+def _load_yaml_db(filename: str) -> dict:
+    path = os.path.join(DATA_DIR, filename)
+    if not os.path.exists(path):
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+    return {str(k).lower(): v for k, v in raw.items()}
+
+
+def load_char_db() -> dict:
+    return _load_yaml_db("characters.yaml")
+
+
+def load_weapon_db() -> dict:
+    return _load_yaml_db("weapons.yaml")
+
+
+def load_set_db() -> dict:
+    return _load_yaml_db("artifact_sets.yaml")
+
+
+def _resolve_character(d: dict, char_db: dict) -> dict:
+    d = dict(d)
+    entry = char_db.get(str(d.get("name", "")).lower())
+    if entry:
+        d.setdefault("element", entry.get("element", d.get("element", "physical")))
+        d.setdefault("base_atk", entry.get("base_atk", 0.0))
+        d.setdefault("base_hp", entry.get("base_hp", 0.0))
+        d.setdefault("base_def", entry.get("base_def", 0.0))
+        asc = entry.get("ascension") or {}
+        d.setdefault("ascension", asc)
+    return d
+
+
+def _resolve_weapon(d: dict, weapon_db: dict) -> dict:
+    d = dict(d or {})
+    entry = weapon_db.get(str(d.get("name", "")).lower())
+    if entry:
+        d.setdefault("base_atk", entry.get("base_atk", 0.0))
+        d.setdefault("substat", entry.get("substat", {}))
+        if not d.get("effects") and entry.get("effects"):
+            d["effects"] = entry["effects"]
+        d.setdefault("text", entry.get("text", ""))
+    return d
+
+
+def _resolve_artifacts(d: dict, set_db: dict) -> dict:
+    return dict(d or {})
+
+
+def load_team(path: str) -> Team:
+    with open(path, "r", encoding="utf-8") as f:
+        raw = yaml.safe_load(f) or {}
+
+    char_db = load_char_db()
+    weapon_db = load_weapon_db()
+    set_db = load_set_db()
+
+    settings = Settings.from_dict(raw.get("settings"))
+
+    chars: list[Character] = []
+    for cd in raw.get("characters", []):
+        cd = _resolve_character(cd, char_db)
+        cd["weapon"] = _resolve_weapon(cd.get("weapon"), weapon_db)
+        cd["artifacts"] = _resolve_artifacts(cd.get("artifacts"), set_db)
+        char = Character.from_dict(cd, default_level=settings.character_level,
+                                   default_talents=settings.default_talents)
+        # weapon level default
+        if not cd.get("weapon", {}).get("level"):
+            char.weapon.level = settings.weapon_level
+        # parse pasted kit text into multipliers
+        if char.kit_text and not char.kit:
+            char.kit = kitparser.parse_kit_text(char.kit_text)
+        # parse pasted weapon passive text if no structured effects given
+        if char.weapon.text and not char.weapon.effects:
+            char.weapon.effects = [
+                Effect.from_dict(e) for e in kitparser.parse_effect_text(char.weapon.text)
+            ]
+        # parse pasted set-bonus text for sets that are not in the bundled db
+        for set_name, text in char.artifacts.set_texts.items():
+            if set_name.lower() in set_db:
+                continue
+            for e in kitparser.parse_effect_text(text):
+                char.buffs.append(Effect.from_dict({**e, "scope": "self",
+                                                    "note": e.get("note", set_name)}))
+        chars.append(char)
+
+    return Team(name=str(raw.get("name", "team")), characters=chars, settings=settings)
+
+
+def team_to_dict(team: Team) -> dict:
+    """Serialise a team back to a plain dict (used for --json output)."""
+    return {
+        "name": team.name,
+        "settings": {
+            "standard": team.settings.standard,
+            "character_level": team.settings.character_level,
+            "default_talents": team.settings.default_talents,
+            "weapon_level": team.settings.weapon_level,
+            "enemy": {"level": team.settings.enemy.level, "res": team.settings.enemy.res},
+        },
+        "characters": [
+            {
+                "name": c.name,
+                "element": c.element,
+                "level": c.level,
+                "weapon": c.weapon.name,
+                "talents": c.talents,
+                "kit_labels": sorted(c.kit),
+                "rotation_time": c.rotation_time,
+            }
+            for c in team.characters
+        ],
+    }

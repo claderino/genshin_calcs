@@ -1,0 +1,117 @@
+# Example: Hu Tao vaporize team (Hu Tao / Xingqiu / Yelan / Zhongli)
+# Approximate rotation DPS under KQM standard assumptions.
+# Run:  python -m genshin_calcs calc examples/hutao_vape.yaml
+name: hutao vape (KQM standard)
+
+settings:
+  standard: kqm
+  character_level: 90
+  default_talents: [10, 10, 10]
+  weapon_level: 90
+  enemy:
+    level: 90
+    res: {all: 0.10}
+
+characters:
+  - name: Hu Tao
+    talents: {na: 10, skill: 10, burst: 10}
+    weapon: {name: Staff of Homa, refine: 1}
+    artifacts:
+      kqm_standard: true
+      liquid: {hp%: 4, cd: 8, cr: 4, atk%: 4}
+      pieces:
+        - {set: Crimson Witch of Flames, slot: flower,  main: {stat: hp, value: 4780}}
+        - {set: Crimson Witch of Flames, slot: plume,   main: {stat: atk, value: 311}}
+        - {set: Crimson Witch of Flames, slot: sands,   main: {stat: hp%, value: 0.466}}
+        - {set: Crimson Witch of Flames, slot: goblet,  main: {stat: pyro_dmg%, value: 0.466}}
+        - {set: Crimson Witch of Flames, slot: circlet, main: {stat: cr, value: 0.311}}
+    kit_text: |
+      1-Hit DMG 53.1%
+      2-Hit DMG 58.9%
+      Charged Attack DMG 135.6%
+      Blood Blossom DMG 135.6%
+      Spirit Soother Skill DMG 303.9%
+      Spirit Soother Low-HP Skill DMG 379.9%
+    buffs:
+      - {stat: atk_from_hp, value: 0.0626, scope: self, uptime: 0.85, note: "Guide to Afterlife (capped at 400% base ATK)"}
+    rotation:
+      time: 18
+      actions:
+        - {name: E, time: 0.7, hits: [{kit: "Blood Blossom DMG", element: pyro, dmg_type: skill}]}
+        - {name: N2C 1, time: 2.8, hits: [
+            {kit: "1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
+        - {name: N2C 2, time: 2.8, hits: [
+            {kit: "1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
+        - {name: N2C 3, time: 2.8, hits: [
+            {kit: "1-Hit DMG", element: physical, dmg_type: na},
+            {kit: "2-Hit DMG", element: physical, dmg_type: na},
+            {kit: "Charged Attack DMG", element: pyro, dmg_type: ca, reaction: vaporize}]}
+        - {name: Q, time: 1.5, hits: [{kit: "Spirit Soother Low-HP Skill DMG", element: pyro, dmg_type: burst}]}
+
+  - name: Xingqiu
+    weapon: {name: Sacrificial Sword, refine: 5}
+    artifacts:
+      kqm_standard: true
+      liquid: {er: 8, cd: 4, cr: 2, atk%: 6}
+      pieces:
+        - {set: Emblem of Severed Fate, slot: flower,  main: {stat: hp, value: 4780}}
+        - {set: Emblem of Severed Fate, slot: plume,   main: {stat: atk, value: 311}}
+        - {set: Emblem of Severed Fate, slot: sands,   main: {stat: er, value: 0.518}}
+        - {set: Emblem of Severed Fate, slot: goblet,  main: {stat: hydro_dmg%, value: 0.466}}
+        - {set: Emblem of Severed Fate, slot: circlet, main: {stat: cr, value: 0.311}}
+    kit_text: |
+      Fatal Rainscreen DMG 168.6%
+      Raincutter Rain Sword DMG 97.7%
+    rotation:
+      time: 18
+      actions:
+        - {name: E, time: 0.8, hits: [{kit: "Fatal Rainscreen DMG", element: hydro, dmg_type: skill}]}
+        - {name: Q waves, time: 2.2, hits: [{kit: "Raincutter Rain Sword DMG", element: hydro, dmg_type: burst, mult: 5}]}
+
+  - name: Yelan
+    weapon: {name: Favonius Warbow, refine: 5}
+    artifacts:
+      kqm_standard: true
+      liquid: {hp%: 6, cd: 6, cr: 3, er: 3, atk%: 2}
+      pieces:
+        - {set: Emblem of Severed Fate, slot: flower,  main: {stat: hp, value: 4780}}
+        - {set: Emblem of Severed Fate, slot: plume,   main: {stat: atk, value: 311}}
+        - {set: Emblem of Severed Fate, slot: sands,   main: {stat: er, value: 0.518}}
+        - {set: Emblem of Severed Fate, slot: goblet,  main: {stat: hydro_dmg%, value: 0.466}}
+        - {set: Emblem of Severed Fate, slot: circlet, main: {stat: cd, value: 0.622}}
+    kit_text: |
+      Lingering Lifeline DMG 22.6%
+      Depth-Clarion Dice Initial DMG 13.2%
+      Exquisite Throw DMG 8.8%
+    rotation:
+      time: 18
+      actions:
+        - {name: E, time: 0.8, hits: [{kit: "Lingering Lifeline DMG", element: hydro, scaling: hp, dmg_type: skill}]}
+        - {name: Q initial, time: 1.0, hits: [{kit: "Depth-Clarion Dice Initial DMG", element: hydro, scaling: hp, dmg_type: burst}]}
+        - {name: Q throws, time: 3.0, hits: [{kit: "Exquisite Throw DMG", element: hydro, scaling: hp, dmg_type: burst, mult: 15}]}
+
+  - name: Zhongli
+    weapon: {name: Favonius Lance, refine: 5}
+    artifacts:
+      kqm_standard: true
+      liquid: {hp%: 8, er: 6, cr: 3, cd: 3}
+      pieces:
+        - {set: Tenacity of the Millelith, slot: flower,  main: {stat: hp, value: 4780}}
+        - {set: Tenacity of the Millelith, slot: plume,   main: {stat: atk, value: 311}}
+        - {set: Tenacity of the Millelith, slot: sands,   main: {stat: hp%, value: 0.466}}
+        - {set: Tenacity of the Millelith, slot: goblet,  main: {stat: hp%, value: 0.466}}
+        - {set: Tenacity of the Millelith, slot: circlet, main: {stat: hp%, value: 0.466}}
+    kit_text: |
+      Dominus Lapidis Hold DMG 144.0%
+      Planet Befall DMG 664.8%
+    buffs:
+      - {stat: enemy_res_shred, value: 0.20, scope: enemy, uptime: 0.95, note: "Jade Shield: -20% all RES"}
+    rotation:
+      time: 18
+      actions:
+        - {name: E hold, time: 1.2, hits: [{kit: "Dominus Lapidis Hold DMG", element: geo, dmg_type: skill}]}
+        - {name: Q, time: 2.0, hits: [{kit: "Planet Befall DMG", element: geo, dmg_type: burst}]}

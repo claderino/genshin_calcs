@@ -1,0 +1,92 @@
+"""Rotation-based DPS evaluation.
+
+For every action in a character's rotation, each hit's expected damage is
+computed with the damage formula (including reactions), then:
+    character DPS = sum(hit damages) / rotation_time
+    team DPS      = sum of character DPS
+"""
+from __future__ import annotations
+
+from . import constants as C
+from . import damage as D
+from .models import Character, Team
+
+
+def _dmg_bonus(stats: dict, element: str, dmg_type: str) -> float:
+    bonus = stats.get("all_dmg%", 0.0) + stats.get(f"{element}_dmg%", 0.0)
+    bonus += stats.get(f"{dmg_type}_dmg%", 0.0) if dmg_type != "other" else 0.0
+    return bonus
+
+
+def _enemy_res(enemy, element: str, enemy_mods: dict) -> float:
+    base = enemy.res_for(element)
+    shred = enemy.res_shred + enemy_mods.get("enemy_res_shred", 0.0)
+    shred += enemy_mods.get(f"enemy_res_shred:{element}", 0.0)
+    return base, shred
+
+
+def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> dict:
+    # resolve multiplier: kit label lookup (mult acts as a repeat-count
+    # multiplier on top), or inline `mult` when no kit label is given
+    if hit.kit:
+        if hit.kit not in char.kit:
+            raise KeyError(
+                f"{char.name}: rotation references kit label '{hit.kit}' "
+                f"but parsed kit has {sorted(char.kit)}"
+            )
+        mult = char.kit[hit.kit] * (hit.mult if hit.mult else 1.0)
+    else:
+        mult = hit.mult
+    if mult <= 0:
+        return {"label": hit.label or hit.kit, "mult": mult, "total": 0.0, "detail": None}
+
+    scaling_stat = {"atk": stats["atk"], "hp": stats["hp"], "def": stats["def"]}[hit.scaling]
+    dmg_bonus = _dmg_bonus(stats, hit.element, hit.dmg_type)
+    def_m = D.def_multiplier(char.level, enemy.level,
+                             enemy.def_shred + enemy_mods.get("enemy_def_shred", 0.0))
+    base_res, res_shred = _enemy_res(enemy, hit.element, enemy_mods)
+    res_m = D.res_multiplier(base_res, res_shred)
+    rb = stats.get(C.reaction_bonus_stat(hit.reaction), 0.0) if hit.reaction else 0.0
+    detail = D.hit_damage(
+        scaling_stat=scaling_stat, mult=mult, dmg_bonus=dmg_bonus,
+        cr=stats["cr"], cd=stats["cd"], def_m=def_m, res_m=res_m,
+        reaction=hit.reaction, reaction_uptime=hit.reaction_uptime,
+        trigger_element=hit.element, em=stats.get("em", 0.0),
+        reaction_bonus=rb, char_level=char.level,
+    )
+    return {"label": hit.label or hit.kit, "mult": mult, "element": hit.element,
+            "reaction": hit.reaction, "total": detail["total"], "detail": detail}
+
+
+def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict) -> dict:
+    actions = []
+    total_damage = 0.0
+    total_time = 0.0
+    for action in char.rotation:
+        hits = []
+        action_damage = 0.0
+        for hit in action.hits:
+            h = evaluate_hit(char, stats, enemy, enemy_mods, hit)
+            hits.append(h)
+            action_damage += h["total"]
+        total_damage += action_damage
+        total_time += action.time
+        actions.append({"name": action.name, "time": action.time,
+                        "damage": action_damage, "hits": hits})
+    rot_time = char.rotation_time or total_time
+    dps = total_damage / rot_time if rot_time > 0 else 0.0
+    return {"character": char.name, "element": char.element,
+            "rotation_time": rot_time, "rotation_damage": total_damage,
+            "dps": dps, "actions": actions}
+
+
+def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
+    chars = []
+    for char in team.characters:
+        chars.append(evaluate_character(char, stats_map[char.name],
+                                        team.settings.enemy, enemy_mods))
+    return {
+        "team": team.name,
+        "team_dps": sum(c["dps"] for c in chars),
+        "characters": chars,
+    }

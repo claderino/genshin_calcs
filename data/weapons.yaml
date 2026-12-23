@@ -1,0 +1,91 @@
+# Bundled weapon data. Effects are R1 structured passives; refine scaling is
+# NOT modelled automatically - adjust `effects` manually for higher refines.
+# Percent substats are fractions (0.331 == 33.1%). EM is a flat number.
+staff of homa:
+  base_atk: 608
+  substat: {stat: hp%, value: 0.331}
+  effects:
+    - {stat: hp%, value: 0.20, note: "Homa passive"}
+    - {stat: atk_from_hp, value: 0.008, note: "Homa: 0.8% of Max HP as ATK"}
+    - {stat: all_dmg%, value: 0.12, note: "Homa: +12% DMG"}
+  text: "Reckless Cinnabar: HP increased by 20%. Additionally, provides an ATK Bonus based on 0.8% of the wielder's Max HP. When the wielder's HP is less than 50%, this ATK Bonus is increased by an additional 1% of Max HP. The ATK Bonus cannot exceed 400% of base ATK. All DMG increased by 12%."
+engulfing lightning:
+  base_atk: 608
+  substat: {stat: er, value: 0.551}
+  effects:
+    - {stat: er, value: 0.30, uptime: 0.6, note: "EL: +30% ER for 12s after burst"}
+    - {stat: atk_from_er, value: 0.28, note: "EL: ATK += 28% of ER above 100% (max 80%)"}
+  text: "Timeless Dream: ATK increased by 28% of Energy Recharge over the base 100%. Max 80%. After using Elemental Burst, gain 30% Energy Recharge for 12s."
+the catch:
+  base_atk: 510
+  substat: {stat: er, value: 0.459}
+  effects:
+    - {stat: burst_dmg%, value: 0.32, note: "The Catch R5: +32% burst DMG"}
+  text: "Shanty: Increases Elemental Burst DMG by 32% (R5) and CRIT Rate by 12%."
+sacrificial sword:
+  base_atk: 565
+  substat: {stat: er, value: 0.306}
+  text: "Composed: after damaging an opponent with an Elemental Skill, the skill has a chance to end its own CD. Energy refund not modelled."
+favonius sword:
+  base_atk: 454
+  substat: {stat: er, value: 0.613}
+  text: "Windfall: CRIT hits generate energy particles. Not modelled (energy economy)."
+favonius lance:
+  base_atk: 565
+  substat: {stat: er, value: 0.306}
+  text: "Windfall: CRIT hits generate energy particles. Not modelled."
+favonius warbow:
+  base_atk: 454
+  substat: {stat: er, value: 0.613}
+  text: "Windfall: CRIT hits generate energy particles. Not modelled."
+aqua simulacra:
+  base_atk: 542
+  substat: {stat: cd, value: 0.882}
+  effects:
+    - {stat: all_dmg%, value: 0.20, note: "Aqua: +20% DMG"}
+  text: "Butter Crab: HP increased by 20%? No - Aqua Simulacra: DMG increased by 20%; when enemies nearby, DMG dealt by wielder increased by 20% (modelled as the flat +20%)."
+primordial jade cutter:
+  base_atk: 542
+  substat: {stat: cr, value: 0.441}
+  effects:
+    - {stat: hp%, value: 0.20, note: "PJC passive"}
+    - {stat: atk_from_hp, value: 0.012, note: "PJC: 1.2% of Max HP as ATK"}
+  text: "Protector's Virtue: HP increased by 20%. Additionally, provides an ATK Bonus based on 1.2% of the wielder's Max HP."
+mistsplitter reforged:
+  base_atk: 674
+  substat: {stat: cd, value: 0.662}
+  effects:
+    - {stat: all_dmg%, value: 0.12, note: "Mistsplitter: +12% all elemental DMG"}
+    - {stat: electro_dmg%, value: 0.28, uptime: 1.0, note: "Mistsplitter 3 stacks (electro wielder only - adjust element per wielder)"}
+  text: "Mistsplitter's Emblem: Gain 12% All Elemental DMG Bonus and 1/2/3 stacks of Mistsplitter's Emblem. At 3 stacks, the wielder gains 28% Elemental DMG Bonus of their own element."
+the stringless:
+  base_atk: 510
+  substat: {stat: em, value: 165}
+  effects:
+    - {stat: skill_dmg%, value: 0.48, note: "Stringless R5"}
+    - {stat: burst_dmg%, value: 0.48, note: "Stringless R5"}
+  text: "Arrowless Song: Increases Elemental Skill and Elemental Burst DMG by 48% (R5)."
+xiphos' moonlight:
+  base_atk: 542
+  substat: {stat: em, value: 165}
+  text: "Jinni's Whisper: for every 1000 EM the wielder has, ER +0.36%? Model via buffs if needed."
+iron sting:
+  base_atk: 510
+  substat: {stat: em, value: 165}
+  text: "Infusion Arrow: dealing Elemental DMG increases DMG by 6%/stack (model via buffs if needed)."
+viridescent hunt:
+  base_atk: 510
+  substat: {stat: cr, value: 0.276}
+  text: "Verdant Wind: chance to summon a Cyclone. Not modelled."
+skyward harp:
+  base_atk: 674
+  substat: {stat: cr, value: 0.221}
+  text: "Echoing Ballad: chance for AoE ATK. Not modelled."
+black tassel:
+  base_atk: 354
+  substat: {stat: hp%, value: 0.469}
+  text: "Sharp: increases DMG against slimes. Not modelled."
+white tassel:
+  base_atk: 401
+  substat: {stat: atk%, value: 0.348}
+  text: "Sharp: +25%? Normal Attack DMG (model via na_dmg% if needed)."

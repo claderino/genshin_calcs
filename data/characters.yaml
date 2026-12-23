@@ -1,0 +1,124 @@
+# Bundled character base data (level 90, no weapon).
+# Percent ascension values are fractions (0.288 == 28.8%).
+# Override any of these per-character in a team file with base_atk / base_hp /
+# base_def / ascension fields.
+hu tao:
+  element: pyro
+  base_atk: 106
+  base_hp: 15552
+  base_def: 876
+  ascension: {stat: hp%, value: 0.288}
+xiangling:
+  element: pyro
+  base_atk: 225
+  base_hp: 10875
+  base_def: 669
+  ascension: {stat: er, value: 0.32}
+xingqiu:
+  element: hydro
+  base_atk: 202
+  base_hp: 10222
+  base_def: 758
+  ascension: {stat: atk%, value: 0.24}
+bennett:
+  element: pyro
+  base_atk: 191
+  base_hp: 12506
+  base_def: 672
+  ascension: {stat: er, value: 0.267}
+fischl:
+  element: electro
+  base_atk: 244
+  base_hp: 9342
+  base_def: 594
+  ascension: {stat: atk%, value: 0.24}
+yelan:
+  element: hydro
+  base_atk: 244
+  base_hp: 14413
+  base_def: 703
+  ascension: {stat: hp%, value: 0.288}
+kazuha:
+  element: anemo
+  base_atk: 252
+  base_hp: 13348
+  base_def: 806
+  ascension: {stat: em, value: 115.2}
+raiden shogun:
+  element: electro
+  base_atk: 337
+  base_hp: 12907
+  base_def: 789
+  ascension: {stat: er, value: 0.32}
+nahida:
+  element: dendro
+  base_atk: 299
+  base_hp: 10438
+  base_def: 630
+  ascension: {stat: em, value: 187.0}
+zhongli:
+  element: geo
+  base_atk: 251
+  base_hp: 15905
+  base_def: 738
+  ascension: {stat: hp%, value: 0.288}
+venti:
+  element: anemo
+  base_atk: 263
+  base_hp: 9791
+  base_def: 618
+  ascension: {stat: er, value: 0.32}
+ganyu:
+  element: cryo
+  base_atk: 335
+  base_hp: 9796
+  base_def: 630
+  ascension: {stat: cd, value: 0.288}
+ayaka:
+  element: cryo
+  base_atk: 342
+  base_hp: 12858
+  base_def: 784
+  ascension: {stat: cd, value: 0.288}
+xiao:
+  element: anemo
+  base_atk: 349
+  base_hp: 12736
+  base_def: 799
+  ascension: {stat: cr, value: 0.276}
+shenhe:
+  element: cryo
+  base_atk: 320
+  base_hp: 13270
+  base_def: 830
+  ascension: {stat: atk%, value: 0.288}
+mona:
+  element: hydro
+  base_atk: 282
+  base_hp: 10410
+  base_def: 653
+  ascension: {stat: er, value: 0.32}
+albedo:
+  element: geo
+  base_atk: 251
+  base_hp: 13226
+  base_def: 876
+  ascension: {stat: def%, value: 0.288}
+diluc:
+  element: pyro
+  base_atk: 335
+  base_hp: 12980
+  base_def: 784
+  ascension: {stat: cr, value: 0.288}
+keqing:
+  element: electro
+  base_atk: 323
+  base_hp: 12506
+  base_def: 769
+  ascension: {stat: cd, value: 0.288}
+tartaglia:
+  element: hydro
+  base_atk: 301
+  base_hp: 13103
+  base_def: 815
+  ascension: {stat: hp%, value: 0.288}

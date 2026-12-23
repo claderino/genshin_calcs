@@ -1,0 +1,114 @@
+"""KQM-standard constants and game data tables for genshin_calcs.
+
+Sources: KQM Calculation Compendium (compendium.keqingmains.com /
+library.keqingmains.com) and the Genshin Impact wiki damage formula pages.
+All percentage stats are stored as fractions (0.10 == 10%).
+"""
+
+# ---------------------------------------------------------------------------
+# KQM standard artifact substats (5-star, average roll value)
+# ---------------------------------------------------------------------------
+SUBSTAT_ROLL_AVG = {
+    "hp": 253.94,
+    "atk": 16.54,
+    "def": 19.68,
+    "hp%": 0.0495,
+    "atk%": 0.0495,
+    "def%": 0.0620,
+    "em": 19.82,
+    "er": 0.0551,
+    "cr": 0.0331,
+    "cd": 0.0662,
+}
+SUBSTAT_TYPES = list(SUBSTAT_ROLL_AVG.keys())
+
+# KQM standard build: 20 fixed substats (2 rolls of each of the 10 substat
+# types) + 20 "liquid" rolls distributed per character.
+KQM_FIXED_ROLLS = 2
+KQM_LIQUID_ROLLS = 20
+
+# Default liquid-roll allocation when a character does not specify one:
+# 20 rolls -> 8 CD / 4 CR / 4 ATK% / 2 ER / 2 EM.
+KQM_DEFAULT_LIQUID = {"cd": 8, "cr": 4, "atk%": 4, "er": 2, "em": 2}
+
+# ---------------------------------------------------------------------------
+# Base character stats
+# ---------------------------------------------------------------------------
+BASE_CRIT_RATE = 0.05
+BASE_CRIT_DMG = 0.50
+
+ELEMENTS = ["physical", "anemo", "geo", "electro", "hydro", "pyro", "cryo", "dendro"]
+ELEMENTAL = [e for e in ELEMENTS if e != "physical"]
+
+# ---------------------------------------------------------------------------
+# Enemy / formula constants (KQM standard: enemy level 90, 10% all RES)
+# ---------------------------------------------------------------------------
+DEFAULT_ENEMY_LEVEL = 90
+DEFAULT_ENEMY_RES = 0.10
+
+# Reaction "level multiplier" (base reaction damage at coefficient 1.0).
+REACTION_LEVEL_MULT = {90: 1446.85}
+
+# Transformative reaction coefficients (x reaction level multiplier).
+# Damage = coef * level_mult * (1 + 16*EM/(EM+2000) + reaction_bonus) * RES.
+TRANSFORMATIVE_COEF = {
+    "superconduct": 0.5,
+    "swirl": 1.2,
+    "electrocharged": 2.4,
+    "shattered": 3.0,
+    "overload": 4.0,
+    "bloom": 2.0,
+    "hyperbloom": 3.0,
+    "burgeon": 3.0,
+    "burning": 0.5,
+}
+
+# Amplifying reactions: multiplier depends on the *triggering* element.
+# Damage = hit * base_mult * (1 + 2.78*EM/(1400+EM) + reaction_bonus).
+AMPLIFYING = {
+    "vaporize": {"hydro": 2.0, "pyro": 1.5},
+    "melt": {"pyro": 2.0, "cryo": 1.5},
+}
+
+# Additive reactions: flat damage added to the hit (can crit, uses DEF/RES).
+# add = coef * level_mult * (1 + 5*EM/(EM+1200) + reaction_bonus).
+ADDITIVE_COEF = {"aggravate": 1.75, "spread": 1.25}
+
+
+def em_bonus_transformative(em: float) -> float:
+    return 16.0 * em / (em + 2000.0)
+
+
+def em_bonus_amplifying(em: float) -> float:
+    return 2.78 * em / (1400.0 + em)
+
+
+def em_bonus_additive(em: float) -> float:
+    return 5.0 * em / (em + 1200.0)
+
+
+# Reaction -> stat key that boosts that reaction's damage (e.g. VV swirl+60%).
+def reaction_bonus_stat(reaction: str) -> str:
+    return f"{reaction}_dmg%"
+
+
+# Team elemental resonance effects (applied when 2+ of an element are present).
+def resonance_effects(elements: list) -> list:
+    from collections import Counter
+    from .models import Effect
+
+    counts = Counter(elements)
+    out = []
+    if counts.get("pyro", 0) >= 2:
+        out.append(Effect("atk%", 0.25, scope="team", note="Pyro resonance"))
+    if counts.get("hydro", 0) >= 2:
+        out.append(Effect("hp%", 0.25, scope="team", note="Hydro resonance"))
+    if counts.get("cryo", 0) >= 2:
+        out.append(Effect("cr", 0.15, scope="team", target="enemies with Cryo aura",
+                           note="Cryo resonance (vs cryo-affected enemies)"))
+    if counts.get("dendro", 0) >= 2:
+        out.append(Effect("em", 50.0, scope="team", note="Dendro resonance"))
+    if counts.get("geo", 0) >= 2:
+        out.append(Effect("all_dmg%", 0.15, scope="team", note="Geo resonance"))
+        out.append(Effect("enemy_res_shred:geo", 0.20, scope="enemy", note="Geo resonance"))
+    return out

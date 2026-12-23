@@ -1,0 +1,181 @@
+"""Stat aggregation: artifacts (incl. KQM standard substats), weapon, set
+bonuses, character ascension, outgoing buffs, team buffs and resonance
+are combined into a final stat sheet per character."""
+from __future__ import annotations
+
+from . import constants as C
+from .models import Character, Effect, Team
+
+PCT_STATS = {"hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%"} | {
+    f"{e}_dmg%" for e in C.ELEMENTS
+} | {"na_dmg%", "ca_dmg%", "plunge_dmg%", "skill_dmg%", "burst_dmg%"} | {
+    f"{r}_dmg%" for r in list(C.TRANSFORMATIVE_COEF) + list(C.AMPLIFYING) + list(C.ADDITIVE_COEF)
+}
+FLAT_STATS = {"hp", "atk", "def", "em"}
+
+
+def base_stats() -> dict:
+    s = {k: 0.0 for k in list(PCT_STATS) + list(FLAT_STATS)}
+    s["cr"] = C.BASE_CRIT_RATE
+    s["cd"] = C.BASE_CRIT_DMG
+    return s
+
+
+def add(s: dict, stat: str, value: float) -> None:
+    s[stat] = s.get(stat, 0.0) + value
+
+
+def kqm_standard_substats(liquid: dict | None) -> dict:
+    """KQM standard substats: 2 fixed rolls of each of the 10 substat types
+    plus 20 liquid rolls allocated per `liquid` (rolls per stat)."""
+    subs: dict = {}
+    for t in C.SUBSTAT_TYPES:
+        subs[t] = C.KQM_FIXED_ROLLS * C.SUBSTAT_ROLL_AVG[t]
+    alloc = liquid or C.KQM_DEFAULT_LIQUID
+    total = sum(alloc.values())
+    if total > C.KQM_LIQUID_ROLLS + 1e-9:
+        raise ValueError(
+            f"kqm liquid allocation has {total} rolls, KQM standard allows {C.KQM_LIQUID_ROLLS}"
+        )
+    for stat, rolls in alloc.items():
+        if stat not in C.SUBSTAT_ROLL_AVG:
+            raise ValueError(f"unknown substat in kqm_liquid: {stat}")
+        subs[stat] = subs.get(stat, 0.0) + rolls * C.SUBSTAT_ROLL_AVG[stat]
+    return subs
+
+
+def artifact_stats(artifacts, set_effects: list[Effect]) -> dict:
+    """Main stats + substats of all pieces + KQM standard substats + set bonus effects."""
+    s: dict = {k: 0.0 for k in list(PCT_STATS) + list(FLAT_STATS)}
+    set_counts: dict[str, int] = {}
+    for p in artifacts.pieces:
+        set_counts[p.set_name] = set_counts.get(p.set_name, 0) + 1
+        if p.main_stat:
+            add(s, p.main_stat, p.main_value)
+        for stat, val in p.substats.items():
+            add(s, stat, val)
+    if artifacts.use_kqm_standard:
+        liquid = artifacts.liquid or None
+        for stat, val in kqm_standard_substats(liquid).items():
+            add(s, stat, val)
+    effects = list(set_effects)
+    return s, set_counts, effects
+
+
+def apply_effect(s: dict, eff: Effect, enemy_mods: dict | None = None) -> None:
+    v = eff.value * eff.uptime
+    if eff.scope == "enemy" or eff.stat.startswith("enemy_"):
+        if enemy_mods is not None:
+            enemy_mods[eff.stat] = enemy_mods.get(eff.stat, 0.0) + v
+        return
+    if eff.stat == "burst_dmg_from_er":
+        # Emblem of Severed Fate style: burst DMG += coef * ER (cap 75%)
+        add(s, "burst_dmg%", min(0.75, eff.value * eff.uptime * s.get("er", 0.0)))
+        return
+    add(s, eff.stat, v)
+
+
+def collect_set_effects(team: Team, char: Character, set_db: dict) -> list[Effect]:
+    """Look up set bonuses for the pieces this character wears."""
+    from collections import Counter
+    counts = Counter(p.set_name for p in char.artifacts.pieces)
+    out: list[Effect] = []
+    for set_name, n in counts.items():
+        entry = set_db.get(set_name.lower())
+        if not entry:
+            # try to parse the set text the user supplied on the pieces
+            continue
+        for req, effects in entry.get("effects", {}).items():
+            if n >= int(req):
+                for e in effects:
+                    out.append(Effect.from_dict({**e, "note": e.get("note", f"{set_name} {req}pc")}))
+    return out
+
+
+def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict]:
+    """Final stat sheet for one character + enemy-wide modifiers that THIS
+    character contributes (res shred etc.). Returns (stats, enemy_mods)."""
+    enemy_mods: dict = {}
+
+    # --- gather every effect that applies to this character ---
+    self_effects: list[Effect] = []
+
+    # weapon substat + passive effects
+    w = char.weapon
+    if w.substat_stat:
+        add_tmp = Effect(w.substat_stat, w.substat_value, note=f"{w.name} substat")
+        self_effects.append(add_tmp)
+    self_effects.extend(w.effects)
+
+    # set bonuses from artifact pieces
+    self_effects.extend(collect_set_effects(team, char, set_db))
+
+    # character's own buffs (scope self)
+    self_effects.extend(b for b in char.buffs if b.scope == "self")
+
+    # team-wide buffs from other characters + resonance
+    for other in team.characters:
+        if other.name == char.name:
+            continue
+        for b in other.buffs:
+            if b.scope == "enemy":
+                enemy_mods[b.stat] = enemy_mods.get(b.stat, 0.0) + b.value * b.uptime
+                continue
+            if b.scope == "team" and (b.target is None or b.target == char.name):
+                self_effects.append(b)
+    for r in C.resonance_effects([c.element for c in team.characters]):
+        if r.scope == "enemy":
+            enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime
+        else:
+            self_effects.append(r)
+    # own enemy-scope buffs (e.g. VV on the anemo char)
+    for b in char.buffs:
+        if b.scope == "enemy":
+            enemy_mods[b.stat] = enemy_mods.get(b.stat, 0.0) + b.value * b.uptime
+
+    # --- build the stat sheet ---
+    s = base_stats()
+    art_stats, _, art_effects = artifact_stats(char.artifacts, [])
+    for k, v in art_stats.items():
+        add(s, k, v)
+    for eff in art_effects + self_effects:
+        apply_effect(s, eff)
+
+    # ascension stat
+    if char.ascension_stat:
+        add(s, char.ascension_stat, char.ascension_value)
+
+    # derived: HP first (atk_from_hp needs final HP), then ATK
+    base_atk_total = char.base_atk + char.weapon.base_atk
+    hp = char.base_hp * (1.0 + s.get("hp%", 0.0)) + s.get("hp", 0.0)
+    def_ = char.base_def * (1.0 + s.get("def%", 0.0)) + s.get("def", 0.0)
+    atk = base_atk_total * (1.0 + s.get("atk%", 0.0)) + s.get("atk", 0.0)
+    if s.get("atk_from_hp"):
+        bonus = s["atk_from_hp"] * hp
+        cap = 4.0 * base_atk_total  # "cannot exceed 400% of base ATK" convention
+        atk += min(bonus, cap)
+    if s.get("atk_from_er"):
+        er_excess = max(0.0, s.get("er", 0.0) - 1.0)
+        atk += min(s["atk_from_er"] * er_excess, 0.80) * base_atk_total
+    s["hp"], s["def"], s["atk"] = hp, def_, atk
+    s["base_atk"] = base_atk_total
+    s["cr"] = min(1.0, s.get("cr", 0.0))
+    return s, enemy_mods
+
+
+def compute_all_stats(team: Team, set_db: dict) -> tuple[dict, dict]:
+    """stats per character name + enemy modifiers merged ONCE from every
+    character's enemy-scope buffs and from team resonance."""
+    stats_map: dict[str, dict] = {}
+    for char in team.characters:
+        s, _ = compute_stats(team, char, set_db)
+        stats_map[char.name] = s
+    enemy_mods: dict = {}
+    for char in team.characters:
+        for b in char.buffs:
+            if b.scope == "enemy" or b.stat.startswith("enemy_"):
+                enemy_mods[b.stat] = enemy_mods.get(b.stat, 0.0) + b.value * b.uptime
+    for r in C.resonance_effects([c.element for c in team.characters]):
+        if r.scope == "enemy":
+            enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime
+    return stats_map, enemy_mods

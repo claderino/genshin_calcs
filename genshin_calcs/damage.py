@@ -81,7 +81,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                trigger_element: str = "physical", em: float = 0.0,
                reaction_bonus: float = 0.0, char_level: int = 90,
                em_scaling: bool = False, base_bonus: float = 0.0,
-               reaction_crit: tuple | None = None, elevation: float = 0.0) -> dict:
+               reaction_crit: tuple | None = None, elevation: float = 0.0,
+               additive_base: float = 0.0) -> dict:
     """Expected damage of one hit, including its reaction if any.
 
     em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
@@ -96,10 +97,11 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
     reaction_mult = 1.0
     reaction_add = 0.0
     if reaction in C.LUNAR_REACTIONS or (em_scaling and reaction in C.TRANSFORMATIVE_COEF):
-        # direct lunar damage (KQM lunar guide): Talent% x scaling x (1+base bonus)
-        # x (1 + EM bonus + reaction dmg%) x RES (x CRIT if the reaction can crit).
+        # direct lunar damage (KQM lunar guide):
+        #   (Talent% x scaling x (1+base bonus) + additive base)   <- Pale Hymn etc.
+        #   x (1 + EM bonus + reaction dmg%) x (1 + elevation) x RES (x CRIT if enabled)
         # No DEF, no level multiplier, regular dmg% does not apply.
-        t = (scaling_stat * mult * (1.0 + base_bonus)
+        t = ((scaling_stat * mult * (1.0 + base_bonus) + additive_base)
              * (1.0 + C.em_bonus_transformative(em) + reaction_bonus)
              * (1.0 + elevation) * res_m * reaction_uptime)
         if reaction_crit:

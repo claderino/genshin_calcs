@@ -17,7 +17,11 @@ PCT_STATS = {"hp%", "atk%", "def%", "er", "cr", "cd", "healing%", "shield%"} | {
 } | {
     f"{r}_elevation" for r in C.LUNAR_REACTIONS
 }
-FLAT_STATS = {"hp", "atk", "def", "em"}
+FLAT_STATS = {"hp", "atk", "def", "em"} | {
+    f"{r}_additive" for r in C.LUNAR_REACTIONS
+}
+# derived stats that convert another stat into EM (e.g. Key of Khaj-Nisut)
+DERIVED_STATS = {"em_from_hp"}
 
 
 def base_stats() -> dict:
@@ -109,6 +113,24 @@ def collect_set_effects(team: Team, char: Character, set_db: dict) -> list[Effec
     return out
 
 
+def collect_team_effects(char: Character, set_db: dict) -> list:
+    """Weapon/set/constellation effects with team scope (cached on the char)."""
+    if getattr(char, "_team_effects", None) is not None:
+        return char._team_effects
+    out = [e for e in char.weapon.effects if e.scope == "team"]
+    for e in collect_set_effects(None, char, set_db):
+        if e.scope == "team":
+            out.append(e)
+    for ci, con in enumerate(char.constellations, start=1):
+        if ci <= char.constellation:
+            for e in con.get("effects", []):
+                eff = Effect.from_dict(e)
+                if eff.scope == "team":
+                    out.append(eff)
+    char._team_effects = out
+    return out
+
+
 def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict]:
     """Final stat sheet for one character + enemy-wide modifiers that THIS
     character contributes (res shred etc.). Returns (stats, enemy_mods)."""
@@ -122,16 +144,21 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     if w.substat_stat:
         add_tmp = Effect(w.substat_stat, w.substat_value, note=f"{w.name} substat")
         self_effects.append(add_tmp)
-    self_effects.extend(w.effects)
+    collect_team_effects(char, set_db)
+    self_effects.extend(e for e in w.effects if e.scope != "team")
 
     # set bonuses from artifact pieces
-    self_effects.extend(collect_set_effects(team, char, set_db))
+    for e in collect_set_effects(team, char, set_db):
+        if e.scope != "team":
+            self_effects.append(e)
 
     # constellation effects (C1..C6, applied when constellation level reached)
     for ci, con in enumerate(char.constellations, start=1):
         if ci <= char.constellation:
             for e in con.get("effects", []):
-                self_effects.append(Effect.from_dict({**e, "note": e.get("note", f"C{ci} {con.get('name', '')}")}))
+                eff = Effect.from_dict({**e, "note": e.get("note", f"C{ci} {con.get('name', '')}")})
+                if eff.scope != "team":
+                    self_effects.append(eff)
 
     # character's own buffs (scope self)
     self_effects.extend(b for b in char.buffs if b.scope == "self")
@@ -141,8 +168,10 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     for other in team.characters:
         if other.name == char.name:
             continue
-        for b in other.buffs:
+        for b in list(other.buffs) + list(getattr(other, "_team_effects", [])):
             if b.scope == "team" and (b.target is None or b.target == char.name):
+                if b.stat in DERIVED_STATS:
+                    continue  # resolved in compute_all_stats with the source's HP
                 self_effects.append(b)
     for r in C.resonance_effects([c.element for c in team.characters]):
         if r.scope == "enemy":
@@ -183,6 +212,8 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     if s.get("atk_from_er"):
         er_excess = max(0.0, s.get("er", 0.0) - 1.0)
         atk += min(s["atk_from_er"] * er_excess, 0.80) * base_atk_total
+    if s.get("em_from_hp"):
+        s["em"] = s.get("em", 0.0) + s["em_from_hp"] * hp
     s["hp"], s["def"], s["atk"] = hp, def_, atk
     s["base_atk"] = base_atk_total
     s["cr"] = min(1.0, s.get("cr", 0.0))
@@ -195,10 +226,22 @@ def compute_all_stats(team: Team, set_db: dict) -> tuple[dict, dict]:
     stats_map: dict[str, dict] = {}
     enemy_mods: dict = {}
     for char in team.characters:
+        collect_team_effects(char, set_db)  # pre-cache so every char sees them
+    for char in team.characters:
         s, em = compute_stats(team, char, set_db)
         stats_map[char.name] = s
         for k, v in em.items():
             enemy_mods[k] = enemy_mods.get(k, 0.0) + v
+    # team-scope derived stats (e.g. Key of Khaj-Nisut team EM from HP) resolve
+    # against the SOURCE character's final HP
+    for char in team.characters:
+        for other in team.characters:
+            if other.name == char.name:
+                continue
+            for b in list(other.buffs) + list(getattr(other, "_team_effects", [])):
+                if b.scope == "team" and b.stat in DERIVED_STATS and (b.target is None or b.target == char.name):
+                    if b.stat == "em_from_hp":
+                        add(stats_map[char.name], "em", b.value * b.uptime * stats_map[other.name]["hp"])
     for r in C.resonance_effects([c.element for c in team.characters]):
         if r.scope == "enemy":
             enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime

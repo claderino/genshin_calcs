@@ -104,17 +104,80 @@ def parse_effect_text(text: str) -> list[dict]:
     out: list[dict] = []
     t = text
 
-    def add_stat(word: str, raw: float, has_pct: bool, note: str) -> None:
+    def add_stat(word: str, raw: float, has_pct: bool, note: str, scope: str | None = None) -> None:
         stat = _STAT_WORDS_ALL.get(_norm(word))
         if stat is None:
             return
         if stat == "em" or not has_pct:
-            out.append({"stat": "em" if stat == "em" else stat.replace("%", ""),
-                        "value": raw, "note": note})
+            eff = {"stat": "em" if stat == "em" else stat.replace("%", ""),
+                   "value": raw, "note": note}
         else:
-            out.append({"stat": stat, "value": raw / 100.0, "note": note})
+            eff = {"stat": stat, "value": raw / 100.0, "note": note}
+        if scope:
+            eff["scope"] = scope
+        out.append(eff)
+
+    def scope_at(pos: int, matched: str = "") -> str | None:
+        ctx = (t[max(0, pos - 120):pos] + matched).lower()
+        return "team" if "party member" in ctx else None
+
+    # --- lunar reaction words (KQM lunar guide) ---
+    lunar_words = {
+        "lunar-bloom": ["lunarbloom"], "lunar bloom": ["lunarbloom"],
+        "lunar-charged": ["lunarcharged"], "lunar charged": ["lunarcharged"],
+        "lunar-crystallize": ["lunarcrystallize"], "lunar crystallize": ["lunarcrystallize"],
+        "lunar reaction": ["lunarbloom", "lunarcharged", "lunarcrystallize"],
+        "lunar reactions": ["lunarbloom", "lunarcharged", "lunarcrystallize"],
+    }
+    team_scope = "party member" in t.lower()
+
+    def add_lunar(word: str, stat_suffix: str, raw: float, note: str) -> None:
+        for r in lunar_words.get(_norm(word), []):
+            out.append({"stat": f"{r}_{stat_suffix}", "value": raw,
+                        "scope": "team" if team_scope else "self", "note": note})
+
+    # "Lunar-Bloom DMG is increased by 40%" / "Lunar Reaction DMG ... by X%"
+    for m in re.finditer(
+        r"(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%",
+        t, re.I,
+    ):
+        ctx = t[max(0, m.start() - 30):m.start()].lower()
+        if "crit dmg from" in ctx:
+            continue  # that is lunar CRIT DMG, handled below
+        add_lunar(m.group(1), "dmg%", float(m.group(2)) / 100.0, "text: lunar reaction DMG")
+    # "X% Lunar-Bloom DMG"
+    for m in re.finditer(
+        r"(\d+(?:\.\d+)?)\s*%\s*(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg\b",
+        t, re.I,
+    ):
+        add_lunar(m.group(2), "dmg%", float(m.group(1)) / 100.0, "text: lunar reaction DMG")
+    # "CRIT DMG from Lunar Reaction DMG increases by 60%"
+    for m in re.finditer(
+        r"crit\s+dmg\s+from\s+(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg[^.]*?by\s+(\d+(?:\.\d+)?)\s*%",
+        t, re.I,
+    ):
+        add_lunar(m.group(1), "cd", float(m.group(2)) / 100.0, "text: lunar CRIT DMG")
+    # "Lunar Reaction DMG is elevated by 25%"
+    for m in re.finditer(
+        r"(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg[^.]*?elevated\s+by\s+(\d+(?:\.\d+)?)\s*%",
+        t, re.I,
+    ):
+        add_lunar(m.group(1), "elevation", float(m.group(2)) / 100.0, "text: lunar elevation")
 
     # --- special derived passives ---
+    # "EM by 0.12% of their Max HP" (self) / "party members' EM ... by 0.2% of the equipping character's max HP" (team)
+    for m in re.finditer(
+        r"elemental\s+mastery\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:their|the\s+equip\w*\s+character'?s)\s+max\s*hp",
+        t, re.I,
+    ):
+        out.append({"stat": "em_from_hp", "value": float(m.group(1)) / 100.0,
+                    "scope": "self", "note": "text: EM from Max HP"})
+    for m in re.finditer(
+        r"elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp",
+        t, re.I,
+    ):
+        out.append({"stat": "em_from_hp", "value": float(m.group(1)) / 100.0,
+                    "scope": "team", "note": "text: EM from Max HP (team)"})
     for m in re.finditer(r"elemental\s+burst\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s*energy\s+recharge", t, re.I):
         out.append({"stat": "burst_dmg_from_er", "value": float(m.group(1)) / 100.0,
                     "note": "text: burst DMG from ER"})
@@ -134,11 +197,15 @@ def parse_effect_text(text: str) -> list[dict]:
         stat = f"enemy_res_shred:{elem}" if elem else "enemy_res_shred"
         out.append({"stat": stat, "value": float(m.group(2)) / 100.0,
                     "scope": "enemy", "note": "text: RES shred"})
-    # reversed order: "...Dendro RES will be decreased by 30%"
+    # reversed order: "...Dendro RES will be decreased by 30%" (skip spans already matched above)
+    _shred_spans = [(m.start(), m.end()) for m in re.finditer(
+        r"decreas\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I)]
     for m in re.finditer(
         r"(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%",
         t, re.I,
     ):
+        if any(a <= m.start() < b for a, b in _shred_spans):
+            continue
         elem = (m.group(1) or "").lower()
         stat = f"enemy_res_shred:{elem}" if elem else "enemy_res_shred"
         out.append({"stat": stat, "value": float(m.group(2)) / 100.0,
@@ -148,13 +215,28 @@ def parse_effect_text(text: str) -> list[dict]:
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s*" + _ELEM_RE + r"\s+dmg(?:\s+bonus)?\b", t, re.I):
         out.append({"stat": f"{m.group(2).lower()}_dmg%",
                     "value": float(m.group(1)) / 100.0, "note": "text: DMG bonus"})
-    for m in re.finditer(_ELEM_RE + r"\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
-        out.append({"stat": f"{m.group(1).lower()}_dmg%",
-                    "value": float(m.group(2)) / 100.0, "note": "text: DMG bonus"})
+    _TYPED = {**{e: e for e in ("pyro", "hydro", "anemo", "electro", "cryo", "geo", "dendro", "physical", "all")},
+              **_REACTION_WORDS}
+    _TYPED_RE = r"(hyperbloom|electro[- ]charged|superconduct|overloaded|vaporize|overload|burgeon|shattered|aggravate|burning|swirl|melt|bloom|spread|vape|pyro|hydro|anemo|electro|cryo|geo|dendro|physical|all)"
+    for m in re.finditer(_TYPED_RE + r"\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        prev = t[max(0, m.start() - 60):m.start()]
+        if re.search(r"(hyper|lunar)\s*[- ]?$", prev[-12:], re.I):
+            continue  # part of Hyperbloom / Lunar-Bloom etc.
+        if re.search(r"increas\w*[\s\w']{0,50}(?:and|,)\s*[\w']{0,30}$", prev, re.I):
+            continue  # part of an "increases X and Y DMG by Z%" list (handled by the list pattern)
+        key = _TYPED.get(_norm(m.group(1)))
+        if key:
+            out.append({"stat": f"{key}_dmg%",
+                        "value": float(m.group(2)) / 100.0, "note": "text: DMG bonus"})
     # "All DMG" / "DMG increased by X%" without element -> all_dmg%
     for m in re.finditer(r"(?:\+(\d+(?:\.\d+)?)\s*%\s*((?:crit)\s+)?dmg(?:\s+bonus)?\b|((?:crit)\s+)?dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%)", t, re.I):
         if m.group(2) or m.group(3):
             continue  # CRIT DMG is handled by the stat-buff patterns, not all_dmg%
+        ctx = t[max(0, m.start() - 40):m.start()].lower()
+        if "lunar" in ctx or "lunar" in (m.group(0) or "").lower():
+            continue  # lunar DMG handled by the lunar patterns above
+        if re.search(r"(pyro|hydro|anemo|electro|cryo|geo|dendro|physical|bloom|overload|swirl|vaporize|melt|burning|shattered|aggravate|spread|electro[- ]charged|superconduct|hyperbloom|burgeon)\s*$", ctx.strip()):
+            continue  # typed DMG handled by the typed patterns
         raw = float(m.group(1) or m.group(4))
         out.append({"stat": "all_dmg%", "value": raw / 100.0, "note": "text: DMG bonus"})
 
@@ -165,20 +247,45 @@ def parse_effect_text(text: str) -> list[dict]:
     ):
         names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*/\s*", m.group(1).lower())
         val = float(m.group(2)) / 100.0
+        scope = "team" if "party member" in m.group(1).lower() else "self"
         for n in names:
+            n = _norm(n)
+            n = re.sub(r"^[^a-z]*(lunar[- ]?(?:bloom|charged|crystallize|reaction)s?|bloom|hyperbloom|burgeon|overload|overloaded|swirl|vaporize|melt|burning|shattered|aggravate|spread|electro[- ]charged|superconduct|normal attack|charged attack|plunge attack|plunge|elemental skill|elemental burst|skill|burst)\b", r"\1", n)
             n = _norm(n)
             if n in _REACTION_WORDS:
                 out.append({"stat": f"{_REACTION_WORDS[n]}_dmg%", "value": val,
-                            "note": "text: reaction DMG"})
+                            "scope": scope, "note": "text: reaction DMG"})
             elif n in _TYPE_WORDS:
                 out.append({"stat": _TYPE_WORDS[n], "value": val,
-                            "note": "text: typed DMG"})
+                            "scope": scope, "note": "text: typed DMG"})
+    # "Dendro DMG Bonus +15%" / "15% Dendro DMG Bonus"
+    for m in re.finditer(_ELEM_RE + r"\s+dmg(?:\s+bonus)?\s*\+\s*(\d+(?:\.\d+)?)\s*%", t, re.I):
+        out.append({"stat": f"{m.group(1).lower()}_dmg%",
+                    "value": float(m.group(2)) / 100.0, "note": "text: DMG bonus"})
 
     # --- plain stat buffs, word-first: "HP increased by 20%", "Elemental Mastery +165", "CRIT Rate +3.9%" ---
-    for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
-        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff")
+    for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%(?!\s*/\s*\d)", t, re.I):
+        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)))
+    # "A%/B%" dual values (e.g. "15%/30%" by Moonsign) -> take the max
+    for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%?\s*/\s*(\d+(?:\.\d+)?)\s*%?", t, re.I):
+        add_stat(m.group(1), max(float(m.group(2)), float(m.group(3))), True, "text: stat buff (max of dual)", scope_at(m.start(), m.group(0)))
+    # flat (non-%) stat buffs: "Increases Elemental Mastery by 80"
+    for m in re.finditer(_STAT_WORDS_RE + r"\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*(?![%\d])", t, re.I):
+        add_stat(m.group(1), float(m.group(2)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)))
+    # verb-first: "Increases [all party members'] CRIT Rate by 15%/30%", "Increases Elemental Mastery by 80"
+    for m in re.finditer(
+        r"increas\w*\s+(?:(?:all\s+(?:nearby\s+)?)?party\s+members'?|the\s+equip\w*\s+character'?s)?\s*(" + _STAT_WORDS_RE + r")\s+by\s+(?:an\s+additional\s+)?(\d+(?:\.\d+)?)\s*%?(\s*/\s*(\d+(?:\.\d+)?)\s*%?)?",
+        t, re.I,
+    ):
+        raw = max(float(m.group(3)), float(m.group(5) or 0))
+        add_stat(m.group(2), raw, True, "text: stat buff", scope_at(m.start(), m.group(0)))
+    for m in re.finditer(
+        r"increas\w*\s+(?:(?:all\s+(?:nearby\s+)?)?party\s+members'?|the\s+equip\w*\s+character'?s)?\s*(" + _STAT_WORDS_RE + r")\s+by\s+(\d+(?:\.\d+)?)\s*(?![%\d])",
+        t, re.I,
+    ):
+        add_stat(m.group(2), float(m.group(3)), False, "text: flat stat buff", scope_at(m.start(), m.group(0)))
     for m in re.finditer(_STAT_WORDS_RE + r"\s*\+\s*(\d+(?:\.\d+)?)\s*%?", t, re.I):
-        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff")
+        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff", scope_at(m.start(), m.group(0)))
     # --- plain stat buffs, number-first: "+20% HP", "+6.48% Energy Recharge", "+165 EM" ---
     for m in re.finditer(r"\+\s*(\d+(?:\.\d+)?)\s*%\s*" + _STAT_WORDS_RE + r"\b", t, re.I):
         add_stat(m.group(2), float(m.group(1)), True, "text: stat buff")

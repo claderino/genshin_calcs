@@ -110,6 +110,15 @@ def reaction_base_stat(reaction: str) -> str:
     return reaction + "_base%"
 
 
+def reaction_additive_stat(reaction: str) -> str:
+    """Stat key holding FLAT additive base damage for a lunar reaction
+    (e.g. 'lunarbloom_additive'), per the KQM lunar guide's "Additive Base DMG
+    Bonus" (Lauma Pale Hymn stacks: +X% of EM flat per stack, added to the
+    base before the (1 + EM bonus + ...) multipliers)."""
+
+    return reaction + "_additive"
+
+
 def reaction_bonus_stat(reaction: str) -> str:
     return f"{reaction}_dmg%"
 

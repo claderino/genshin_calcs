@@ -104,18 +104,50 @@
     const t = String(text);
     const addStat = (word, raw, hasPct, note) => {
       const stat = STAT_WORDS[norm(word)];
-      if (!stat) return;
-      if (stat === "em" || !hasPct) out.push({ stat: stat === "em" ? "em" : stat.replace("%", ""), value: raw, note });
-      else out.push({ stat, value: raw / 100.0, note });
+      if (!stat) return null;
+      const eff = (stat === "em" || !hasPct)
+        ? { stat: stat === "em" ? "em" : stat.replace("%", ""), value: raw, note }
+        : { stat, value: raw / 100.0, note };
+      out.push(eff);
+      return eff;
     };
 
     let m;
+    // lunar reaction words (KQM lunar guide)
+    const lunarWords = {
+      "lunar-bloom": ["lunarbloom"], "lunar bloom": ["lunarbloom"],
+      "lunar-charged": ["lunarcharged"], "lunar charged": ["lunarcharged"],
+      "lunar-crystallize": ["lunarcrystallize"], "lunar crystallize": ["lunarcrystallize"],
+      "lunar reaction": ["lunarbloom", "lunarcharged", "lunarcrystallize"],
+      "lunar reactions": ["lunarbloom", "lunarcharged", "lunarcrystallize"],
+    };
+    const teamScope = /party member/i.test(t);
+    const addLunar = (word, suffix, raw, note) => {
+      (lunarWords[norm(word)] || []).forEach((r) =>
+        out.push({ stat: r + "_" + suffix, value: raw, scope: teamScope ? "team" : "self", note }));
+    };
+    const reLunar1 = /(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    while ((m = reLunar1.exec(t))) {
+      if (/crit\s+dmg\s+from\s*$/.test(t.slice(Math.max(0, m.index - 30), m.index).toLowerCase())) continue;
+      addLunar(m[1], "dmg%", parseFloat(m[2]) / 100, "text: lunar reaction DMG");
+    }
+    const reLunar2 = /(\d+(?:\.\d+)?)\s*%\s*(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg\b/gi;
+    while ((m = reLunar2.exec(t))) addLunar(m[2], "dmg%", parseFloat(m[1]) / 100, "text: lunar reaction DMG");
+    const reLunar3 = /crit\s+dmg\s+from\s+(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    while ((m = reLunar3.exec(t))) addLunar(m[1], "cd", parseFloat(m[2]) / 100, "text: lunar CRIT DMG");
+    const reLunar4 = /(lunar[- ](?:bloom|charged|crystallize|reaction)s?)\s+dmg[^.]*?elevated\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    while ((m = reLunar4.exec(t))) addLunar(m[1], "elevation", parseFloat(m[2]) / 100, "text: lunar elevation");
+
     const re1 = new RegExp("elemental\\s+burst\\s+dmg\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*energy\\s+recharge", "gi");
     while ((m = re1.exec(t))) out.push({ stat: "burst_dmg_from_er", value: parseFloat(m[1]) / 100, note: "text: burst DMG from ER" });
     const re2 = new RegExp("atk(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increased\\s+by|based\\s+on)\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s+(?:the\\s+wielder'?s\\s+)?max\\s*hp", "gi");
     while ((m = re2.exec(t))) out.push({ stat: "atk_from_hp", value: parseFloat(m[1]) / 100, note: "text: ATK from Max HP" });
     const re3 = new RegExp("atk\\s+(?:is\\s+)?increased\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s*of\\s*(?:energy\\s+recharge|er)\\b", "gi");
     while ((m = re3.exec(t))) out.push({ stat: "atk_from_er", value: parseFloat(m[1]) / 100, note: "text: ATK from ER" });
+    const re3b = /elemental\s+mastery\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:their|the\s+equip\w*\s+character'?s)\s+max\s*hp/gi;
+    while ((m = re3b.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "self", note: "text: EM from Max HP" });
+    const re3c = /elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp/gi;
+    while ((m = re3c.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "team", note: "text: EM from Max HP (team)" });
 
     const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
     while ((m = reShred.exec(t))) {
@@ -123,18 +155,34 @@
       out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
     }
     const reShred2 = new RegExp("(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?(?:decreas\\w*|reduc\\w*)\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    const shredSpans = [];
+    while ((m = reShred.exec(t))) shredSpans.push([m.index, m.index + m[0].length]);
     while ((m = reShred2.exec(t))) {
+      if (shredSpans.some(([a, b]) => a <= m.index && m.index < b)) continue;
       const elem = (m[1] || "").toLowerCase();
       out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
     }
 
     const re4 = new RegExp("(\\d+(?:\\.\\d+)?)\\s*%\\s*" + ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\b", "gi");
     while ((m = re4.exec(t))) out.push({ stat: m[2].toLowerCase() + "_dmg%", value: parseFloat(m[1]) / 100, note: "text: DMG bonus" });
-    const re5 = new RegExp(ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increas\\w*\\s+)?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
-    while ((m = re5.exec(t))) out.push({ stat: m[1].toLowerCase() + "_dmg%", value: parseFloat(m[2]) / 100, note: "text: DMG bonus" });
+    const TYPED = { ...Object.fromEntries(["pyro","hydro","anemo","electro","cryo","geo","dendro","physical","all"].map((e) => [e, e])), ...REACTION_WORDS };
+    const TYPED_RE = "(hyperbloom|electro[- ]charged|superconduct|overloaded|vaporize|overload|burgeon|shattered|aggravate|burning|swirl|melt|bloom|spread|vape|pyro|hydro|anemo|electro|cryo|geo|dendro|physical|all)";
+    const re5 = new RegExp(TYPED_RE + "\\s+dmg(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increas\\w*\\s+)?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = re5.exec(t))) {
+      const prev = t.slice(Math.max(0, m.index - 60), m.index);
+      if (/(hyper|lunar)\s*[- ]?$/.test(prev.slice(-12))) continue; // part of Hyperbloom / Lunar-Bloom
+      if (/increas\w*[\s\w']{0,50}(?:and|,)\s*[\w']{0,30}$/i.test(prev)) continue; // list pattern handles it
+      const key = TYPED[norm(m[1])];
+      if (key) out.push({ stat: key + "_dmg%", value: parseFloat(m[2]) / 100, note: "text: DMG bonus" });
+    }
+    const re5b = new RegExp(ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\s*\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    while ((m = re5b.exec(t))) out.push({ stat: m[1].toLowerCase() + "_dmg%", value: parseFloat(m[2]) / 100, note: "text: DMG bonus" });
     const re6 = /(?:\+(\d+(?:\.\d+)?)\s*%\s*((?:crit)\s+)?dmg(?:\s+bonus)?\b|((?:crit)\s+)?dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?))\s*%/gi;
     while ((m = re6.exec(t))) {
       if (m[2] || m[3]) continue; // CRIT DMG handled by stat-buff patterns, not all_dmg%
+      const ctx6 = t.slice(Math.max(0, m.index - 40), m.index).toLowerCase();
+      if (/lunar/i.test(m[0]) || /lunar/.test(ctx6)) continue; // lunar DMG handled above
+      if (/(pyro|hydro|anemo|electro|cryo|geo|dendro|physical|bloom|overload|swirl|vaporize|melt|burning|shattered|aggravate|spread|electro[- ]charged|superconduct|hyperbloom|burgeon)\s*$/.test(ctx6.trim())) continue;
       out.push({ stat: "all_dmg%", value: parseFloat(m[1] || m[4]) / 100, note: "text: DMG bonus" });
     }
 
@@ -142,17 +190,32 @@
     while ((m = re7.exec(t))) {
       const names = m[1].toLowerCase().split(/\s*,\s*(?:and\s+)?|\s+and\s+|\s*\/\s*/);
       const val = parseFloat(m[2]) / 100;
-      names.forEach((n) => {
+      const scope = /party member/i.test(m[1]) ? "team" : "self";
+      names.forEach((n0) => {
+        let n = norm(n0).replace(/^[^a-z]*(lunar[- ]?(?:bloom|charged|crystallize|reaction)s?|bloom|hyperbloom|burgeon|overload|overloaded|swirl|vaporize|melt|burning|shattered|aggravate|spread|electro[- ]charged|superconduct|normal attack|charged attack|plunge attack|plunge|elemental skill|elemental burst|skill|burst)\b/, "$1");
         n = norm(n);
-        if (REACTION_WORDS[n]) out.push({ stat: REACTION_WORDS[n] + "_dmg%", value: val, note: "text: reaction DMG" });
-        else if (TYPE_WORDS[n]) out.push({ stat: TYPE_WORDS[n], value: val, note: "text: typed DMG" });
+        if (REACTION_WORDS[n]) out.push({ stat: REACTION_WORDS[n] + "_dmg%", value: val, scope, note: "text: reaction DMG" });
+        else if (TYPE_WORDS[n]) out.push({ stat: TYPE_WORDS[n], value: val, scope, note: "text: typed DMG" });
       });
     }
 
-    const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
-    while ((m = re8.exec(t))) addStat(m[1], parseFloat(m[2]), true, "text: stat buff");
+    const scopeAt = (pos, matched) => {
+      const ctx = (t.slice(Math.max(0, pos - 120), pos) + (matched || "")).toLowerCase();
+      return ctx.includes("party member") ? "team" : undefined;
+    };
+    const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%(?!\\s*/\\s*\\d)", "gi");
+    while ((m = re8.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    const re8b = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%?\\s*/\\s*(\\d+(?:\\.\\d+)?)\\s*%?", "gi");
+    while ((m = re8b.exec(t))) { const e = addStat(m[1], Math.max(parseFloat(m[2]), parseFloat(m[3])), true, "text: stat buff (max of dual)"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    const re8c = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)(?![%\\d])", "gi");
+    while ((m = re8c.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), false, "text: flat stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    const VF = "increas\\w*\\s+(?:(?:all\\s+(?:nearby\\s+)?)?party\\s+members'?|the\\s+equip\\w*\\s+character'?s)?\\s*(" + STAT_WORDS_RE + ")\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%?(\\s*/\\s*(\\d+(?:\\.\\d+)?)\\s*%?)?";
+    const re8d = new RegExp(VF, "gi");
+    while ((m = re8d.exec(t))) { const e = addStat(m[2], Math.max(parseFloat(m[3]), parseFloat(m[5] || 0)), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
+    const re8e = new RegExp("increas\\w*\\s+(?:(?:all\\s+(?:nearby\\s+)?)?party\\s+members'?|the\\s+equip\\w*\\s+character'?s)?\\s*(" + STAT_WORDS_RE + ")\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)(?![%\\d])", "gi");
+    while ((m = re8e.exec(t))) { const e = addStat(m[2], parseFloat(m[3]), false, "text: flat stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re9 = new RegExp(STAT_WORDS_RE + "\\s*\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%?", "gi");
-    while ((m = re9.exec(t))) addStat(m[1], parseFloat(m[2]), true, "text: stat buff");
+    while ((m = re9.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff"); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
     const re10 = new RegExp("\\+\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*" + STAT_WORDS_RE + "\\b", "gi");
     while ((m = re10.exec(t))) addStat(m[2], parseFloat(m[1]), true, "text: stat buff");
     const re11 = /\+\s*(\d+(?:\.\d+)?)\s*(elemental\s+mastery|hp|atk|def)\b/gi;
@@ -276,8 +339,10 @@
       ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_base%"),
       ...Object.keys(GC.TRANSFORMATIVE_COEF).flatMap((r) => [r + "_cr", r + "_cd"]),
       ...Object.keys(GC.LUNAR_REACTIONS).map((r) => r + "_elevation"),
+      ...Object.keys(GC.LUNAR_REACTIONS).map((r) => r + "_additive"),
       ...Object.keys(GC.AMPLIFYING).map((r) => r + "_dmg%"),
       ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
+      "em_from_hp",
     ].forEach((k) => (s[k] = s[k] || 0));
     s.cr = GC.BASE_CRIT_RATE; s.cd = GC.BASE_CRIT_DMG;
     return s;
@@ -349,16 +414,24 @@
     const selfEffects = [];
     const w = char.weapon;
     if (w.substat_stat) selfEffects.push(effectFromDict({ stat: w.substat_stat, value: w.substat_value, note: w.name + " substat" }));
-    selfEffects.push(...w.effects);
-    selfEffects.push(...collectSetEffects(char, setDb));
+    const teamEffects = [];
+    w.effects.forEach((e) => (e.scope === "team" ? teamEffects : selfEffects).push(e));
+    collectSetEffects(char, setDb).forEach((e) => (e.scope === "team" ? teamEffects : selfEffects).push(e));
+    char._teamEffects = teamEffects;
     (char.constellations || []).forEach((con, ci) => {
-      if (ci + 1 <= char.constellation) (con.effects || []).forEach((e) => selfEffects.push(effectFromDict({ ...e, note: e.note || `C${ci + 1} ${con.name || ""}` })));
+      if (ci + 1 <= char.constellation) (con.effects || []).forEach((e) => {
+        const eff = effectFromDict({ ...e, note: e.note || `C${ci + 1} ${con.name || ""}` });
+        (eff.scope === "team" ? teamEffects : selfEffects).push(eff);
+      });
     });
     char.buffs.filter((b) => b.scope === "self").forEach((b) => selfEffects.push(b));
     team.characters.forEach((other) => {
       if (other.name === char.name) return;
-      other.buffs.forEach((b) => {
-        if (b.scope === "team" && (b.target == null || b.target === char.name)) selfEffects.push(b);
+      [...(other.buffs || []), ...(other._teamEffects || [])].forEach((b) => {
+        if (b.scope === "team" && (b.target == null || b.target === char.name)) {
+          if (b.stat === "em_from_hp") return; // resolved in computeAllStats with the source's HP
+          selfEffects.push(b);
+        }
       });
     });
     GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
@@ -386,6 +459,7 @@
     let atk = baseAtkTotal * (1 + (s["atk%"] || 0)) + (s.atk || 0);
     if (s.atk_from_hp) atk += Math.min(s.atk_from_hp * hp, 4.0 * baseAtkTotal);
     if (s.atk_from_er) atk += Math.min(s.atk_from_er * Math.max(0, (s.er || 0) - 1.0), 0.80) * baseAtkTotal;
+    if (s.em_from_hp) s.em = (s.em || 0) + s.em_from_hp * hp;
     s.hp = hp; s.def = def; s.atk = atk; s.base_atk = baseAtkTotal;
     s.cr = Math.min(1, s.cr || 0);
     return [s, enemyMods];
@@ -394,6 +468,7 @@
   const computeAllStats = (team, setDb) => {
     const statsMap = {};
     const enemyMods = {};
+    team.characters.forEach((c) => computeStats(team, c, setDb)); // pre-pass: cache _teamEffects
     team.characters.forEach((c) => {
       const [s, em] = computeStats(team, c, setDb);
       statsMap[c.name] = s;
@@ -401,6 +476,18 @@
     });
     GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
       if (r.scope === "enemy") enemyMods[r.stat] = (enemyMods[r.stat] || 0) + r.value * r.uptime;
+    });
+    // team-scope derived stats (e.g. Key of Khaj-Nisut team EM from HP) resolve
+    // against the SOURCE character's final HP
+    team.characters.forEach((c) => {
+      team.characters.forEach((other) => {
+        if (other.name === c.name) return;
+        [...(other.buffs || []), ...(other._teamEffects || [])].forEach((b) => {
+          if (b.scope === "team" && b.stat === "em_from_hp" && (b.target == null || b.target === c.name)) {
+            add(statsMap[c.name], "em", b.value * (b.uptime != null ? b.uptime : 1) * (statsMap[other.name].hp || 0));
+          }
+        });
+      });
     });
     return [statsMap, enemyMods];
   };
@@ -431,7 +518,8 @@
     let reactionMult = 1, reactionAdd = 0, total;
     if ((p.reaction && GC.LUNAR_REACTIONS[p.reaction]) || (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction])) {
       // direct lunar damage (KQM lunar guide): no DEF, no level mult, regular dmg% does not apply
-      let t = p.scalingStat * p.mult * (1 + (p.baseBonus || 0))
+      // (Talent% x scaling x (1+base bonus) + additive base [Pale Hymn]) x (1+EM+RB) x (1+elev) x RES
+      let t = (p.scalingStat * p.mult * (1 + (p.baseBonus || 0)) + (p.additiveBase || 0))
         * (1 + GC.emBonusTransformative(p.em) + (p.rb || 0)) * (1 + (p.elevation || 0)) * p.resM * p.uptime;
       if (p.reactionCrit) t *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
       return { raw: p.scalingStat * p.mult, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: t, total: t };
@@ -502,6 +590,7 @@
     const rb = hit.reaction ? stats[GC.reactionBonusStat(hit.reaction)] || 0 : 0;
     const baseBonus = hit.reaction ? stats[GC.reactionBaseStat(hit.reaction)] || 0 : 0;
     const elevation = hit.reaction ? stats[GC.reactionElevationStat(hit.reaction)] || 0 : 0;
+    const additiveBase = hit.reaction ? stats[hit.reaction + "_additive"] || 0 : 0;
     let reactionCrit = null;
     if (hit.reaction) {
       const [crKey, cdKey] = GC.reactionCritStats(hit.reaction);
@@ -511,7 +600,7 @@
       scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
       em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em", baseBonus,
-      reactionCrit, elevation,
+      reactionCrit, elevation, additiveBase,
     });
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };

@@ -107,7 +107,7 @@
       <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.kit" list="kitlabels-${i}" value="${esc(h.kit)}" placeholder="kit label" style="width:130px"></td>
       <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.mult" type="number" step="any" min="0" value="${h.mult}" style="width:64px" title="repeat count"></td>
       <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.element">${F.ELEMENTS.map((e) => `<option ${h.element === e ? "selected" : ""}>${e}</option>`).join("")}</select></td>
-      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.scaling">${["atk", "hp", "def"].map((s) => `<option ${h.scaling === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.scaling">${["atk", "hp", "def", "em"].map((s) => `<option ${h.scaling === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
       <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.dmg_type">${["other", "na", "ca", "plunge", "skill", "burst"].map((s) => `<option ${h.dmg_type === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
       <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.reaction">${F.REACTIONS.map((r) => `<option value="${r}" ${h.reaction === r ? "selected" : ""}>${r || "-"}</option>`).join("")}</select></td>
       <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.reaction_uptime" type="number" step="0.05" min="0" max="1" value="${h.reaction_uptime}" style="width:60px" title="reaction uptime"></td>

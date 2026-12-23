@@ -330,7 +330,6 @@
     team.characters.forEach((other) => {
       if (other.name === char.name) return;
       other.buffs.forEach((b) => {
-        if (b.scope === "enemy") { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; return; }
         if (b.scope === "team" && (b.target == null || b.target === char.name)) selfEffects.push(b);
       });
     });
@@ -341,7 +340,11 @@
     char.buffs.filter((b) => b.scope === "enemy").forEach((b) => { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; });
 
     const s = artifactStats(char.artifacts);
-    selfEffects.forEach((e) => applyEffect(s, e));
+    selfEffects.forEach((e) => {
+      if (e.scope === "enemy" || String(e.stat).startsWith("enemy_")) {
+        enemyMods[e.stat] = (enemyMods[e.stat] || 0) + e.value * (e.uptime != null ? e.uptime : 1);
+      } else applyEffect(s, e);
+    });
     if (char.ascension_stat) add(s, char.ascension_stat, char.ascension_value);
 
     const baseAtkTotal = char.base_atk + char.weapon.base_atk;
@@ -357,11 +360,12 @@
 
   const computeAllStats = (team, setDb) => {
     const statsMap = {};
-    team.characters.forEach((c) => { statsMap[c.name] = computeStats(team, c, setDb)[0]; });
     const enemyMods = {};
-    team.characters.forEach((c) => c.buffs.forEach((b) => {
-      if (b.scope === "enemy" || b.stat.startsWith("enemy_")) enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime;
-    }));
+    team.characters.forEach((c) => {
+      const [s, em] = computeStats(team, c, setDb);
+      statsMap[c.name] = s;
+      Object.entries(em).forEach(([k, v]) => { enemyMods[k] = (enemyMods[k] || 0) + v; });
+    });
     GC.resonanceEffects(team.characters.map((c) => c.element)).forEach((r) => {
       if (r.scope === "enemy") enemyMods[r.stat] = (enemyMods[r.stat] || 0) + r.value * r.uptime;
     });
@@ -389,10 +393,16 @@
     GC.TRANSFORMATIVE_COEF[reaction] * levelMult(level) * (1 + GC.emBonusTransformative(em) + (rb || 0)) * resM;
 
   const hitDamage = (p) => {
-    const raw = p.scalingStat * p.mult * (1 + p.dmgBonus);
     const crit = critExpectation(p.cr, p.cd);
-    const body = raw * crit * p.defM * p.resM;
     let reactionMult = 1, reactionAdd = 0, total;
+    if (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
+      // flat EM damage considered transformative reaction DMG:
+      // scales with the reaction bonus and RES, but not EM bonus / DEF / crit
+      reactionAdd = p.mult * p.em * (1 + (p.rb || 0)) * p.resM * p.uptime;
+      return { raw: p.mult * p.em, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: reactionAdd, total: reactionAdd };
+    }
+    const raw = p.scalingStat * p.mult * (1 + p.dmgBonus);
+    const body = raw * crit * p.defM * p.resM;
     if (p.reaction && GC.AMPLIFYING[p.reaction]) {
       const amp = amplifyingMultiplier(p.reaction, p.triggerElement, p.em, p.rb);
       reactionMult = (1 - p.uptime) + p.uptime * amp;
@@ -439,7 +449,7 @@
       mult = base * (hit.mult || 1);
     } else mult = hit.mult;
     if (!(mult > 0)) return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: 0, detail: null };
-    const scalingStat = { atk: stats.atk, hp: stats.hp, def: stats.def }[hit.scaling];
+    const scalingStat = { atk: stats.atk, hp: stats.hp, def: stats.def, em: stats.em || 0 }[hit.scaling];
     const db = dmgBonus(stats, hit.element, hit.dmg_type);
     const defM = defMultiplier(char.level, enemy.level, enemy.def_shred + (enemyMods.enemy_def_shred || 0));
     const baseRes = enemy.res[hit.element] ?? enemy.res.all ?? 0.10;
@@ -449,7 +459,7 @@
     const detail = hitDamage({
       scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
-      em: stats.em || 0, rb, level: char.level,
+      em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em",
     });
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };

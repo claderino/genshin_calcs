@@ -80,7 +80,7 @@ Team DPS is then `total damage of all steps / team_rotation.time`, and the repor
 | `kit` | label from `kit_text` (`mult` then acts as a repeat count, e.g. `mult: 5` = 5 waves) |
 | `mult` | direct multiplier as fraction (`0.531`), used when no `kit` |
 | `element` | `physical` `anemo` `geo` `electro` `hydro` `pyro` `cryo` `dendro` |
-| `scaling` | `atk` (default) `hp` `def` |
+| `scaling` | `atk` (default) `hp` `def` `em` (flat EM-scaled damage, e.g. "DMG equal to 85% of EM"; with a transformative `reaction` it scales with the reaction bonus like reaction DMG) |
 | `dmg_type` | `na` `ca` `plunge` `skill` `burst` `other` |
 | `reaction` | `vaporize` `melt` `overload` `electrocharged` `superconduct` `swirl` `shattered` `bloom` `hyperbloom` `burgeon` `burning` `aggravate` `spread` |
 | `reaction_uptime` | fraction of the time the reaction triggers (default 1.0) |

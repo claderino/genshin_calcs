@@ -65,7 +65,8 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> 
     if mult <= 0:
         return {"label": hit.label or hit.kit, "mult": mult, "total": 0.0, "detail": None}
 
-    scaling_stat = {"atk": stats["atk"], "hp": stats["hp"], "def": stats["def"]}[hit.scaling]
+    scaling_stat = {"atk": stats["atk"], "hp": stats["hp"], "def": stats["def"],
+                    "em": stats.get("em", 0.0)}[hit.scaling]
     dmg_bonus = _dmg_bonus(stats, hit.element, hit.dmg_type)
     def_m = D.def_multiplier(char.level, enemy.level,
                              enemy.def_shred + enemy_mods.get("enemy_def_shred", 0.0))
@@ -78,6 +79,7 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit) -> 
         reaction=hit.reaction, reaction_uptime=hit.reaction_uptime,
         trigger_element=hit.element, em=stats.get("em", 0.0),
         reaction_bonus=rb, char_level=char.level,
+        em_scaling=(hit.scaling == "em"),
     )
     return {"label": hit.label or hit.kit, "mult": mult, "element": hit.element,
             "reaction": hit.reaction, "total": detail["total"], "detail": detail}

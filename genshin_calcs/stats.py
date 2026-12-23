@@ -130,14 +130,12 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     # character's own buffs (scope self)
     self_effects.extend(b for b in char.buffs if b.scope == "self")
 
-    # team-wide buffs from other characters + resonance
+    # team-wide buffs from other characters (enemy-scope ones are collected
+    # globally in compute_all_stats, not per character)
     for other in team.characters:
         if other.name == char.name:
             continue
         for b in other.buffs:
-            if b.scope == "enemy":
-                enemy_mods[b.stat] = enemy_mods.get(b.stat, 0.0) + b.value * b.uptime
-                continue
             if b.scope == "team" and (b.target is None or b.target == char.name):
                 self_effects.append(b)
     for r in C.resonance_effects([c.element for c in team.characters]):
@@ -156,7 +154,7 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     for k, v in art_stats.items():
         add(s, k, v)
     for eff in art_effects + self_effects:
-        apply_effect(s, eff)
+        apply_effect(s, eff, enemy_mods)
 
     # ascension stat
     if char.ascension_stat:
@@ -184,14 +182,12 @@ def compute_all_stats(team: Team, set_db: dict) -> tuple[dict, dict]:
     """stats per character name + enemy modifiers merged ONCE from every
     character's enemy-scope buffs and from team resonance."""
     stats_map: dict[str, dict] = {}
-    for char in team.characters:
-        s, _ = compute_stats(team, char, set_db)
-        stats_map[char.name] = s
     enemy_mods: dict = {}
     for char in team.characters:
-        for b in char.buffs:
-            if b.scope == "enemy" or b.stat.startswith("enemy_"):
-                enemy_mods[b.stat] = enemy_mods.get(b.stat, 0.0) + b.value * b.uptime
+        s, em = compute_stats(team, char, set_db)
+        stats_map[char.name] = s
+        for k, v in em.items():
+            enemy_mods[k] = enemy_mods.get(k, 0.0) + v
     for r in C.resonance_effects([c.element for c in team.characters]):
         if r.scope == "enemy":
             enemy_mods[r.stat] = enemy_mods.get(r.stat, 0.0) + r.value * r.uptime

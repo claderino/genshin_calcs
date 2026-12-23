@@ -72,17 +72,29 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                def_m: float, res_m: float,
                reaction: str | None = None, reaction_uptime: float = 1.0,
                trigger_element: str = "physical", em: float = 0.0,
-               reaction_bonus: float = 0.0, char_level: int = 90) -> dict:
+               reaction_bonus: float = 0.0, char_level: int = 90,
+               em_scaling: bool = False) -> dict:
     """Expected damage of one hit, including its reaction if any.
+
+    em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
+    damage, e.g. "DMG equal to 85% of Elemental Mastery"). If such a hit is
+    "considered X reaction DMG" (transformative), it scales with the
+    reaction bonus but not with the EM bonus / DEF / crit, like reactions.
 
     Returns a dict with the breakdown: base, dmg_bonus, crit, def, res,
     reaction_mult, reaction_add, total.
     """
-    raw = scaling_stat * mult * (1.0 + dmg_bonus)
     crit = crit_expectation(cr, cd)
-    body = raw * crit * def_m * res_m
     reaction_mult = 1.0
     reaction_add = 0.0
+    if em_scaling and reaction in C.TRANSFORMATIVE_COEF:
+        # flat EM damage that is considered transformative reaction DMG
+        reaction_add = mult * em * (1.0 + reaction_bonus) * res_m * reaction_uptime
+        return {"raw": mult * em, "crit": 1.0, "def": 1.0, "res": res_m,
+                "reaction_mult": 1.0, "reaction_add": reaction_add,
+                "total": reaction_add}
+    raw = scaling_stat * mult * (1.0 + dmg_bonus)
+    body = raw * crit * def_m * res_m
     if reaction in C.AMPLIFYING:
         amp = amplifying_multiplier(reaction, trigger_element, em, reaction_bonus)
         u = reaction_uptime

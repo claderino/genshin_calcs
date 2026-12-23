@@ -1,76 +1,285 @@
-/* Calculator page UI wiring for genshin_calcs (uses globalThis.GC, GC_DATA, GC_EXAMPLES, jsYaml). */
+/* Calculator UI: guided form <-> YAML <-> results. Uses GC, GC_FORM, GC_DATA, GC_EXAMPLES, jsYaml. */
 (function () {
   "use strict";
+  const F = globalThis.GC_FORM;
+  const DB = () => globalThis.GC_DATA;
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
+  let state = F.defaultState();
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (x) => (x * 100).toFixed(1) + "%";
   const num = (x) => Math.round(x).toLocaleString("en-US");
+  const el = (id) => document.getElementById(id);
 
-  function renderHtml(out) {
-    const { team, statsMap, enemyMods, result } = out;
-    const enemy = team.settings.enemy;
-    let h = "";
-    h += `<div class="gc-teamdps">TEAM DPS: <strong>${num(result.team_dps)}</strong></div>`;
-    h += `<p class="gc-enemy">Enemy: level ${enemy.level}, res ${esc(JSON.stringify(enemy.res))}, ` +
-      `res shred ${pct((enemyMods.enemy_res_shred || 0) + enemy.res_shred)}, ` +
-      `def shred ${pct((enemyMods.enemy_def_shred || 0) + enemy.def_shred)}</p>`;
-    result.characters.forEach((c) => {
-      const s = statsMap[c.character];
-      h += `<details class="gc-char" open><summary><span class="gc-charname">${esc(c.character)}</span> ` +
-        `<span class="gc-badge">${esc(c.element)}</span> ` +
-        `<strong>${num(c.dps)}</strong> DPS <span class="gc-dim">(rotation ${c.rotation_time.toFixed(1)}s, dmg/rot ${num(c.rotation_damage)})</span></summary>`;
-      h += `<p class="gc-stats">${esc(c.character)} w/ ${esc(team.characters.find((t) => t.name === c.character).weapon.name)} — ` +
-        `ATK <strong>${num(s.atk)}</strong> (base ${num(s.base_atk)}) | HP ${num(s.hp)} | DEF ${num(s.def)} | ` +
-        `CR ${pct(s.cr)} | CD ${pct(s.cd)} | EM ${num(s.em || 0)} | ER ${pct(s.er || 0)}</p>`;
-      const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0).map(([k, v]) => `${esc(k)}=${pct(v)}`);
-      if (dmg.length) h += `<p class="gc-stats gc-dim">DMG bonuses: ${dmg.join(", ")}</p>`;
-      h += `<table class="gc-table"><thead><tr><th>action</th><th>time</th><th>damage</th><th>hits</th></tr></thead><tbody>`;
-      c.actions.forEach((a) => {
-        const hits = a.hits.map((x) => `${esc(x.label)} ${(x.mult * 100).toFixed(1)}%${x.reaction ? " [" + esc(x.reaction) + "]" : ""} → ${num(x.total)}`).join("<br>");
-        h += `<tr><td>${esc(a.name)}</td><td>${a.time.toFixed(2)}s</td><td>${num(a.damage)}</td><td>${hits}</td></tr>`;
-      });
-      h += "</tbody></table></details>";
-    });
-    return h;
+  // ---------- state helpers ----------
+  function setPath(path, value) {
+    const keys = path.split(".");
+    let o = state;
+    for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    const k = keys[keys.length - 1];
+    if (o[k] !== undefined && typeof o[k] === "number" && typeof value === "string" && value !== "") value = Number(value);
+    o[k] = value;
+  }
+  const getPath = (path) => path.split(".").reduce((o, k) => (o || {})[k], state);
+
+  // ---------- form rendering ----------
+  function datalist(id, values) {
+    return `<datalist id="${id}">${values.map((v) => `<option value="${esc(v)}">`).join("")}</datalist>`;
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const ta = document.getElementById("gc-yaml");
-    const sel = document.getElementById("gc-example");
-    const file = document.getElementById("gc-file");
-    const btn = document.getElementById("gc-calc");
-    const out = document.getElementById("gc-output");
-    const rawOut = document.getElementById("gc-raw");
+  function teamSettingsHtml() {
+    return `<div class="panel"><h2>Team</h2>
+      <div class="team-settings">
+        <label class="f">Team name<input data-path="name" value="${esc(state.name)}"></label>
+        <label class="f">Enemy level<input data-path="enemy.level" type="number" value="${state.enemy.level}"></label>
+        <label class="f">Enemy RES (all, %)<input data-path="enemy.res_all" type="number" step="1" value="${state.enemy.res_all * 100}"></label>
+      </div>
+      <div class="calc-actions">
+        <label class="f" style="min-width:200px">Example
+          <select id="gc-example"></select></label>
+        <label class="f" style="min-width:200px">Load .yaml file
+          <input type="file" id="gc-file" accept=".yaml,.yml,.txt" style="padding:3px"></label>
+        <button class="ghost small" id="gc-addchar">+ add character</button>
+      </div></div>`;
+  }
 
-    const names = Object.keys(globalThis.GC_EXAMPLES || {});
-    names.forEach((n) => {
-      const o = document.createElement("option");
-      o.value = o.textContent = n;
-      sel.appendChild(o);
+  function mainsHtml(c, i) {
+    return F.SLOTS.map((slot) => `
+      <label class="f">${slot}
+        <select data-path="characters.${i}.artifacts.mains.${slot}.stat">
+          ${F.SLOT_MAINS[slot].map((s) => `<option value="${s}" ${c.artifacts.mains[slot].stat === s ? "selected" : ""}>${s}${F.MAIN_STAT_VALUE[s] != null ? " (" + (F.MAIN_STAT_VALUE[s] < 1 ? pct(F.MAIN_STAT_VALUE[s]) : F.MAIN_STAT_VALUE[s]) + ")" : ""}</option>`).join("")}
+        </select></label>`).join("");
+  }
+
+  function liquidHtml(c, i) {
+    return F.LIQUID_STATS.map((s) => `
+      <label class="f">${s}<input data-path="characters.${i}.artifacts.liquid.${s}" type="number" min="0" step="1" value="${c.artifacts.liquid[s] || 0}"></label>`).join("");
+  }
+
+  function buffsHtml(c, i) {
+    const rows = c.buffs.map((b, j) => `
+      <div class="buff-row">
+        <label class="f">stat<input data-path="characters.${i}.buffs.${j}.stat" list="statopts" value="${esc(b.stat)}"></label>
+        <label class="f">value<input data-path="characters.${i}.buffs.${j}.value" type="number" step="any" value="${b.value}"></label>
+        <label class="f">scope<select data-path="characters.${i}.buffs.${j}.scope">${F.SCOPES.map((s) => `<option ${b.scope === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+        <label class="f">target<input data-path="characters.${i}.buffs.${j}.target" value="${esc(b.target)}" placeholder="(team)"></label>
+        <label class="f">uptime<input data-path="characters.${i}.buffs.${j}.uptime" type="number" step="0.05" min="0" max="1" value="${b.uptime}"></label>
+        <label class="f">note<input data-path="characters.${i}.buffs.${j}.note" value="${esc(b.note)}"></label>
+        <button class="danger small" data-act="del-buff" data-i="${i}" data-j="${j}">x</button>
+      </div>`).join("");
+    return rows + `<button class="ghost small" data-act="add-buff" data-i="${i}">+ buff</button>`;
+  }
+
+  function hitRowHtml(c, i, a, h, j) {
+    const labels = Object.keys(globalThis.GC.parseKitText(c.kit_text || ""));
+    return `<tr>
+      <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.kit" list="kitlabels-${i}" value="${esc(h.kit)}" placeholder="kit label" style="width:130px"></td>
+      <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.mult" type="number" step="any" min="0" value="${h.mult}" style="width:64px" title="repeat count"></td>
+      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.element">${F.ELEMENTS.map((e) => `<option ${h.element === e ? "selected" : ""}>${e}</option>`).join("")}</select></td>
+      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.scaling">${["atk", "hp", "def"].map((s) => `<option ${h.scaling === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.dmg_type">${["other", "na", "ca", "plunge", "skill", "burst"].map((s) => `<option ${h.dmg_type === s ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td><select data-path="characters.${i}.rotation.actions.${a}.hits.${j}.reaction">${F.REACTIONS.map((r) => `<option value="${r}" ${h.reaction === r ? "selected" : ""}>${r || "-"}</option>`).join("")}</select></td>
+      <td><input data-path="characters.${i}.rotation.actions.${a}.hits.${j}.reaction_uptime" type="number" step="0.05" min="0" max="1" value="${h.reaction_uptime}" style="width:60px" title="reaction uptime"></td>
+      <td><button class="danger small" data-act="del-hit" data-i="${i}" data-a="${a}" data-j="${j}">x</button></td>
+    </tr>`;
+  }
+
+  function actionHtml(c, i, a, ai) {
+    const labels = Object.keys(globalThis.GC.parseKitText(c.kit_text || ""));
+    const hits = a.hits.map((h, j) => hitRowHtml(c, i, a, h, j)).join("");
+    return `<div class="action-block">
+      <div class="row">
+        <label class="f">action<input data-path="characters.${i}.rotation.actions.${ai}.name" value="${esc(a.name)}"></label>
+        <label class="f">time (s)<input data-path="characters.${i}.rotation.actions.${ai}.time" type="number" step="0.1" min="0" value="${a.time}" style="max-width:90px"></label>
+        <button class="ghost small" data-act="add-hit" data-i="${i}" data-a="${ai}">+ hit</button>
+        <button class="danger small" data-act="del-action" data-i="${i}" data-a="${ai}">remove action</button>
+      </div>
+      <datalist id="kitlabels-${i}">${labels.map((l) => `<option value="${esc(l)}">`).join("")}</datalist>
+      <table class="hits"><thead><tr><th>kit label</th><th>x</th><th>element</th><th>scales</th><th>type</th><th>reaction</th><th>uptime</th><th></th></tr></thead>
+      <tbody>${hits}</tbody></table>
+    </div>`;
+  }
+
+  function charCardHtml(c, i) {
+    const db = DB();
+    const ce = db.characters[String(c.name).toLowerCase()];
+    const elem = c.element || (ce && ce.element) || "physical";
+    const color = F.ELEMENT_COLORS[elem] || "#5b8def";
+    const custom = ce ? "" : `
+      <div class="row">
+        <label class="f">element<select data-path="characters.${i}.element">${F.ELEMENTS.map((e) => `<option ${c.element === e ? "selected" : ""}>${e}</option>`).join("")}</select></label>
+        <label class="f">base ATK<input data-path="characters.${i}.base_atk" type="number" value="${c.base_atk}"></label>
+        <label class="f">base HP<input data-path="characters.${i}.base_hp" type="number" value="${c.base_hp}"></label>
+        <label class="f">base DEF<input data-path="characters.${i}.base_def" type="number" value="${c.base_def}"></label>
+        <label class="f">asc stat<input data-path="characters.${i}.ascension_stat" value="${esc(c.ascension_stat)}" placeholder="e.g. hp%"></label>
+        <label class="f">asc value<input data-path="characters.${i}.ascension_value" type="number" step="any" value="${c.ascension_value}"></label>
+      </div>`;
+    const labels = Object.keys(globalThis.GC.parseKitText(c.kit_text || ""));
+    return `
+    <div class="char-card" style="--elem:${color}">
+      <div class="char-head">
+        <span class="dot"></span>
+        <input class="name" data-path="characters.${i}.name" list="charlist" value="${esc(c.name)}" placeholder="character name">
+        ${ce ? `<span class="meta">${esc(elem)}${ce.base_atk ? " · base ATK " + ce.base_atk : ""}</span>` : ""}
+        <span class="spacer"></span>
+        <button class="danger small" data-act="del-char" data-i="${i}">remove</button>
+      </div>
+      <div class="char-body">
+        ${custom}
+        <fieldset class="full"><legend>Weapon</legend>
+          <div class="row">
+            <label class="f">weapon<input data-path="characters.${i}.weapon.name" list="weaponlist" value="${esc(c.weapon.name)}" placeholder="weapon name"></label>
+            <label class="f" style="max-width:90px">refine<input data-path="characters.${i}.weapon.refine" type="number" min="1" max="5" value="${c.weapon.refine}"></label>
+          </div>
+        </fieldset>
+        <fieldset class="full"><legend>Artifacts</legend>
+          <div class="row">
+            <label class="f">set (all 5 pieces)<input data-path="characters.${i}.artifacts.set" list="setlist" value="${esc(c.artifacts.set)}" placeholder="set name"></label>
+            <label class="f" style="flex-direction:row;align-items:center;gap:6px"><input data-path="characters.${i}.artifacts.kqm_standard" type="checkbox" ${c.artifacts.kqm_standard ? "checked" : ""} style="width:auto"> KQM-standard substats</label>
+          </div>
+          <div class="mains-grid" style="margin-top:8px">${mainsHtml(c, i)}</div>
+          <details style="margin-top:8px"><summary style="font-size:12px;color:var(--text-dim)">liquid roll allocation (20 rolls total)</summary>
+            <div class="liquid-grid" style="margin-top:6px">${liquidHtml(c, i)}</div>
+          </details>
+        </fieldset>
+        <fieldset class="full"><legend>Kit text (paste talent descriptions)</legend>
+          <textarea data-path="characters.${i}.kit_text" rows="4" placeholder="1-Hit DMG 53.1%&#10;Charged Attack DMG 135.6%">${esc(c.kit_text)}</textarea>
+          <div class="kit-preview" id="kitpreview-${i}">${labels.length ? "parsed: " + labels.map((l) => `<code>${esc(l)}</code>`).join(" ") : "no multipliers parsed yet"}</div>
+        </fieldset>
+        <fieldset class="full"><legend>Buffs this character provides</legend>${buffsHtml(c, i)}</fieldset>
+        <fieldset class="full"><legend>Rotation</legend>
+          <div class="row"><label class="f" style="max-width:140px">rotation time (s)<input data-path="characters.${i}.rotation.time" type="number" step="0.5" min="0" value="${c.rotation.time}"></label>
+          <button class="ghost small" data-act="add-action" data-i="${i}">+ action</button></div>
+          ${c.rotation.actions.map((a, ai) => actionHtml(c, i, a, ai)).join("")}
+        </fieldset>
+      </div>
+    </div>`;
+  }
+
+  function render() {
+    const db = DB();
+    el("gc-team").innerHTML = teamSettingsHtml();
+    el("gc-chars").innerHTML = state.characters.map((c, i) => charCardHtml(c, i)).join("");
+    el("gc-datalists").innerHTML =
+      datalist("charlist", Object.keys(db.characters).map((k) => db.characters[k] && k)) +
+      datalist("weaponlist", Object.keys(db.weapons)) +
+      datalist("setlist", Object.keys(db.sets)) +
+      datalist("statopts", F.STAT_OPTIONS);
+    // example select
+    const sel = el("gc-example");
+    if (!sel.options.length) {
+      Object.keys(globalThis.GC_EXAMPLES || {}).forEach((n) => {
+        const o = document.createElement("option"); o.value = o.textContent = n; sel.appendChild(o);
+      });
+    }
+    syncYaml();
+  }
+
+  function syncYaml() {
+    el("gc-yaml").value = globalThis.jsYaml.dump(F.formStateToYaml(state, DB()));
+  }
+
+  // ---------- results rendering ----------
+  function renderResults(out) {
+    const { team, statsMap, enemyMods, result } = out;
+    const enemy = team.settings.enemy;
+    let h = `<div class="hero-dps"><div class="label">Team DPS</div><div class="value">${num(result.team_dps)}</div>
+      <div class="sub">enemy Lv${enemy.level}, RES ${pct(enemy.res.all ?? 0.1)}${(enemyMods.enemy_res_shred || 0) ? ", shred " + pct(enemyMods.enemy_res_shred) : ""}${(enemyMods.enemy_def_shred || 0) ? ", DEF shred " + pct(enemyMods.enemy_def_shred) : ""}</div></div>`;
+    result.characters.forEach((c) => {
+      const s = statsMap[c.character];
+      const charDef = team.characters.find((t) => t.name === c.character);
+      const color = F.ELEMENT_COLORS[c.element] || "#5b8def";
+      const chips = [
+        `ATK <b>${num(s.atk)}</b>`, `HP <b>${num(s.hp)}</b>`, `DEF <b>${num(s.def)}</b>`,
+        `CR <b>${pct(s.cr)}</b>`, `CD <b>${pct(s.cd)}</b>`, `EM <b>${num(s.em || 0)}</b>`, `ER <b>${pct(s.er || 0)}</b>`,
+      ].map((x) => `<span class="chip">${x}</span>`).join("");
+      const dmgChips = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0)
+        .map(([k, v]) => `<span class="chip dmg">${esc(k)} ${pct(v)}</span>`).join("");
+      const rows = c.actions.map((a) => {
+        const hits = a.hits.map((x) => `<div class="hit-line"><b>${esc(x.label)}</b> ${(x.mult * 100).toFixed(1)}%${x.reaction ? ` <span class="react">[${esc(x.reaction)}]</span>` : ""} → <b>${num(x.total)}</b></div>`).join("");
+        return `<tr><td>${esc(a.name)}</td><td>${a.time.toFixed(2)}s</td><td><b>${num(a.damage)}</b></td><td>${hits}</td></tr>`;
+      }).join("");
+      h += `<details class="result-char" style="--elem:${color}" open>
+        <summary><span class="dot"></span><span class="cname">${esc(c.character)}</span>
+          <span class="meta">${esc(c.element)} · ${esc(charDef ? charDef.weapon.name : "")} · rotation ${c.rotation_time.toFixed(1)}s · dmg/rot ${num(c.rotation_damage)}</span>
+          <span class="dps">${num(c.dps)} DPS</span></summary>
+        <div class="result-body"><div class="chips">${chips}</div>${dmgChips ? `<div class="chips">${dmgChips}</div>` : ""}
+        <table class="rot"><thead><tr><th>action</th><th>time</th><th>damage</th><th>hits</th></tr></thead><tbody>${rows}</tbody></table></div>
+      </details>`;
     });
-    const loadExample = () => { ta.value = (globalThis.GC_EXAMPLES[sel.value] || {}).yaml || ""; };
-    if (names.length) { sel.value = names.includes("hutao_vape") ? "hutao_vape" : names[0]; loadExample(); }
-    sel.addEventListener("change", loadExample);
-    file.addEventListener("change", () => {
-      const f = file.files[0];
-      if (!f) return;
+    el("gc-output").innerHTML = h;
+    el("gc-raw").textContent = out.text;
+  }
+
+  // ---------- events ----------
+  document.addEventListener("input", (e) => {
+    const p = e.target.dataset && e.target.dataset.path;
+    if (!p) return;
+    let v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    if (e.target.type === "number" && v !== "") v = Number(v);
+    setPath(p, v);
+    if (p.endsWith("kit_text")) {
+      const i = Number(p.split(".")[1]);
+      const labels = Object.keys(globalThis.GC.parseKitText(state.characters[i].kit_text || ""));
+      const pv = el("kitpreview-" + i);
+      if (pv) pv.innerHTML = labels.length ? "parsed: " + labels.map((l) => `<code>${esc(l)}</code>`).join(" ") : "no multipliers parsed yet";
+    }
+    if (p === "enemy.res_all") setPath("enemy.res_all", Number(e.target.value) / 100);
+  });
+
+  document.addEventListener("click", (e) => {
+    const act = e.target.dataset && e.target.dataset.act;
+    if (!act) return;
+    const i = Number(e.target.dataset.i), j = Number(e.target.dataset.j), a = Number(e.target.dataset.a);
+    if (act === "add-char") { state.characters.push(F.defaultCharForm("")); render(); }
+    if (act === "del-char") { state.characters.splice(i, 1); render(); }
+    if (act === "add-buff") { state.characters[i].buffs.push({ stat: "", value: 0, scope: "self", target: "", uptime: 1, note: "" }); render(); }
+    if (act === "del-buff") { state.characters[i].buffs.splice(j, 1); render(); }
+    if (act === "add-action") { state.characters[i].rotation.actions.push({ name: "action", time: 1, hits: [] }); render(); }
+    if (act === "del-action") { state.characters[i].rotation.actions.splice(a, 1); render(); }
+    if (act === "add-hit") { state.characters[i].rotation.actions[a].hits.push({ kit: "", label: "", mult: 1, element: "physical", scaling: "atk", dmg_type: "other", reaction: "", reaction_uptime: 1 }); render(); }
+    if (act === "del-hit") { state.characters[i].rotation.actions[a].hits.splice(j, 1); render(); }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const names = Object.keys(globalThis.GC_EXAMPLES || {});
+    if (names.includes("hutao_vape")) {
+      state = F.yamlToFormState(globalThis.GC_EXAMPLES.hutao_vape.obj, DB());
+    }
+    render();
+
+    el("gc-example").addEventListener("change", (e) => {
+      const ex = globalThis.GC_EXAMPLES[e.target.value];
+      if (ex) { state = F.yamlToFormState(ex.obj, DB()); render(); }
+    });
+    el("gc-file").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { ta.value = String(r.result); };
+      r.onload = () => { el("gc-yaml").value = String(r.result); loadYamlIntoForm(); };
       r.readAsText(f);
     });
-
-    btn.addEventListener("click", () => {
-      out.innerHTML = ""; rawOut.textContent = "";
+    el("gc-load-yaml").addEventListener("click", loadYamlIntoForm);
+    el("gc-sync-yaml").addEventListener("click", syncYaml);
+    el("gc-calc").addEventListener("click", () => {
+      el("gc-output").innerHTML = ""; el("gc-raw").textContent = "";
       try {
-        const raw = globalThis.jsYaml.load(ta.value);
-        const res = globalThis.GC.run(raw);
-        out.innerHTML = renderHtml(res);
-        rawOut.textContent = res.text;
-      } catch (e) {
-        out.innerHTML = `<p class="gc-error">Error: ${esc(e.message || String(e))}</p>`;
+        const yaml = F.formStateToYaml(state, DB());
+        el("gc-yaml").value = globalThis.jsYaml.dump(yaml);
+        const out = globalThis.GC.run(yaml);
+        renderResults(out);
+      } catch (err) {
+        el("gc-output").innerHTML = `<p class="gc-error">Error: ${esc(err.message || String(err))}</p>`;
       }
     });
   });
+
+  function loadYamlIntoForm() {
+    try {
+      const obj = globalThis.jsYaml.load(el("gc-yaml").value);
+      state = F.yamlToFormState(obj, DB());
+      render();
+    } catch (err) {
+      el("gc-output").innerHTML = `<p class="gc-error">YAML error: ${esc(err.message || String(err))}</p>`;
+    }
+  }
 })();

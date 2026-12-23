@@ -147,12 +147,12 @@ def parse_effect_text(text: str) -> list[dict]:
         raw = float(m.group(1) or m.group(2))
         out.append({"stat": "all_dmg%", "value": raw / 100.0, "note": "text: DMG bonus"})
 
-    # --- reaction & typed DMG: "increases Overloaded and Burning DMG by 50%" ---
+    # --- reaction & typed DMG: "increases Overloaded, Burning and Burgeon DMG by 40%" ---
     for m in re.finditer(
-        r"increas\w*\s+((?:[a-z\-]+(?:\s+and\s+|,\s*|\s*/\s*))*[a-z\-]+?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%",
+        r"increas\w*\s+([A-Za-z][^.]*?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%",
         t, re.I,
     ):
-        names = re.split(r"\s+and\s+|,\s*|\s*/\s*", m.group(1).lower())
+        names = re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+|\s*/\s*", m.group(1).lower())
         val = float(m.group(2)) / 100.0
         for n in names:
             n = _norm(n)

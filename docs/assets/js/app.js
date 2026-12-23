@@ -160,7 +160,7 @@
     const db = DB();
     el("gc-team").innerHTML = teamSettingsHtml();
     el("gc-chars").innerHTML = state.characters.map((c, i) => charCardHtml(c, i)).join("");
-    const named = (obj) => Object.entries(obj).map(([k, v]) => ({ key: k, label: (v && v.name) || k }));
+    const named = (obj) => Object.entries(obj).map(([k, v]) => ({ key: k, label: ((v && v.name) || k) + (v && v.beta ? " (beta)" : "") }));
     el("gc-datalists").innerHTML =
       `<datalist id="charlist">${named(db.characters).map((c) => `<option value="${esc(c.key)}">${esc(c.label)}</option>`).join("")}</datalist>` +
       `<datalist id="weaponlist">${named(db.weapons).map((w) => `<option value="${esc(w.key)}">${esc(w.label)}</option>`).join("")}</datalist>` +

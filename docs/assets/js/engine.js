@@ -121,9 +121,9 @@
     const re6 = /(?:\+(\d+(?:\.\d+)?)\s*%\s*dmg(?:\s+bonus)?\b|dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?))\s*%/gi;
     while ((m = re6.exec(t))) out.push({ stat: "all_dmg%", value: parseFloat(m[1] || m[2]) / 100, note: "text: DMG bonus" });
 
-    const re7 = /increas\w*\s+((?:[a-z\-]+(?:\s+and\s+|,\s*|\s*\/\s*))*[a-z\-]+?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    const re7 = /increas\w*\s+([A-Za-z][^.]*?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
     while ((m = re7.exec(t))) {
-      const names = m[1].toLowerCase().split(/\s+and\s+|,\s*|\s*\/\s*/);
+      const names = m[1].toLowerCase().split(/\s*,\s*(?:and\s+)?|\s+and\s+|\s*\/\s*/);
       const val = parseFloat(m[2]) / 100;
       names.forEach((n) => {
         n = norm(n);

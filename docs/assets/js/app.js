@@ -40,6 +40,8 @@
         <label class="f">Team name<input data-path="name" value="${esc(state.name)}"></label>
         <label class="f">Enemy level<input data-path="enemy.level" type="number" value="${state.enemy.level}"></label>
         <label class="f">Enemy RES (all, %)<input data-path="enemy.res_all" type="number" step="1" value="${state.enemy.res_all * 100}"></label>
+        <label class="f">RES shred (%)<input data-path="enemy.res_shred" type="number" step="1" value="${(state.enemy.res_shred || 0) * 100}"></label>
+        <label class="f">DEF shred (%)<input data-path="enemy.def_shred" type="number" step="1" value="${(state.enemy.def_shred || 0) * 100}"></label>
       </div>
       <div class="calc-actions">
         <label class="f" style="min-width:200px">Example
@@ -348,7 +350,10 @@
     const p = e.target.dataset && e.target.dataset.path;
     if (!p) return;
     let v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-    if (e.target.type === "number" && v !== "") v = Number(v);
+    if (e.target.type === "number") {
+      v = v === "" ? 0 : Number(v);
+      if (!Number.isFinite(v)) v = 0;  // NaN guard
+    }
     setPath(p, v);
     if (p.endsWith("kit_text")) {
       const i = Number(p.split(".")[1]);
@@ -356,7 +361,9 @@
       const pv = el("kitpreview-" + i);
       if (pv) pv.innerHTML = labels.length ? "parsed: " + labels.map((l) => `<code>${esc(l)}</code>`).join(" ") : "no multipliers parsed yet";
     }
-    if (p === "enemy.res_all") setPath("enemy.res_all", Number(e.target.value) / 100);
+    if (p === "enemy.res_all") setPath("enemy.res_all", (Number(e.target.value) || 0) / 100);
+    if (p === "enemy.res_shred") setPath("enemy.res_shred", (Number(e.target.value) || 0) / 100);
+    if (p === "enemy.def_shred") setPath("enemy.def_shred", (Number(e.target.value) || 0) / 100);
   });
 
   // when a character name is picked from the db, autofill element/base stats/kit

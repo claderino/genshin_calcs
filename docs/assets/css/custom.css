@@ -306,3 +306,19 @@ details summary:hover { color: var(--text); }
 .rep-tstep .d { width: 44px; text-align: right; }
 .rep-tstep .g { width: 70px; text-align: right; color: #e8ecf4; font-weight: 600; }
 .teamrot-box summary { cursor: pointer; color: var(--text-dim); font-size: 13px; margin-top: 10px; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .wrap { padding: 0 10px; }
+  .page-content { padding: 20px 10px 44px; }
+  .page-content h1 { font-size: 23px; }
+  #gc-chars { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+  .hero-dps { padding: 16px 12px; }
+  .hero-dps .value { font-size: 32px; }
+  .char-head { gap: 6px; }
+  .char-head input.name { min-width: 60px; }
+  .mains-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .buff-row { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .team-settings label.f { max-width: none; }
+  .calc-actions button { flex: 1; }
+}

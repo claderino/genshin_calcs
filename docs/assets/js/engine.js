@@ -705,10 +705,14 @@
       const we = cd.weapon && db.weapons[String(cd.weapon.name || "").toLowerCase()];
       if (we && cd.weapon) {
         cd.weapon = { ...cd.weapon };
+        const r = Math.min(5, Math.max(1, Number(cd.weapon.refine || 1)));
+        const REFINE_MULT = [1, 1.25, 1.5, 1.75, 2];
         cd.weapon.base_atk = cd.weapon.base_atk ?? we.base_atk;
-        cd.weapon.substat = cd.weapon.substat ?? we.substat;
+        if (we.substat && we.substat.value != null && cd.weapon.substat == null)
+          cd.weapon.substat = { ...we.substat, value: we.substat.value * REFINE_MULT[r - 1] };
         if (!cd.weapon.effects && we.effects) cd.weapon.effects = we.effects;
-        cd.weapon.text = cd.weapon.text ?? we.text ?? "";
+        const rt = we.refine_text || {};
+        cd.weapon.text = cd.weapon.text ?? rt[String(r)] ?? we.text ?? "";
       }
       const char = characterFromDict(cd, settings.character_level, settings.default_talents);
       if (!(cd.weapon && cd.weapon.level)) char.weapon.level = settings.weapon_level;

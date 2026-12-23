@@ -250,6 +250,9 @@ def main():
             sub_val = p.get("init_value", 0) * float(curve.get("90", 1.0))
         ref = (detail.get("refinement") or {}).get("1") or {}
         text = clean(subst(ref.get("desc", ""), ref.get("param_list", [])))
+        refine_text = {}
+        for rk, rv in (detail.get("refinement") or {}).items():
+            refine_text[str(rk)] = clean(subst(rv.get("desc", ""), rv.get("param_list", [])))
         weap[name.lower()] = {
             "name": name,
             "rarity": meta.get("rank", detail.get("rarity", 0)),
@@ -257,6 +260,7 @@ def main():
             "base_atk": meta.get("atk", 0),
             "substat": {"stat": sub_stat, "value": round(sub_val, 4)} if sub_stat else {},
             "text": text,
+            "refine_text": refine_text,
             "icon": detail.get("icon", ""),
             "beta": wid not in live_weapon_index,
         }

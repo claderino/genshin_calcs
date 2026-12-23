@@ -51,15 +51,25 @@ def _resolve_character(d: dict, char_db: dict) -> dict:
     return d
 
 
+# weapon substat refine scaling (R1..R5): x1, x1.25, x1.5, x1.75, x2
+REFINE_MULT = {1: 1.0, 2: 1.25, 3: 1.5, 4: 1.75, 5: 2.0}
+
+
 def _resolve_weapon(d: dict, weapon_db: dict) -> dict:
     d = dict(d or {})
     entry = weapon_db.get(str(d.get("name", "")).lower())
     if entry:
         d.setdefault("base_atk", entry.get("base_atk", 0.0))
-        d.setdefault("substat", entry.get("substat", {}))
+        refine = int(d.get("refine") or 1)
+        sub = dict(entry.get("substat") or {})
+        if sub.get("value"):
+            sub["value"] = round(float(sub["value"]) * REFINE_MULT.get(refine, 1.0), 4)
+        if "substat" not in d:
+            d["substat"] = sub
         if not d.get("effects") and entry.get("effects"):
             d["effects"] = entry["effects"]
-        d.setdefault("text", entry.get("text", ""))
+        rt = entry.get("refine_text") or {}
+        d.setdefault("text", rt.get(str(refine)) or entry.get("text", ""))
     return d
 
 

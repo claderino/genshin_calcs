@@ -160,6 +160,8 @@
       (ce.constellations || []).forEach((con, ci) => {
         if (ci < Number(c.constellation || 0)) (con.effects && con.effects.length ? con.effects : GC.parseEffectText(con.desc || "")).forEach((e) => fx.push({ ...e, src: "C" + (ci + 1) }));
       });
+      (ce.special_states || []).forEach((st) => fx.push({ src: (st.source || "?").toUpperCase(), stat: "STATE: " + st.name, value: st.duration != null ? st.duration + "s" : "", note: st.description || "", scope: "" }));
+      (ce.extra_effects || []).forEach((ex) => fx.push({ src: String(ex.source || "?").toUpperCase(), stat: ex.stat, value: ex.value, note: (ex.condition || "") + (ex.duration ? " (" + ex.duration + "s)" : ""), scope: ex.scope }));
       if (fx.length) auto = `<div class="auto-fx" style="margin-bottom:6px;font-size:12px;color:var(--text-dim)">auto from kit: ${fx.map((e) => `<code title="${esc(e.note || "")}" style="margin-right:4px">${esc(e.src)} ${esc(e.stat)} ${typeof e.value === "number" ? (Math.abs(e.value) < 1 && String(e.stat).includes("%") ? (e.value * 100).toFixed(2) + "%" : e.value) : esc(e.value)}${e.scope && e.scope !== "self" ? " (" + e.scope + ")" : ""}</code>`).join("")}</div>`;
     }
     const rows = c.buffs.map((b, j) => `

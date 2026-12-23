@@ -47,6 +47,8 @@ def _resolve_character(d: dict, char_db: dict) -> dict:
         d.setdefault("kit_text", entry.get("kit_text", ""))
         d.setdefault("kit_levels", entry.get("kit_levels", {}))
         d.setdefault("skill_descs", entry.get("skill_descs", {}))
+        d.setdefault("special_states", entry.get("special_states", []))
+        d.setdefault("extra_effects", entry.get("extra_effects", []))
         d.setdefault("constellations", entry.get("constellations", []))
         # parse passive/constellation descriptions into structured effects when missing
         from . import kitparser as _kp
@@ -123,6 +125,20 @@ def load_team(path: str) -> Team:
                 inf.setdefault(k, v)
         inf.update(raw_inf)
         char.kit_infusions = inf
+        # structured mechanics from the character DB: unconditional extra_effects become buffs
+        for ex in (cd.get("extra_effects") or []):
+            try:
+                val = float(ex.get("value"))
+            except (TypeError, ValueError):
+                continue
+            if ex.get("condition"):
+                continue  # conditional - needs rotation state, handled by engine notes
+            char.buffs.append(Effect(
+                str(ex.get("stat", "")), val,
+                scope=str(ex.get("scope", "self")),
+                duration=float(ex.get("duration") or 0.0) or None,
+                note=f"{ex.get('source', '?')} (db mechanics)",
+            ))
         # parse pasted weapon passive text if no structured effects given
         if char.weapon.text and not char.weapon.effects:
             char.weapon.effects = [

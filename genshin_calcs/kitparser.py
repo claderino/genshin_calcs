@@ -20,13 +20,27 @@ import re
 
 
 
-# "1-Hit DMG 53.1%", "Skill DMG: 192.3%", "Blood Blossom DMG 135.6% x1"
+# "1-Hit DMG 53.1%", "Skill DMG: 192.3%", "Blood Blossom DMG 135.6% x1", "Q Skill DMG: Melee 835.20%"
 
 _KIT_LINE = re.compile(
 
-    r"^\s*(?P<label>[A-Za-z0-9][A-Za-z0-9 \-'()/]*?)\s*[:\-]?\s*"
+    r"^\s*(?P<label>[A-Za-z0-9][A-Za-z0-9 \-'()/,:]*?)\s*[:\-]?\s*"
 
-    r"(?P<mult>\d+(?:\.\d+)?)\s*%\s*(?:[x×]\s*(?P<count>\d+))?\s*$"
+    r"(?P<mult>\d+(?:\.\d+)?)\s*%\s*(?:[x×*]\s*(?P<count>\d+))?\s*$"
+
+)
+
+
+
+# percentage lines that are buffs / shields / costs, not talent damage multipliers
+
+_KIT_EXCLUDE = re.compile(
+
+    r"dmg\s+absorption|dmg\s+bonus|dmg\s+increase|damage\s+reduction|stamina\s+drain|"
+
+    r"conversion\s+ratio|healing|energy|\bcd\b",
+
+    re.I,
 
 )
 
@@ -124,7 +138,11 @@ def parse_kit_text(text: str) -> dict:
 
             continue
 
-        label = m.group("label").strip(" :-")
+        label = m.group("label").strip(" :-,")
+
+        if _KIT_EXCLUDE.search(label):
+
+            continue
 
         low = label.lower()
 
@@ -148,9 +166,28 @@ def parse_kit_text(text: str) -> dict:
 
 _INF_ELEM = r"(pyro|hydro|anemo|electro|cryo|geo|dendro)"
 
-_INFUSION_RE = re.compile(
-    r"(?:convert\w*\s+(?:attack\s+)?(?:dmg|damage)?[^.\n]{0,50}?to|infus\w*(?:\s+with)?|dealt as|transformed into)\s*" + _INF_ELEM + r"\b",
-    re.I)
+_INF_TRIGGER = (r"(?:convert\w*|infus\w*|imbu\w*|transform\w*|dealt|deal\w*|"
+
+                r"become\w*|replac\w+|gain\w+|acquir\w*)")
+
+# <trigger> ... [Nightsoul-aligned] [AoE] <elem> DMG/infused, or "with/as/into/to ... <elem>";
+
+# also matches element-before-word phrasings like "gains a Hydro infusion"
+
+_INFUSION_RE = re.compile(
+
+    r"(?:"
+
+    + _INF_TRIGGER + r"[^.\n]{0,60}?(?:nightsoul-aligned\s+)?(?:aoe\s+)?"
+
+    + r"(?P<elem1>" + _INF_ELEM + r")(?:\s*(?:dmg|damage)(?!\s*bonus)|\s*infus\w*)"
+
+    + r"|(?:with|as|into|to)\s+(?:nightsoul-aligned\s+)?(?:aoe\s+)?(?P<elem2>" + _INF_ELEM + r")\b"
+
+    + r")",
+
+    re.I)
+
 _DUR_RE = re.compile(r"(?:for|lasts?)\s*(\d+(?:\.\d+)?)\s*s\b", re.I)
 
 def parse_infusions(text: str, default_key: str = "self") -> dict:
@@ -197,7 +234,7 @@ def parse_infusions(text: str, default_key: str = "self") -> dict:
 
             continue
 
-        elem = mi.group(1).lower()
+        elem = (mi.group("elem1") or mi.group("elem2") or "").lower()
 
         if elem == "physical":
 
@@ -207,15 +244,29 @@ def parse_infusions(text: str, default_key: str = "self") -> dict:
 
         types = []
 
-        if "plunge" in low: types.append("plunge")
+        if "plunge" in low or "plunging" in low: types.append("plunge")
 
-        if "charged" in low: types.append("ca")
+        if "charged" in low or re.search(r"\bca\b", low): types.append("ca")
 
-        if "normal" in low: types.append("na")
+        if "normal" in low or re.search(r"\bna\b", low): types.append("na")
 
         if not types:
 
-            types = ["na", "ca"] if "attack" in low else []
+            if "attack" in low:
+
+                types = ["na", "ca"]
+
+            elif "imbu" in low:
+
+                types = ["na", "ca", "plunge"]
+
+            elif "infus" in low:
+
+                types = ["na", "ca"]
+
+            elif re.search(r"replac\w*|become\w*|convert\w*|transform\w*|gain\w*|acquir\w*", low):
+
+                types = ["na", "ca"]  # stance-like replacement ("replaced by X, dealing AoE Cryo DMG")
 
         if not types:
 
@@ -223,9 +274,15 @@ def parse_infusions(text: str, default_key: str = "self") -> dict:
 
         md = _DUR_RE.search(line)
 
-        dur = float(md.group(1)) if md else None
+        dur = float(md.group(1)) if md else None  # param-table durations are not in the text -> stays None
 
-        out[cur] = {"element": elem, "duration": dur, "types": types}
+        entry = {"element": elem, "duration": dur, "types": types}
+
+        if "cannot be overridden" in low:
+
+            entry["cannot_be_overridden"] = True
+
+        out[cur] = entry
 
     return out
 
@@ -457,6 +514,22 @@ def parse_effect_text(text: str) -> list[dict]:
 
         add_stat(m.group(1), float(m.group(2)), True, "text: stat buff (future tense)", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
 
+
+
+    # percent-before-stat order: "40% increased CRIT Rate"
+
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s+increas\w*\s+(" + _STAT_WORDS_RE + r")\b", t, re.I):
+
+        add_stat(m.group(2), float(m.group(1)), True, "text: stat buff (percent-first)", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
+
+
+
+    # "gains 40% ATK for 8s"
+
+    for m in re.finditer(r"\bgains?\s+(?:an?\s+)?(\d+(?:\.\d+)?)\s*%\s*(" + _STAT_WORDS_RE + r")\b", t, re.I):
+
+        add_stat(m.group(2), float(m.group(1)), True, "text: stat buff (gains)", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
+
     # enemy DEF shred / DEF ignore
 
     for m in re.finditer(r"decreas\w*[^.]*?def(?:ense)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
@@ -467,11 +540,35 @@ def parse_effect_text(text: str) -> list[dict]:
 
         out.append({"stat": "enemy_def_shred", "value": float(m.group(1)) / 100.0, "scope": "enemy", "note": "text: DEF ignore"})
 
+
+
+    # passive voice: "DEF is decreased by 30%", "have their DEF decreased by 30%"
+
+    _def_fwd_spans = [(m.start(), m.end()) for m in re.finditer(
+
+        r"decreas\w*[^.]*?def(?:ense)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I)]
+
+    for m in re.finditer(r"\bdef(?:ense)?\b[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+
+        if any(a <= m.start() < b for a, b in _def_fwd_spans):
+
+            continue
+
+        out.append({"stat": "enemy_def_shred", "value": float(m.group(1)) / 100.0, "scope": "enemy", "note": "text: DEF shred"})
+
     # paired-element RES shred: "Pyro and Electro RES decreased by X%" -> both elements
 
-    for m in re.finditer(r"decreas\w*[^.]*?((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s*(?:,|and|/)\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\s+res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+    _RES_ELEM = r"(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)"
 
-        for el in re.findall(r"(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)", m.group(1), re.I):
+    _PAIRED_RES = r"((?:" + _RES_ELEM + r"\s*(?:,|and|/)\s*)+" + _RES_ELEM + r")"
+
+    _paired_fwd_spans = []
+
+    for m in re.finditer(r"decreas\w*[^.]*?" + _PAIRED_RES + r"\s+\bres[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+
+        _paired_fwd_spans.append((m.start(), m.end()))
+
+        for el in re.findall(_RES_ELEM, m.group(1), re.I):
 
             out.append({"stat": f"enemy_res_shred:{el.lower()}", "value": float(m.group(2)) / 100.0, "scope": "enemy", "note": "text: RES shred (paired)"})
 
@@ -601,13 +698,11 @@ def parse_effect_text(text: str) -> list[dict]:
 
     # --- enemy RES shred: "Decreases opponent's Pyro RES by 40%" / "...Elemental RES ... by 40%" ---
 
-    for m in re.finditer(
+    # (\b before RES so the word "requires" is not misread as RES)
 
-        r"decreas\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%",
+    _shred_fwd = r"decreas\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?\bres[^.]*?by\s+(\d+(?:\.\d+)?)\s*%"
 
-        t, re.I,
-
-    ):
+    for m in re.finditer(_shred_fwd, t, re.I):
 
         elem = (m.group(1) or "").lower()
 
@@ -617,21 +712,41 @@ def parse_effect_text(text: str) -> list[dict]:
 
                     "scope": "enemy", "note": "text: RES shred"})
 
+
+
+    # reversed paired: "Pyro and Electro RES will be decreased by 40%" -> both elements
+
+    _shred_spans = [(m.start(), m.end()) for m in re.finditer(_shred_fwd, t, re.I)] + _paired_fwd_spans
+
+    _rev_paired_spans = []
+
+    for m in re.finditer(_PAIRED_RES + r"\s+\bres\b[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+
+        if any(a <= m.start() < b for a, b in _shred_spans):
+
+            continue
+
+        _rev_paired_spans.append((m.start(), m.end()))
+
+        for el in re.findall(_RES_ELEM, m.group(1), re.I):
+
+            out.append({"stat": f"enemy_res_shred:{el.lower()}", "value": float(m.group(2)) / 100.0,
+
+                        "scope": "enemy", "note": "text: RES shred (paired)"})
+
+
+
     # reversed order: "...Dendro RES will be decreased by 30%" (skip spans already matched above)
-
-    _shred_spans = [(m.start(), m.end()) for m in re.finditer(
-
-        r"decreas\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I)]
 
     for m in re.finditer(
 
-        r"(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?res[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%",
+        r"(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?\bres\b[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%",
 
         t, re.I,
 
     ):
 
-        if any(a <= m.start() < b for a, b in _shred_spans):
+        if any(a <= m.start() < b for a, b in _shred_spans + _rev_paired_spans):
 
             continue
 
@@ -825,7 +940,7 @@ def parse_effect_text(text: str) -> list[dict]:
 
     _SELF_RES = (r"(all\s+)?((?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?"
 
-                r"(?:elemental\s+)?res(?:istance)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%")
+                r"(?:elemental\s+)?\bres(?:istance)?\b\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%")
 
     for m in re.finditer(_SELF_RES, t, re.I):
 
@@ -847,7 +962,7 @@ def parse_effect_text(text: str) -> list[dict]:
 
         r"increas\w*\s+(all\s+)?((?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?"
 
-        r"(?:elemental\s+)?res(?:istance)?\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
+        r"(?:elemental\s+)?\bres(?:istance)?\b\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
 
     ):
 

@@ -190,7 +190,8 @@
   // ---------------- kit / effect text parser ----------------
 
 
-  const KIT_LINE = /^\s*([A-Za-z0-9][A-Za-z0-9 \-'()/]*?)\s*[:-]?\s*(\d+(?:\.\d+)?)\s*%\s*(?:[x×]\s*(\d+))?\s*$/;
+  const KIT_LINE = /^\s*([A-Za-z0-9][A-Za-z0-9 \-'()/,:]*?)\s*[:-]?\s*(\d+(?:\.\d+)?)\s*%\s*(?:[x×*]\s*(\d+))?\s*$/;
+  const KIT_EXCLUDE = /dmg\s+absorption|dmg\s+bonus|dmg\s+increase|damage\s+reduction|stamina\s+drain|conversion\s+ratio|healing|energy|\bcd\b/i;
 
 
   const SKIP = /^(lv|level|talent|no\.?|#|\s)*$/i;
@@ -217,7 +218,10 @@
       if (!m) return;
 
 
-      const label = m[1].replace(/[:\-\s]+$/, "");
+      const label = m[1].replace(/[:\-,\s]+$/, "");
+
+
+      if (KIT_EXCLUDE.test(label)) return;
 
 
       if (!label || !/dmg|charged attack/i.test(label)) return;
@@ -247,8 +251,8 @@
       GC.parseInfusions = function (text, defaultKey) {
     const out = {};
     const PREFIXES = ["NA","E","Q","CA","A1","A4","P","C1","C2","C3","C4","C5","C6"];
-        const INF = new RegExp("(?:convert\\w*\\s+(?:attack\\s+)?(?:dmg|damage)?[\\s\\S]{0,50}?to|infus\\w*(?:\\s+with)?|dealt as|transformed into)\\s*(pyro|hydro|anemo|electro|cryo|geo|dendro)\\b", "i");
-const DUR = new RegExp("for\\s*(\\d+(?:\\.\\d+)*)\\s*s\\b", "i");
+        const INF = new RegExp("(?:(?:convert\\w*|infus\\w*|imbu\\w*|transform\\w*|dealt|deal\\w*|become\\w*|replac\\w+|gain\\w+|acquir\\w*)[^.\\n]{0,60}?(?:nightsoul-aligned\\s+)?(?:aoe\\s+)?(?<elem1>pyro|hydro|anemo|electro|cryo|geo|dendro)(?:\\s*(?:dmg|damage)(?!\\s*bonus)|\\s*infus\\w*)|(?:with|as|into|to)\\s+(?:nightsoul-aligned\\s+)?(?:aoe\\s+)?(?<elem2>pyro|hydro|anemo|electro|cryo|geo|dendro)\\b)", "i");
+const DUR = new RegExp("(?:for|lasts?)\\s*(\\d+(?:\\.\\d+)?)\\s*s\\b", "i");
     let cur = defaultKey || "self";
     String(text || "").split(/\r?\n/).forEach((rawLine) => {
       const line = rawLine.replace(/<[^>]*>/g, "");
@@ -257,16 +261,21 @@ const DUR = new RegExp("for\\s*(\\d+(?:\\.\\d+)*)\\s*s\\b", "i");
       else { const m = line.match(KIT_LINE); if (m) { const f = m[1].split(" ")[0].toUpperCase(); if (PREFIXES.includes(f)) cur = f; } }
       const mi = line.match(INF);
       if (!mi) return;
-      const elem = mi[1].toLowerCase();
+      const elem = (mi.groups.elem1 || mi.groups.elem2 || "").toLowerCase();
       const low = line.toLowerCase();
       let types = [];
-      if (low.includes("plunge")) types.push("plunge");
-      if (low.includes("charged")) types.push("ca");
-      if (low.includes("normal")) types.push("na");
+      if (low.includes("plunge") || low.includes("plunging")) types.push("plunge");
+      if (low.includes("charged") || /\bca\b/.test(low)) types.push("ca");
+      if (low.includes("normal") || /\bna\b/.test(low)) types.push("na");
       if (!types.length && low.includes("attack")) types = ["na", "ca"];
+      else if (!types.length && low.includes("imbu")) types = ["na", "ca", "plunge"];
+      else if (!types.length && low.includes("infus")) types = ["na", "ca"];
+      else if (!types.length && /replac\w*|become\w*|convert\w*|transform\w*|gain\w*|acquir\w*/.test(low)) types = ["na", "ca"];
       if (!types.length) return;
       const md = line.match(DUR);
-      out[cur] = { element: elem, duration: md ? parseFloat(md[1]) : null, types };
+      const entry = { element: elem, duration: md ? parseFloat(md[1]) : null, types };
+      if (low.includes("cannot be overridden")) entry.cannot_be_overridden = true;
+      out[cur] = entry;
     });
     return out;
   };
@@ -375,7 +384,43 @@ const REACTION_WORDS = {
       out.push(eff);
 
 
+
+
+
       return eff;
+
+
+
+
+
+    };
+
+
+
+
+
+    const scopeAt = (pos, matched) => {
+
+
+
+
+
+      const m = matched || "";
+
+
+
+
+
+      const ctx = (t.slice(Math.max(0, pos - 150), pos) + m + t.slice(pos + m.length, pos + m.length + 100)).toLowerCase();
+
+
+
+
+
+      return /party member|nearby|allies/.test(ctx) ? "team" : undefined;
+
+
+
 
 
     };
@@ -516,11 +561,19 @@ const REACTION_WORDS = {
     // future-tense stat buffs
 
 
-    { const re = new RegExp(STAT_WORDS_RE + "\s+will\s+be\s+increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", "gi");
+    { const re = new RegExp(STAT_WORDS_RE + "\\s+will\\s+be\\s+increas\\w*\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
 
 
       while ((m = re.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff (future tense)", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; } }
 
+
+    // percent-before-stat order: "40% increased CRIT Rate"
+    { const re = new RegExp("(\\d+(?:\\.\\d+)?)\\s*%\\s+increas\\w*\\s+(" + STAT_WORDS_RE + ")\\b", "gi");
+      while ((m = re.exec(t))) { const e = addStat(m[2], parseFloat(m[1]), true, "text: stat buff (percent-first)", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; } }
+
+    // "gains 40% ATK for 8s"
+    { const re = new RegExp("\\bgains?\\s+(?:an?\\s+)?(\\d+(?:\\.\\d+)?)\\s*%\\s*(" + STAT_WORDS_RE + ")\\b", "gi");
+      while ((m = re.exec(t))) { const e = addStat(m[2], parseFloat(m[1]), true, "text: stat buff (gains)", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; } }
 
     // enemy DEF shred / ignore
 
@@ -537,10 +590,23 @@ const REACTION_WORDS = {
       while ((m = re.exec(t))) out.push({ stat: "enemy_def_shred", value: parseFloat(m[1]) / 100, scope: "enemy", note: "text: DEF ignore" }); }
 
 
+    // passive voice: "DEF is decreased by 30%", "have their DEF decreased by 30%"
+    { const fwd = /decreas\w*[^.]*?def(?:ense)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+      const fwdSpans = []; let mm;
+      while ((mm = fwd.exec(t))) fwdSpans.push([mm.index, mm.index + mm[0].length]);
+      const re = /\bdef(?:ense)?\b[^.]*?(?:decreas\w*|reduc\w*)\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
+      while ((m = re.exec(t))) {
+        if (fwdSpans.some(([a, b]) => a <= m.index && m.index < b)) continue;
+        out.push({ stat: "enemy_def_shred", value: parseFloat(m[1]) / 100, scope: "enemy", note: "text: DEF shred" });
+      } }
+
     // paired-element RES shred
 
 
-    { const re = /decreas\w*[^.]*?((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s*(?:,|and|\/)\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\s+res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+    const RE_SHRED_PAIRED = /decreas\w*[^.]*?((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s*(?:,|and|\/)\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\s+\bres[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+
+
+    { const re = RE_SHRED_PAIRED;
 
 
       while ((m = re.exec(t))) for (const el of m[1].match(/pyro|hydro|anemo|electro|cryo|geo|dendro|physical/gi)) out.push({ stat: "enemy_res_shred:" + el.toLowerCase(), value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred (paired)" }); }
@@ -642,7 +708,7 @@ const REACTION_WORDS = {
 
 
 
-    const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    const reShred = new RegExp("decreas\\w*[^.]*?(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?\\bres[^.]*?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
 
 
     while ((m = reShred.exec(t))) {
@@ -657,25 +723,76 @@ const REACTION_WORDS = {
     }
 
 
-    const reShred2 = new RegExp("(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?res[^.]*?(?:decreas\\w*|reduc\\w*)\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+    const reShred2 = new RegExp("(?:(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s+)?\\bres\\b[^.]*?(?:decreas\\w*|reduc\\w*)\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+
+
+
 
 
     const shredSpans = [];
 
 
+
+
+
     while ((m = reShred.exec(t))) shredSpans.push([m.index, m.index + m[0].length]);
 
 
-    while ((m = reShred2.exec(t))) {
+    while ((m = RE_SHRED_PAIRED.exec(t))) shredSpans.push([m.index, m.index + m[0].length]);
+
+
+
+
+
+    // reversed paired: "Pyro and Electro RES will be decreased by 40%" -> both elements
+
+
+    const revPairedSpans = [];
+
+
+    const reShredPairedRev = new RegExp("((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\\s*(?:,|and|\\/)\\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\\s+\\bres\\b[^.]*?(?:decreas\\w*|reduc\\w*)\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
+
+
+    while ((m = reShredPairedRev.exec(t))) {
 
 
       if (shredSpans.some(([a, b]) => a <= m.index && m.index < b)) continue;
 
 
+      revPairedSpans.push([m.index, m.index + m[0].length]);
+
+
+      for (const el of m[1].match(/pyro|hydro|anemo|electro|cryo|geo|dendro|physical/gi)) out.push({ stat: "enemy_res_shred:" + el.toLowerCase(), value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred (paired)" });
+
+
+    }
+
+
+
+
+
+    while ((m = reShred2.exec(t))) {
+
+
+
+
+
+      if (shredSpans.concat(revPairedSpans).some(([a, b]) => a <= m.index && m.index < b)) continue;
+
+
+
+
+
       const elem = (m[1] || "").toLowerCase();
 
 
+
+
+
       out.push({ stat: elem ? "enemy_res_shred:" + elem : "enemy_res_shred", value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred" });
+
+
+
 
 
     }
@@ -792,19 +909,7 @@ const REACTION_WORDS = {
 
 
 
-    const scopeAt = (pos, matched) => {
 
-
-      const m = matched || "";
-
-
-      const ctx = (t.slice(Math.max(0, pos - 150), pos) + m + t.slice(pos + m.length, pos + m.length + 100)).toLowerCase();
-
-
-      return /party member|nearby|allies/.test(ctx) ? "team" : undefined;
-
-
-    };
 
 
     const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%(?!\\s*/\\s*\\d)", "gi");
@@ -2287,6 +2392,8 @@ const REACTION_WORDS = {
 
         cd.kit_levels = cd.kit_levels ?? ce.kit_levels ?? {};
         cd.skill_descs = cd.skill_descs ?? ce.skill_descs ?? {};
+        cd.special_states = cd.special_states ?? ce.special_states ?? [];
+        cd.extra_effects = cd.extra_effects ?? ce.extra_effects ?? [];
 
 
         cd.constellations = cd.constellations ?? ce.constellations ?? [];
@@ -2372,6 +2479,18 @@ const REACTION_WORDS = {
         Object.entries(char.skill_descs || {}).forEach(([prefix, desc]) => { Object.entries(GC.parseInfusions(desc || "", prefix)).forEach(([k2, v]) => { if (!inf[k2]) inf[k2] = v; }); });
         char.kit_infusions = inf;
       }
+      // structured mechanics from the DB: unconditional extra_effects become buffs
+      (char.extra_effects || []).forEach((ex) => {
+        const val = Number(ex.value);
+        if (!Number.isFinite(val) || ex.condition) return;
+        (char.buffs = char.buffs || []).push({
+          stat: String(ex.stat || ""), value: val,
+          scope: String(ex.scope || "self"),
+          duration: ex.duration ? Number(ex.duration) : undefined,
+          uptime: 1,
+          note: (ex.source || "?") + " (db mechanics)",
+        });
+      });
 
 
       if (char.weapon.text && !char.weapon.effects.length)

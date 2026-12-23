@@ -25,7 +25,7 @@
     flower: ["hp"],
     plume: ["atk"],
     sands: ["hp%", "atk%", "def%", "em", "er"],
-    goblet: ["physical_dmg%", "anemo_dmg%", "geo_dmg%", "electro_dmg%", "hydro_dmg%", "pyro_dmg%", "cryo_dmg%", "dendro_dmg%"],
+    goblet: ["physical_dmg%", "anemo_dmg%", "geo_dmg%", "electro_dmg%", "hydro_dmg%", "pyro_dmg%", "cryo_dmg%", "dendro_dmg%", "em"],
     circlet: ["hp%", "atk%", "def%", "em", "cr", "cd", "healing%"],
   };
   F.LIQUID_STATS = ["cr", "cd", "atk%", "hp%", "def%", "er", "em", "hp", "atk", "def"];

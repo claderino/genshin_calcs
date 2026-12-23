@@ -123,6 +123,8 @@
       actions: (c.rotation.actions || []).map((a) => ({
         name: a.name || "action",
         time: Number(a.time) || 0,
+        ...(a.state_add ? { state_add: a.state_add } : {}),
+        ...(a.state_consume ? { state_consume: a.state_consume } : {}),
         hits: (a.hits || []).map((h) => {
           const x = {};
           if (h.kit) x.kit = h.kit; else x.label = h.label || "hit";
@@ -134,6 +136,8 @@
           if (h.reaction) x.reaction = h.reaction;
           if (h.reaction_uptime != null && h.reaction_uptime !== 1) x.reaction_uptime = Number(h.reaction_uptime);
           if (h.icd) x.icd = true;
+          if (h.mult_state_if) x.mult_state_if = h.mult_state_if;
+          if (h.state_mult) x.state_mult = h.state_mult;
           return x;
         }),
       })),
@@ -238,7 +242,11 @@
           dmg_type: h.dmg_type || "other", reaction: h.reaction || "",
           reaction_uptime: h.reaction_uptime ?? h.uptime ?? 1,
           icd: !!h.icd,
+          ...(h.mult_state_if ? { mult_state_if: h.mult_state_if } : {}),
+          ...(h.state_mult ? { state_mult: h.state_mult } : {}),
         })),
+        ...(a.state_add ? { state_add: a.state_add } : {}),
+        ...(a.state_consume ? { state_consume: a.state_consume } : {}),
       })),
     };
     return cf;

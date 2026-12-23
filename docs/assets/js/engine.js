@@ -1159,6 +1159,8 @@ const REACTION_WORDS = {
 
 
     icd: !!d.icd,
+    mult_state_if: d.mult_state_if ?? null,
+    state_mult: d.state_mult ?? null,
 
 
   });
@@ -1171,6 +1173,7 @@ const REACTION_WORDS = {
 
 
     hits: (d.hits || []).map(hitFromDict),
+    state_add: d.state_add ?? null, state_consume: d.state_consume ?? null,
 
 
   });
@@ -2052,7 +2055,8 @@ const REACTION_WORDS = {
 
 
 
-  const evaluateHit = (char, stats, enemy, enemyMods, hit, elementOverride) => {
+  const evaluateHit = (char, stats, enemy, enemyMods, hit, elementOverride, state) => {
+    state = state || {};
 
 
     if (elementOverride && ["na", "ca", "plunge"].includes(hit.dmg_type)) hit = { ...hit, element: elementOverride };
@@ -2086,6 +2090,18 @@ const REACTION_WORDS = {
 
 
     } else mult = hit.mult;
+
+
+    if (state && hit.mult_state_if) {
+      const c = hit.mult_state_if, v = state[c.key] || 0;
+      const ok = c.op === ">" ? v > c.value : c.op === ">=" ? v >= c.value : c.op === "<" ? v < c.value : c.op === "<=" ? v <= c.value : v === c.value;
+      if (ok) mult = (mult || 1) * (c.mult || 1);
+    }
+    if (state && hit.state_mult) {
+      const sm = hit.state_mult, v = state[sm.key] || 0;
+      const pts = sm.cap != null ? Math.min(sm.cap, v) : v;
+      mult = (mult || 1) * (1 + pts * (sm.per || 0));
+    }
 
 
     if (!(mult > 0)) return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: 0, detail: null };
@@ -2166,7 +2182,8 @@ const REACTION_WORDS = {
 
 
 
-  const evaluateCharacter = (char, stats, enemy, enemyMods, actionsIn, rotTimeIn, infusion) => {
+  const evaluateCharacter = (char, stats, enemy, enemyMods, actionsIn, rotTimeIn, infusion, state) => {
+    state = state || {};
 
 
     const actions = [];
@@ -2193,7 +2210,7 @@ const REACTION_WORDS = {
         const ov = (infusion && (infusion.types || []).includes(h.dmg_type)) ? infusion.element : null;
 
 
-        const r = evaluateHit(char, stats, enemy, enemyMods, h, ov);
+        const r = evaluateHit(char, stats, enemy, enemyMods, h, ov, state);
 
 
         if (h.icd && h.reaction && r.reaction) {
@@ -2224,6 +2241,8 @@ const REACTION_WORDS = {
 
 
       });
+      if (a.state_add) for (const k of Object.keys(a.state_add)) state[k] = (state[k] || 0) + a.state_add[k];
+      if (a.state_consume) for (const k of a.state_consume) state[k] = 0;
 
 
       totalDamage += ad; totalTime += a.time;
@@ -2277,9 +2296,11 @@ const REACTION_WORDS = {
         }
         return null;
       };
+      const stateByChar = {};
+      team.characters.forEach((c) => { stateByChar[c.name] = {}; });
       const evals = {}, evalsInf = {};
       team.characters.forEach((c) => {
-        evals[c.name] = evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods, perChar[c.name]);
+        evals[c.name] = evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods, perChar[c.name], null, null, stateByChar[c.name]);
         const inf = perChar[c.name].map((a) => infusionFor(c, a)).find(Boolean) || null;
         evalsInf[c.name] = inf ? evaluateCharacter(c, statsMap[c.name], team.settings.enemy, enemyMods, perChar[c.name], null, inf) : evals[c.name];
       });

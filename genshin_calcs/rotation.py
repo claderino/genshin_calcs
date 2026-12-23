@@ -40,7 +40,8 @@ def effective_talent_level(char: Character, key: str) -> int:
     return min(13, lvl)
 
 
-def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, element_override: str | None = None) -> dict:
+def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, element_override: str | None = None, state: dict | None = None) -> dict:
+    state = state if state is not None else {}
     if element_override and hit.dmg_type in ("na", "ca", "plunge"):
         hit = type(hit)(**{**hit.__dict__, "element": element_override}) if hasattr(hit, "__dict__") else hit
         if not hasattr(hit, "__dict__"):
@@ -66,6 +67,18 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, ele
         mult = base_mult * (hit.mult if hit.mult else 1.0)
     else:
         mult = hit.mult
+    if state and getattr(hit, "mult_state_if", None):
+        c = hit.mult_state_if
+        v = state.get(c["key"], 0)
+        op = c.get("op", ">")
+        ok = (v > c["value"]) if op == ">" else (v >= c["value"]) if op == ">=" else (v < c["value"]) if op == "<" else (v <= c["value"]) if op == "<=" else (v == c["value"])
+        if ok:
+            mult = (mult or 1) * (c.get("mult") or 1)
+    if state and getattr(hit, "state_mult", None):
+        sm = hit.state_mult
+        v = state.get(sm["key"], 0)
+        pts = min(sm["cap"], v) if sm.get("cap") is not None else v
+        mult = (mult or 1) * (1 + pts * (sm.get("per") or 0))
     if mult <= 0:
         return {"label": hit.label or hit.kit, "mult": mult, "total": 0.0, "detail": None}
 
@@ -102,8 +115,10 @@ def evaluate_hit(char: Character, stats: dict, enemy, enemy_mods: dict, hit, ele
 
 
 def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict,
-                       actions=None, rot_time=None, infusion: dict | None = None) -> dict:
+                       actions=None, rot_time=None, infusion: dict | None = None,
+                       state: dict | None = None) -> dict:
     actions = char.rotation if actions is None else actions
+    state = state if state is not None else {}
     acts = []
     total_damage = 0.0
     total_time = 0.0
@@ -116,7 +131,7 @@ def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict,
             ov = None
             if infusion and hit.dmg_type in infusion.get("types", []):
                 ov = infusion["element"]
-            h = evaluate_hit(char, stats, enemy, enemy_mods, hit, element_override=ov)
+            h = evaluate_hit(char, stats, enemy, enemy_mods, hit, element_override=ov, state=state)
             if hit.icd and hit.reaction and h.get("reaction") :
                 key = (char.name, hit.reaction)
                 cnt, t0 = icd_state.get(key, (0, total_time))
@@ -135,6 +150,12 @@ def evaluate_character(char: Character, stats: dict, enemy, enemy_mods: dict,
             action_damage += h["total"]
         total_damage += action_damage
         total_time += action.time
+        if getattr(action, "state_add", None):
+            for k, dv in action.state_add.items():
+                state[k] = state.get(k, 0) + dv
+        if getattr(action, "state_consume", None):
+            for k in action.state_consume:
+                state[k] = 0
         acts.append({"name": action.name, "time": action.time,
                      "damage": action_damage, "hits": hits})
     if rot_time is None:
@@ -150,6 +171,7 @@ def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
         SPECIAL = {"dash", "walk", "jump", "swap"}
         by_name = {c.name.lower(): c for c in team.characters}
         per_char_actions: dict[str, list] = {c.name: [] for c in team.characters}
+        state_by_char: dict[str, dict] = {c.name: {} for c in team.characters}
         for step in team.team_rotation:
             char = by_name.get(step.character.lower())
             if char is None:
@@ -173,7 +195,8 @@ def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
         evals_inf = {}
         for c in team.characters:
             evals[c.name] = evaluate_character(c, stats_map[c.name], team.settings.enemy,
-                                                enemy_mods, actions=per_char_actions[c.name])
+                                                enemy_mods, actions=per_char_actions[c.name],
+                                                state=state_by_char[c.name])
             inf = next((infusion_for(c, a) for a in per_char_actions[c.name] if infusion_for(c, a)), None)
             evals_inf[c.name] = evaluate_character(c, stats_map[c.name], team.settings.enemy,
                                                     enemy_mods, actions=per_char_actions[c.name],

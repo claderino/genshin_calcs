@@ -127,6 +127,8 @@ class Hit:
     reaction: str | None = None
     reaction_uptime: float = 1.0
     icd: bool = False          # apply standard ICD (3 hits / 2.5s) to the reaction trigger
+    mult_state_if: dict | None = None   # {key, op, value, mult}: multiply if state[key] passes op vs value
+    state_mult: dict | None = None       # {key, per, cap?}: mult *= 1 + min(cap, state[key]) * per
 
     @classmethod
     def from_dict(cls, d: dict) -> "Hit":
@@ -140,6 +142,8 @@ class Hit:
             reaction=(str(d["reaction"]).lower() if d.get("reaction") else None),
             reaction_uptime=float(d.get("reaction_uptime", d.get("uptime", 1.0))),
             icd=bool(d.get("icd", False)),
+            mult_state_if=d.get("mult_state_if"),
+            state_mult=d.get("state_mult"),
         )
 
 
@@ -148,6 +152,8 @@ class Action:
     name: str
     time: float                    # seconds this action takes
     hits: list[Hit] = field(default_factory=list)
+    state_add: dict | None = None      # {state_key: delta} applied after this action's hits
+    state_consume: list | None = None  # state keys reset to 0 after this action
 
     @classmethod
     def from_dict(cls, d: dict) -> "Action":
@@ -155,6 +161,8 @@ class Action:
             name=str(d.get("name", "action")),
             time=float(d.get("time", 0.0)),
             hits=[Hit.from_dict(h) for h in d.get("hits", [])],
+            state_add=d.get("state_add"),
+            state_consume=d.get("state_consume"),
         )
 
 

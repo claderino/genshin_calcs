@@ -54,7 +54,7 @@
           <label class="f" style="max-width:140px">Total time (s)<input data-path="team_rotation.time" type="number" min="0" step="0.5" value="${state.team_rotation.time || 0}"></label>
           <button class="ghost small" data-act="add-tstep">+ add step</button>
         </div>
-        <table class="hits"><thead><tr><th>#</th><th>character</th><th>action (from that character's rotation)</th><th>time (s, 0=auto)</th><th></th></tr></thead>
+        <div class="table-scroll"><table class="hits"><thead><tr><th>#</th><th>character</th><th>action (from that character's rotation)</th><th>time (s, 0=auto)</th><th></th></tr></thead>
         <tbody>
         ${state.team_rotation.steps.map((s, k) => {
           const ch = state.characters.find((c) => c.name === s.character);
@@ -70,7 +70,7 @@
             <td><button class="danger small" data-act="del-tstep" data-i="${k}">✕</button></td>
           </tr>`;
         }).join("")}
-        </tbody></table>
+        </tbody></table></div>
       </details></div>`;
   }
 
@@ -126,8 +126,8 @@
         <button class="danger small" data-act="del-action" data-i="${i}" data-a="${ai}">remove action</button>
       </div>
       <datalist id="kitlabels-${i}">${labels.map((l) => `<option value="${esc(l)}">`).join("")}</datalist>
-      <table class="hits"><thead><tr><th>kit label</th><th>x</th><th>element</th><th>scales</th><th>type</th><th>reaction</th><th>uptime</th><th></th></tr></thead>
-      <tbody>${hits}</tbody></table>
+      <div class="table-scroll"><table class="hits"><thead><tr><th>kit label</th><th>x</th><th>element</th><th>scales</th><th>type</th><th>reaction</th><th>uptime</th><th></th></tr></thead>
+      <tbody>${hits}</tbody></table></div>
     </div>`;
   }
 

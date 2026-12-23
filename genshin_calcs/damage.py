@@ -97,13 +97,14 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
     reaction_mult = 1.0
     reaction_add = 0.0
     if reaction in C.LUNAR_REACTIONS or (em_scaling and reaction in C.TRANSFORMATIVE_COEF):
-        # direct lunar damage (KQM lunar guide):
-        #   (Talent% x scaling x (1+base bonus) + additive base)   <- Pale Hymn etc.
-        #   x (1 + EM bonus + reaction dmg%) x (1 + elevation) x RES (x CRIT if enabled)
+        # direct lunar damage (KQM lunar guide + gcsim pkg/enemy/damage.go):
+        #   Talent% x scaling x (1+base bonus) x (1 + 6*EM/(EM+2000) + reaction dmg%)
+        #   + additive base (Pale Hymn flat, added AFTER the EM bracket per gcsim)
+        #   x (1 + elevation) x RES (x CRIT if enabled)
         # No DEF, no level multiplier, regular dmg% does not apply.
-        t = ((scaling_stat * mult * (1.0 + base_bonus) + additive_base)
-             * (1.0 + C.em_bonus_transformative(em) + reaction_bonus)
-             * (1.0 + elevation) * res_m * reaction_uptime)
+        t = (scaling_stat * mult * (1.0 + base_bonus)
+             * (1.0 + C.em_bonus_lunar(em) + reaction_bonus)
+             + additive_base) * (1.0 + elevation) * res_m * reaction_uptime
         if reaction_crit:
             t *= crit_expectation(reaction_crit[0], reaction_crit[1])
         return {"raw": scaling_stat * mult, "crit": 1.0, "def": 1.0, "res": res_m,

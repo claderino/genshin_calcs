@@ -75,6 +75,16 @@ def em_bonus_transformative(em: float) -> float:
     return 16.0 * em / (em + 2000.0)
 
 
+def em_bonus_lunar(em: float) -> float:
+    """EM bonus for LUNAR reactions / direct lunar damage.
+
+    Unlike classic transformative reactions (16*EM/(EM+2000)), lunar uses
+    6*EM/(EM+2000) — confirmed in gcsim (pkg/core/combat/reaction.go
+    CalcSpecialReactionDmg and pkg/enemy/damage.go calcDirectReaction).
+    """
+    return 6.0 * em / (em + 2000.0)
+
+
 def em_bonus_amplifying(em: float) -> float:
     return 2.78 * em / (1400.0 + em)
 
@@ -87,7 +97,8 @@ def em_bonus_additive(em: float) -> float:
 # Lunar reactions (KQM lunar guide): the reaction itself deals no damage;
 # lunar damage comes from abilities as DIRECT damage:
 #   dmg = Talent% x scaling stat (EM for LB/LC users) x (1 + base bonus)
-#         x (1 + EM bonus + lunar reaction dmg%) x RES (x CRIT if enabled)
+#         x (1 + 6*EM/(EM+2000) + lunar reaction dmg%) + additive (Pale Hymn)
+#         x RES (x CRIT if enabled)
 # no DEF, no level multiplier, regular dmg% does NOT apply.
 LUNAR_REACTIONS = {"lunarbloom", "lunarcharged", "lunarcrystallize"}
 

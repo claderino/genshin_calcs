@@ -81,14 +81,15 @@ def test_hit_damage_overload_adds_reaction():
 
 
 def test_hit_damage_lunar_additive_base():
-    # KQM lunar guide: (base x (1+base%) + additive) x (1+EM+RB) x (1+elev) x RES x crit
+    # lunar: base x (1+base%) x (1+6*EM/(EM+2000)+RB) + additive (after EM bracket, per gcsim)
+    # x (1+elev) x RES x crit. Lunar EM bonus is 6*EM/(EM+2000), NOT 16*EM/(EM+2000).
     from genshin_calcs import constants as C
     em = 1000.0
     d = D.hit_damage(scaling_stat=em, mult=2.04, dmg_bonus=0.5, cr=0.5, cd=1.0,
                    def_m=1.0, res_m=1.2, reaction="lunarbloom", em_scaling=True,
                    em=em, reaction_bonus=0.4, base_bonus=0.2, elevation=0.25,
                    additive_base=8000.0, reaction_crit=(0.6, 1.2))
-    expect = (2.04 * em * 1.2 + 8000.0) * (1 + C.em_bonus_transformative(em) + 0.4) * 1.25 * 1.2 \
+    expect = (2.04 * em * 1.2 * (1 + C.em_bonus_lunar(em) + 0.4) + 8000.0) * 1.25 * 1.2 \
         * (1 + 0.6 * 1.2)
     assert abs(d["total"] - expect) < 1e-6
     # regular dmg% and DEF must NOT apply to lunar damage
@@ -96,4 +97,4 @@ def test_hit_damage_lunar_additive_base():
                     def_m=0.5, res_m=1.2, reaction="lunarbloom", em_scaling=True,
                     em=em, reaction_bonus=0.4, base_bonus=0.2, elevation=0.25,
                     additive_base=8000.0)
-    assert d2["total"] == d["total"] or abs(d2["total"] - (2.04*em*1.2+8000.0)*(1+C.em_bonus_transformative(em)+0.4)*1.25*1.2) < 1e-6
+    assert d2["total"] == d["total"] or abs(d2["total"] - (2.04*em*1.2*(1+C.em_bonus_lunar(em)+0.4)+8000.0)*1.25*1.2) < 1e-6

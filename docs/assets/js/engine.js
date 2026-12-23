@@ -31,6 +31,8 @@
   GC.AMPLIFYING = { vaporize: { hydro: 2.0, pyro: 1.5 }, melt: { pyro: 2.0, cryo: 1.5 } };
   GC.ADDITIVE_COEF = { aggravate: 1.15, spread: 1.25 }; // KQM TCL
   GC.emBonusTransformative = (em) => 16.0 * em / (em + 2000.0);
+  // lunar reactions use 6*EM/(EM+2000), NOT 16 (gcsim pkg/enemy/damage.go calcDirectReaction)
+  GC.emBonusLunar = (em) => 6.0 * em / (em + 2000.0);
   GC.emBonusAmplifying = (em) => 2.78 * em / (1400.0 + em);
   GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);
   GC.reactionBonusStat = (r) => r + "_dmg%";
@@ -519,10 +521,12 @@
     const crit = critExpectation(p.cr, p.cd);
     let reactionMult = 1, reactionAdd = 0, total;
     if ((p.reaction && GC.LUNAR_REACTIONS[p.reaction]) || (p.emScaling && p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction])) {
-      // direct lunar damage (KQM lunar guide): no DEF, no level mult, regular dmg% does not apply
-      // (Talent% x scaling x (1+base bonus) + additive base [Pale Hymn]) x (1+EM+RB) x (1+elev) x RES
-      let t = (p.scalingStat * p.mult * (1 + (p.baseBonus || 0)) + (p.additiveBase || 0))
-        * (1 + GC.emBonusTransformative(p.em) + (p.rb || 0)) * (1 + (p.elevation || 0)) * p.resM * p.uptime;
+      // direct lunar damage (KQM lunar guide + gcsim): no DEF, no level mult, regular dmg% does not apply
+      // Talent% x scaling x (1+base bonus) x (1+6*EM/(EM+2000)+RB) + additive base [Pale Hymn, after EM bracket]
+      // x (1+elev) x RES
+      let t = (p.scalingStat * p.mult * (1 + (p.baseBonus || 0))
+        * (1 + GC.emBonusLunar(p.em) + (p.rb || 0)) + (p.additiveBase || 0))
+        * (1 + (p.elevation || 0)) * p.resM * p.uptime;
       if (p.reactionCrit) t *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
       return { raw: p.scalingStat * p.mult, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: t, total: t };
     }

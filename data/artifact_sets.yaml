@@ -2,7 +2,8 @@ a day carved from rising winds:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - duration: 6.0
@@ -21,6 +22,11 @@ a day carved from rising winds:
       effect can be triggered even when the character is off-field.'
 adventurer:
   beta: false
+  effects:
+    '2':
+    - note: 'text: flat stat buff'
+      stat: hp
+      value: 1.0
   icon: UI_RelicIcon_10010_4
   name: Adventurer
   text:
@@ -30,7 +36,8 @@ archaic petra:
   beta: false
   effects:
     '2':
-    - stat: geo_dmg%
+    - note: 'text: DMG bonus'
+      stat: geo_dmg%
       value: 0.15
   icon: UI_RelicIcon_15014_4
   name: Archaic Petra
@@ -44,11 +51,24 @@ aubade of morningstar and moon:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
+      value: 80.0
+    - note: 'text: flat stat buff'
+      stat: em
       value: 80.0
     '4':
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
+    - note: 'text: lunar reaction DMG'
+      scope: self
+      stat: lunarbloom_dmg%
+      value: 0.2
+    - note: 'text: lunar reaction DMG'
+      scope: self
+      stat: lunarcharged_dmg%
+      value: 0.2
+    - note: 'text: lunar reaction DMG'
+      scope: self
+      stat: lunarcrystallize_dmg%
       value: 0.2
   icon: UI_RelicIcon_15043_4
   name: Aubade of Morningstar and Moon
@@ -62,8 +82,13 @@ berserker:
   beta: false
   effects:
     '2':
-    - stat: cr
+    - note: 'text: stat buff'
+      stat: cr
       value: 0.12
+    '4':
+    - note: 'text: stat buff'
+      stat: cr
+      value: 0.24
   icon: UI_RelicIcon_10005_4
   name: Berserker
   text:
@@ -73,9 +98,13 @@ blizzard strayer:
   beta: false
   effects:
     '2':
-    - stat: cryo_dmg%
+    - note: 'text: DMG bonus'
+      stat: cryo_dmg%
       value: 0.15
     '4':
+    - note: 'text: stat buff'
+      stat: cr
+      value: 0.2
     - note: 'text: stat buff'
       stat: cr
       value: 0.2
@@ -90,11 +119,13 @@ bloodstained chivalry:
   beta: false
   effects:
     '2':
-    - stat: physical_dmg%
+    - note: 'text: DMG bonus'
+      stat: physical_dmg%
       value: 0.25
     '4':
     - duration: 10.0
       note: 'text: typed DMG'
+      scope: self
       stat: ca_dmg%
       value: 0.5
   icon: UI_RelicIcon_15008_4
@@ -107,7 +138,8 @@ brave heart:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_10002_4
   name: Brave Heart
@@ -118,7 +150,8 @@ celestial gift:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
   icon: UI_RelicIcon_15045_4
   name: Celestial Gift
@@ -139,22 +172,31 @@ crimson witch of flames:
   beta: false
   effects:
     '2':
-    - stat: pyro_dmg%
+    - note: 'text: DMG bonus'
+      stat: pyro_dmg%
       value: 0.15
     '4':
-    - note: 'text: reaction DMG'
-      stat: overload_dmg%
-      value: 0.4
-    - note: 'text: reaction DMG'
-      stat: burning_dmg%
-      value: 0.4
-    - note: 'text: reaction DMG'
+    - note: 'text: DMG bonus'
       stat: burgeon_dmg%
       value: 0.4
     - note: 'text: reaction DMG'
+      scope: self
+      stat: overload_dmg%
+      value: 0.4
+    - note: 'text: reaction DMG'
+      scope: self
+      stat: burning_dmg%
+      value: 0.4
+    - note: 'text: reaction DMG'
+      scope: self
+      stat: burgeon_dmg%
+      value: 0.4
+    - note: 'text: reaction DMG'
+      scope: self
       stat: vaporize_dmg%
       value: 0.15
     - note: 'text: reaction DMG'
+      scope: self
       stat: melt_dmg%
       value: 0.15
   icon: UI_RelicIcon_15006_4
@@ -168,7 +210,8 @@ deepwood memories:
   beta: false
   effects:
     '2':
-    - stat: dendro_dmg%
+    - note: 'text: DMG bonus'
+      stat: dendro_dmg%
       value: 0.15
     '4':
     - duration: 8.0
@@ -187,7 +230,8 @@ defender's will:
   beta: false
   effects:
     '2':
-    - stat: def%
+    - note: 'text: stat buff'
+      stat: def%
       value: 0.3
   icon: UI_RelicIcon_10003_4
   name: Defender's Will
@@ -199,7 +243,8 @@ desert pavilion chronicle:
   beta: false
   effects:
     '2':
-    - stat: anemo_dmg%
+    - note: 'text: DMG bonus'
+      stat: anemo_dmg%
       value: 0.15
   icon: UI_RelicIcon_15027_4
   name: Desert Pavilion Chronicle
@@ -212,7 +257,8 @@ disenchantment in deep shadow:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - note: 'text: stat buff'
@@ -229,10 +275,12 @@ echoes of an offering:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - note: 'text: typed DMG'
+      scope: self
       stat: na_dmg%
       value: 0.7
   icon: UI_RelicIcon_15024_4
@@ -248,13 +296,15 @@ emblem of severed fate:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
     '4':
     - note: 'text: burst DMG from ER'
       stat: burst_dmg_from_er
       value: 0.25
     - note: 'text: typed DMG'
+      scope: self
       stat: burst_dmg%
       value: 0.25
   icon: UI_RelicIcon_15020_4
@@ -267,10 +317,12 @@ empyrean sojourn:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
     '4':
     - note: 'text: typed DMG'
+      scope: self
       stat: burst_dmg%
       value: 0.25
   icon: UI_RelicIcon_15050_4
@@ -288,7 +340,8 @@ epochal advent:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - note: 'text: DMG bonus'
@@ -309,7 +362,8 @@ finale of the deep galleries:
   beta: false
   effects:
     '2':
-    - stat: cryo_dmg%
+    - note: 'text: DMG bonus'
+      stat: cryo_dmg%
       value: 0.15
     '4':
     - note: 'text: DMG bonus'
@@ -332,12 +386,12 @@ flower of paradise lost:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
       value: 80.0
-    '4':
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.1
+    - note: 'text: flat stat buff'
+      stat: em
+      value: 80.0
   icon: UI_RelicIcon_15028_4
   name: Flower of Paradise Lost
   text:
@@ -353,7 +407,8 @@ fragment of harmonic whimsy:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_15035_4
   name: Fragment of Harmonic Whimsy
@@ -366,6 +421,7 @@ gambler:
   effects:
     '2':
     - note: 'text: typed DMG'
+      scope: self
       stat: skill_dmg%
       value: 0.2
   icon: UI_RelicIcon_10008_4
@@ -378,12 +434,21 @@ gilded dreams:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
+      value: 80.0
+    - note: 'text: flat stat buff'
+      stat: em
       value: 80.0
     '4':
     - note: 'text: stat buff'
+      scope: team
       stat: atk%
       value: 0.14
+    - note: 'text: flat stat buff'
+      scope: team
+      stat: em
+      value: 50.0
   icon: UI_RelicIcon_15026_4
   name: Gilded Dreams
   text:
@@ -399,18 +464,28 @@ glacier and snowfield:
   beta: false
   effects:
     '2':
-    - stat: cryo_dmg%
+    - note: 'text: DMG bonus'
+      stat: cryo_dmg%
       value: 0.15
     '4':
+    - duration: 10.0
+      note: 'text: DMG bonus'
+      stat: superconduct_dmg%
+      value: 1.0
+    - note: 'text: DMG bonus'
+      stat: melt_dmg%
+      value: 0.15
     - duration: 10.0
       note: 'text: DMG bonus'
       stat: cryo_dmg%
       value: 0.3
     - duration: 10.0
       note: 'text: reaction DMG'
+      scope: self
       stat: superconduct_dmg%
       value: 1.0
     - note: 'text: reaction DMG'
+      scope: self
       stat: melt_dmg%
       value: 0.15
   icon: UI_RelicIcon_15004_4
@@ -423,7 +498,8 @@ gladiator's finale:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_15001_4
   name: Gladiator's Finale
@@ -436,10 +512,12 @@ golden troupe:
   effects:
     '2':
     - note: 'text: typed DMG'
+      scope: self
       stat: skill_dmg%
       value: 0.2
     '4':
     - note: 'text: typed DMG'
+      scope: self
       stat: skill_dmg%
       value: 0.25
   icon: UI_RelicIcon_15032_4
@@ -453,15 +531,18 @@ heart of depth:
   beta: false
   effects:
     '2':
-    - stat: hydro_dmg%
+    - note: 'text: DMG bonus'
+      stat: hydro_dmg%
       value: 0.15
     '4':
     - duration: 15.0
       note: 'text: typed DMG'
+      scope: self
       stat: na_dmg%
       value: 0.3
     - duration: 15.0
       note: 'text: typed DMG'
+      scope: self
       stat: ca_dmg%
       value: 0.3
   icon: UI_RelicIcon_15016_4
@@ -474,8 +555,14 @@ heart of the furnace:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
+    '4':
+    - duration: 12.0
+      note: 'text: stat buff'
+      stat: atk%
+      value: 0.12
   icon: UI_RelicIcon_15048_4
   name: Heart of the Furnace
   text:
@@ -489,7 +576,8 @@ husk of opulent dreams:
   beta: false
   effects:
     '2':
-    - stat: def%
+    - note: 'text: stat buff'
+      stat: def%
       value: 0.3
     '4':
     - note: 'text: DMG bonus'
@@ -509,8 +597,23 @@ instructor:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
       value: 80.0
+    - note: 'text: flat stat buff'
+      stat: em
+      value: 80.0
+    '4':
+    - duration: 8.0
+      note: 'text: stat buff'
+      scope: team
+      stat: em
+      value: 120.0
+    - duration: 8.0
+      note: 'text: flat stat buff'
+      scope: team
+      stat: em
+      value: 120.0
   icon: UI_RelicIcon_10007_4
   name: Instructor
   text:
@@ -542,6 +645,11 @@ long night's oath:
       DMG for 6s. Max 5 stacks. Each stack''s duration is counted independently.'
 lucky dog:
   beta: false
+  effects:
+    '2':
+    - note: 'text: flat stat buff'
+      stat: def
+      value: 100.0
   icon: UI_RelicIcon_10011_4
   name: Lucky Dog
   text:
@@ -584,10 +692,12 @@ martial artist:
     '4':
     - duration: 8.0
       note: 'text: typed DMG'
+      scope: self
       stat: na_dmg%
       value: 0.25
     - duration: 8.0
       note: 'text: typed DMG'
+      scope: self
       stat: ca_dmg%
       value: 0.25
   icon: UI_RelicIcon_10006_4
@@ -600,12 +710,29 @@ night of the sky's unveiling:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
+      value: 80.0
+    - note: 'text: flat stat buff'
+      stat: em
       value: 80.0
     '4':
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarbloom_dmg%
       value: 0.1
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarcharged_dmg%
+      value: 0.1
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarcrystallize_dmg%
+      value: 0.1
+    - duration: 4.0
+      note: 'text: stat buff'
+      stat: cr
+      value: 0.3
   icon: UI_RelicIcon_15041_4
   name: Night of the Sky's Unveiling
   text:
@@ -620,7 +747,8 @@ nighttime whispers in the echoing woods:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - duration: 10.0
@@ -638,14 +766,11 @@ nighttime whispers in the echoing woods:
 noblesse oblige:
   beta: false
   effects:
-    2:
-    - stat: burst_dmg%
-      value: 0.2
-    4:
-    - note: 12s/20s
+    '4':
+    - duration: 12.0
+      note: 'text: stat buff'
       scope: team
       stat: atk%
-      uptime: 0.6
       value: 0.2
   icon: UI_RelicIcon_15007_4
   name: Noblesse Oblige
@@ -657,7 +782,8 @@ nymph's dream:
   beta: false
   effects:
     '2':
-    - stat: hydro_dmg%
+    - note: 'text: DMG bonus'
+      stat: hydro_dmg%
       value: 0.15
   icon: UI_RelicIcon_15029_4
   name: Nymph's Dream
@@ -688,7 +814,8 @@ ocean-hued clam:
   beta: false
   effects:
     '2':
-    - stat: healing%
+    - note: 'text: stat buff'
+      stat: healing%
       value: 0.15
   icon: UI_RelicIcon_15022_4
   name: Ocean-Hued Clam
@@ -709,7 +836,8 @@ pale flame:
   beta: false
   effects:
     '2':
-    - stat: physical_dmg%
+    - note: 'text: DMG bonus'
+      stat: physical_dmg%
       value: 0.25
     '4':
     - duration: 7.0
@@ -770,7 +898,8 @@ resolution of sojourner:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_10001_4
   name: Resolution of Sojourner
@@ -779,6 +908,11 @@ resolution of sojourner:
     '4': Increases Charged Attack CRIT Rate by 30%.
 retracing bolide:
   beta: false
+  effects:
+    '2':
+    - note: 'text: stat buff'
+      stat: shield%
+      value: 0.35
   icon: UI_RelicIcon_15015_4
   name: Retracing Bolide
   text:
@@ -789,8 +923,14 @@ scarlet proof:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
+    '4':
+    - duration: 10.0
+      note: 'text: stat buff'
+      stat: cr
+      value: 0.16
   icon: UI_RelicIcon_15047_4
   name: Scarlet Proof
   text:
@@ -801,7 +941,8 @@ scholar:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
   icon: UI_RelicIcon_10012_4
   name: Scholar
@@ -828,7 +969,8 @@ shimenawa's reminiscence:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
     '4':
     - duration: 10.0
@@ -846,12 +988,32 @@ silken moon's serenade:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
     '4':
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarbloom_dmg%
       value: 0.1
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarcharged_dmg%
+      value: 0.1
+    - note: 'text: lunar reaction DMG'
+      scope: team
+      stat: lunarcrystallize_dmg%
+      value: 0.1
+    - duration: 8.0
+      note: 'text: stat buff'
+      scope: team
+      stat: em
+      value: 120.0
+    - duration: 8.0
+      note: 'text: flat stat buff'
+      scope: team
+      stat: em
+      value: 60.0
   icon: UI_RelicIcon_15042_4
   name: Silken Moon's Serenade
   text:
@@ -866,7 +1028,8 @@ song of days past:
   beta: false
   effects:
     '2':
-    - stat: healing%
+    - note: 'text: stat buff'
+      stat: healing%
       value: 0.15
   icon: UI_RelicIcon_15033_4
   name: Song of Days Past
@@ -887,11 +1050,13 @@ tenacity of the millelith:
   beta: false
   effects:
     '2':
-    - stat: hp%
+    - note: 'text: stat buff'
+      stat: hp%
       value: 0.2
     '4':
     - duration: 3.0
       note: 'text: stat buff'
+      scope: team
       stat: shield%
       value: 0.3
   icon: UI_RelicIcon_15017_4
@@ -906,7 +1071,8 @@ the exile:
   beta: false
   effects:
     '2':
-    - stat: er
+    - note: 'text: stat buff'
+      stat: er
       value: 0.2
   icon: UI_RelicIcon_10009_4
   name: The Exile
@@ -918,7 +1084,8 @@ thundering fury:
   beta: false
   effects:
     '2':
-    - stat: electro_dmg%
+    - note: 'text: DMG bonus'
+      stat: electro_dmg%
       value: 0.15
   icon: UI_RelicIcon_15005_4
   name: Thundering Fury
@@ -966,7 +1133,8 @@ unfinished reverie:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_15036_4
   name: Unfinished Reverie
@@ -981,7 +1149,8 @@ vermillion hereafter:
   beta: false
   effects:
     '2':
-    - stat: atk%
+    - note: 'text: stat buff'
+      stat: atk%
       value: 0.18
   icon: UI_RelicIcon_15023_4
   name: Vermillion Hereafter
@@ -998,7 +1167,8 @@ viridescent venerer:
   beta: false
   effects:
     '2':
-    - stat: anemo_dmg%
+    - note: 'text: DMG bonus'
+      stat: anemo_dmg%
       value: 0.15
     '4':
     - duration: 10.0
@@ -1024,7 +1194,8 @@ vourukasha's glow:
   beta: false
   effects:
     '2':
-    - stat: hp%
+    - note: 'text: stat buff'
+      stat: hp%
       value: 0.2
     '4':
     - duration: 5.0
@@ -1044,10 +1215,15 @@ wanderer's troupe:
   beta: false
   effects:
     '2':
-    - stat: em
+    - note: 'text: stat buff'
+      stat: em
+      value: 80.0
+    - note: 'text: flat stat buff'
+      stat: em
       value: 80.0
     '4':
     - note: 'text: typed DMG'
+      scope: self
       stat: ca_dmg%
       value: 0.35
   icon: UI_RelicIcon_15003_4

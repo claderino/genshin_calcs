@@ -286,14 +286,14 @@ def main():
                 continue
             raw = clean(subst(a.get("desc", ""), a.get("param_list", [])))
             text[str(pc)] = raw
-            # structured from add_props first
-            effs = []
-            for ap in a.get("add_props", []):
-                key = PROP_MAP.get(ap.get("prop_type", ""))
-                if key and ap.get("value"):
-                    effs.append({"stat": key, "value": float(ap["value"])})
+            # structured effects: prefer parsing the (param-substituted) text,
+            # which understands conditional/lunar/team-scope wording; fall back to add_props
+            effs = kitparser.parse_effect_text(raw)
             if not effs:
-                effs = kitparser.parse_effect_text(raw)
+                for ap in a.get("add_props", []):
+                    key = PROP_MAP.get(ap.get("prop_type", ""))
+                    if key and ap.get("value"):
+                        effs.append({"stat": key, "value": float(ap["value"])})
             if effs:
                 effects[str(pc)] = effs
         entry = {"name": setname, "text": text, "icon": detail.get("icon", ""), "beta": aid not in live_artifact_index}

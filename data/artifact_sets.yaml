@@ -318,6 +318,10 @@ empyrean sojourn:
       stat: er
       value: 0.2
     '4':
+    - duration: 10.0
+      note: 'text: All Elemental DMG Bonus'
+      stat: all_dmg%
+      value: 0.3
     - note: 'text: typed DMG'
       scope: self
       stat: burst_dmg%
@@ -653,16 +657,11 @@ maiden beloved:
 marechaussee hunter:
   beta: false
   effects:
-    2:
-    - stat: na_dmg%
-      value: 0.15
-    - stat: ca_dmg%
-      value: 0.15
-    4:
-    - note: 3 stacks assumed
+    '4':
+    - duration: 5.0
+      note: 'text: stat buff (future tense)'
       stat: cr
-      uptime: 1.0
-      value: 0.36
+      value: 0.12
   icon: UI_RelicIcon_15031_4
   name: Marechaussee Hunter
   text:
@@ -711,6 +710,7 @@ night of the sky's unveiling:
       value: 0.1
     - duration: 4.0
       note: 'text: stat buff'
+      scope: team
       stat: cr
       value: 0.3
   icon: UI_RelicIcon_15041_4
@@ -765,6 +765,10 @@ nymph's dream:
     - note: 'text: DMG bonus'
       stat: hydro_dmg%
       value: 0.15
+    '4':
+    - note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.07
   icon: UI_RelicIcon_15029_4
   name: Nymph's Dream
   text:

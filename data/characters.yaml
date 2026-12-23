@@ -3738,7 +3738,11 @@ candace:
     name: Returning Heiress of the Scarlet Sands
   - desc: 'When Sacred Rite: Heron''s Sanctum hits opponents, Candace''s Max HP will
       be increased by 20% for 15s.'
-    effects: []
+    effects:
+    - duration: 15.0
+      note: 'text: stat buff (future tense)'
+      stat: hp%
+      value: 0.2
     name: Moon-Piercing Brilliance
   - desc: 'Increases the Level of Sacred Rite: Wagtail''s Tide by 3.
 
@@ -4010,7 +4014,11 @@ charlotte:
   - desc: 'When using Framing: Freezing Point Composition, when Monsieur Verite hits
       1/2/3 (or more) opponents, Charlotte''s own ATK will be increased by 10%/20%/30%
       for 12s.'
-    effects: []
+    effects:
+    - duration: 12.0
+      note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.1
     name: A Duty to Pursue Truth
   - desc: 'Increases the Level of Still Photo: Comprehensive Confirmation by 3.
 
@@ -5797,7 +5805,11 @@ clorinde:
       In addition, while Night Vigil is active, the DMG Clorinde receives is decreased
       by 80% and her interruption resistance is increased. This effect will disappear
       after the Night Vigil state ends or 1s after she summons 6 Glimbright Shades.'
-    effects: []
+    effects:
+    - duration: 12.0
+      note: 'text: stat buff (future tense)'
+      stat: cr
+      value: 0.1
     name: '"And So Shall I Never Despair"'
   element: electro
   icon: UI_AvatarIcon_Clorinde
@@ -7686,7 +7698,10 @@ dehya:
       Additionally, when a Fiery Sanctum exists on the field, DMG dealt by its next
       coordinated attack will be increased by 50% when active character(s) within
       the Fiery Sanctum field are attacked.'
-    effects: []
+    effects:
+    - note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.5
     name: The Sand-Blades Glittering
   - desc: 'Increases the Level of Leonine Bite by 3.
 
@@ -10830,7 +10845,11 @@ freminet:
   - desc: After Freminet triggers Frozen, Shatter, Superconduct, or Stellar-Conduct
       against opponents, his ATK will be increased by 9% for 6s. Max 2 stacks. This
       can be triggered once every 0.3s.
-    effects: []
+    effects:
+    - duration: 6.0
+      note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.09
     name: Dance of the Snowy Moon and Flute
   - desc: 'Increases the Level of Pressurized Floe by 3.
 
@@ -10840,7 +10859,11 @@ freminet:
   - desc: After Freminet triggers Frozen, Shatter, Superconduct, or Stellar-Conduct
       against opponents, his CRIT DMG will be increased by 12% for 6s. Max 3 stacks.
       This can be triggered once every 0.3s.
-    effects: []
+    effects:
+    - duration: 6.0
+      note: 'text: stat buff (future tense)'
+      stat: cd
+      value: 0.12
     name: Moment of Waking and Resolve
   element: cryo
   icon: UI_AvatarIcon_Freminet
@@ -11157,6 +11180,7 @@ furina:
       is 140%.
     effects:
     - note: 'text: stat buff'
+      scope: team
       stat: hp%
       value: 2.5
     name: '"A Woman Adapts Like Duckweed in Water"'
@@ -11490,7 +11514,11 @@ gaming:
     name: Bringer of Blessing
   - desc: When Gaming receives healing and this instance of healing overflows, his
       ATK will be increased by 20% for 5s.
-    effects: []
+    effects:
+    - duration: 5.0
+      note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.2
     name: Plum Blossoms Underfoot
   - desc: 'Increases the Level of Bestial Ascent by 3.
 
@@ -12309,6 +12337,7 @@ hu tao:
     effects:
     - duration: 15.0
       note: 'text: stat buff'
+      scope: team
       stat: cr
       value: 0.12
     name: Garden of Eternal Rest
@@ -13627,10 +13656,12 @@ jahoda:
     effects:
     - duration: 20.0
       note: 'text: stat buff'
+      scope: team
       stat: cr
       value: 0.05
     - duration: 20.0
       note: 'text: stat buff'
+      scope: team
       stat: cd
       value: 0.4
     name: The Littlest Luck
@@ -15355,7 +15386,10 @@ kaveh:
   constellations:
   - desc: Within 3s after using Artistic Ingenuity, Kaveh's Dendro RES and Incoming
       Healing Bonus will be increased by 50% and 25% respectively.
-    effects: []
+    effects:
+    - note: 'text: stat buff (future tense)'
+      stat: healing%
+      value: 0.5
     name: Sublime Salutations
   - desc: Kaveh's Normal Attack SPD increases by 15% during Painted Dome.
     effects: []
@@ -16232,7 +16266,11 @@ kirara:
     name: A Thousand Miles in a Day
   - desc: All nearby party members gain a 12% All Elemental DMG Bonus for 15s after
       Kirara uses her Elemental Skill or Burst.
-    effects: []
+    effects:
+    - duration: 15.0
+      note: 'text: All Elemental DMG Bonus'
+      stat: all_dmg%
+      value: 0.12
     name: Countless Sights to See
   element: dendro
   icon: UI_AvatarIcon_Momoka
@@ -16500,7 +16538,12 @@ klee:
     effects: []
     name: Chained Reactions
   - desc: Being hit by Jumpy Dumpty's mines decreases opponents' DEF by 23% for 10s.
-    effects: []
+    effects:
+    - duration: 10.0
+      note: 'text: DEF shred'
+      scope: enemy
+      stat: enemy_def_shred
+      value: 0.23
     name: Explosive Frags
   - desc: 'Increases the Level of Jumpy Dumpty by 3.
 
@@ -19957,7 +20000,11 @@ mavuika:
       Additionally, when Mavuika is riding her Flamestrider and is not in combat,
       when her Nightsoul points drop to 5, she will gain 80 Nightsoul points. This
       effect can trigger once every 15s.'
-    effects: []
+    effects:
+    - note: 'text: DEF shred'
+      scope: enemy
+      stat: enemy_def_shred
+      value: 0.2
     name: '"Humanity''s Name" Unfettered'
   element: pyro
   icon: UI_AvatarIcon_Mavuika
@@ -21967,7 +22014,10 @@ nefer:
   - desc: The Base DMG for Lunar-Bloom reactions caused by Nefer's {LINK#N11220002}Phantasm
       Performance{/LINK} is increased by 60% of her Elemental Mastery. This effect
       is also boosted by {LINK#N11220003}Veil of Falsehood{/LINK}.
-    effects: []
+    effects:
+    - note: 'text: lunar base DMG +X% of EM (added to talent mult)'
+      stat: lunarbloom_base_em
+      value: 0.6
     name: Planning Breeds Success
   - desc: 'Enhances the effects of the Ascension Talent {LINK#P1222101}A Wager of
       Moonlight{/LINK}: Extends {LINK#N11220003}Veil of Falsehood{/LINK}''s duration
@@ -24270,7 +24320,12 @@ pingmo:
     name: Amidst the Flowers, Returning Clouds Know Me Not
   - desc: '{LINK#N11420003}Enigmas{/LINK} will also decrease nearby opponents'' DEF
       by 30% for 6s when they manifest.'
-    effects: []
+    effects:
+    - duration: 6.0
+      note: 'text: DEF shred'
+      scope: enemy
+      stat: enemy_def_shred
+      value: 0.3
     name: Winds Rippling Through Lush Waters
   - desc: 'Increases the Level of {LINK#S11265}Threefold Heart-Strings{/LINK} by 3.
 
@@ -32779,7 +32834,11 @@ xianyun:
       0.4s.
 
       You must first unlock the Ascension Talent "Consider, the Adeptus in Her Realm."'
-    effects: []
+    effects:
+    - duration: 15.0
+      note: 'text: stat buff (future tense)'
+      stat: atk%
+      value: 0.2
     name: Aloof From the World
   - desc: 'Increases the Level of Stars Gather at Dusk by 3.
 
@@ -33313,6 +33372,7 @@ xilonen:
       ·Electro: Restore 25 Energy, decrease Elemental Burst CD by 6s.'
     effects:
     - note: 'text: stat buff'
+      scope: team
       stat: atk%
       value: 0.45
     - note: 'text: stat buff'

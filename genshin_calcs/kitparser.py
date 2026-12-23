@@ -127,8 +127,8 @@ def parse_effect_text(text: str) -> list[dict]:
         out.append(eff)
 
     def scope_at(pos: int, matched: str = "") -> str | None:
-        ctx = (t[max(0, pos - 120):pos] + matched).lower()
-        return "team" if "party member" in ctx else None
+        ctx = (t[max(0, pos - 150):pos] + matched + t[pos + len(matched):pos + len(matched) + 100]).lower()
+        return "team" if re.search(r"party member|nearby|allies", ctx) else None
 
     # --- lunar reaction words (KQM lunar guide) ---
     lunar_words = {
@@ -172,6 +172,41 @@ def parse_effect_text(text: str) -> list[dict]:
         t, re.I,
     ):
         add_lunar(m.group(1), "elevation", float(m.group(2)) / 100.0, "text: lunar elevation")
+
+    # --- All Elemental DMG Bonus ("X% All Elemental DMG Bonus") ---
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s*all\s+elemental\s+dmg\s+bonus", t, re.I):
+        out.append({"stat": "all_dmg%", "value": float(m.group(1)) / 100.0, "note": "text: All Elemental DMG Bonus"})
+    # future-tense stat buffs: "X will be increased by Y%"
+    for m in re.finditer(_STAT_WORDS_RE + r"\s+will\s+be\s+increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        add_stat(m.group(1), float(m.group(2)), True, "text: stat buff (future tense)", scope_at(m.start(), m.group(0)), (m.start(), m.end()))
+    # enemy DEF shred / DEF ignore
+    for m in re.finditer(r"decreas\w*[^.]*?def(?:ense)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        out.append({"stat": "enemy_def_shred", "value": float(m.group(1)) / 100.0, "scope": "enemy", "note": "text: DEF shred"})
+    for m in re.finditer(r"ignor\w*\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+opponent'?s\s+)?def(?:ense)?\b", t, re.I):
+        out.append({"stat": "enemy_def_shred", "value": float(m.group(1)) / 100.0, "scope": "enemy", "note": "text: DEF ignore"})
+    # paired-element RES shred: "Pyro and Electro RES decreased by X%" -> both elements
+    for m in re.finditer(r"decreas\w*[^.]*?((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s*(?:,|and|/)\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\s+res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        for el in re.findall(r"(pyro|hydro|anemo|electro|cryo|geo|dendro|physical)", m.group(1), re.I):
+            out.append({"stat": f"enemy_res_shred:{el.lower()}", "value": float(m.group(2)) / 100.0, "scope": "enemy", "note": "text: RES shred (paired)"})
+    # DMG bonus scaling off another stat: "DMG increased by X% of EM/ATK/DEF/Max HP (up to Y%)"
+    for m in re.finditer(r"dmg[^.]{0,60}?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+|her\s+|his\s+)?(elemental\s+mastery|atk|attack|max\s+hp|def(?:ense)?)", t, re.I):
+        if re.search(r"attack|skill|burst|plunge|stele|resonance|befall|nail|slash|orb|flower|construct|wave", t[max(0, m.start() - 60):m.start()], re.I):
+            continue  # typed/proper-noun subject ("Planet Befall's DMG +33% of HP") - not a global dmg-from-stat
+        base = {"elemental mastery": "em", "atk": "atk", "attack": "atk", "max hp": "hp", "defense": "def", "def": "def"}[re.sub(r"\s+", " ", m.group(2).lower())]
+        capm = re.search(r"up?\s*to\s+(\d+(?:\.\d+)?)\s*%", t[m.end():m.end() + 80], re.I)
+        eff = {"stat": f"all_dmg_from_{base}", "value": float(m.group(1)) / 100.0, "note": "text: DMG +X% of " + base}
+        if capm:
+            eff["cap"] = float(capm.group(1)) / 100.0
+        out.append(eff)
+    # ATK/ER from EM
+    for m in re.finditer(r"atk(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+)?elemental\s+mastery", t, re.I):
+        out.append({"stat": "atk_from_em", "value": float(m.group(1)) / 100.0, "note": "text: ATK from EM"})
+    for m in re.finditer(r"energy\s+recharge\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+)?elemental\s+mastery", t, re.I):
+        out.append({"stat": "er_from_em", "value": float(m.group(1)) / 100.0, "note": "text: ER from EM"})
+    # typed CRIT Rate: "Elemental Skill/Burst CRIT Rate +X%"
+    for m in re.finditer(r"(elemental\s+skill|elemental\s+burst|skill|burst)\s+crit\s+rate\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        key = "skill" if "skill" in m.group(1).lower() else "burst"
+        out.append({"stat": f"{key}_cr", "value": float(m.group(2)) / 100.0, "note": "text: typed CRIT Rate"})
 
     # --- "Base DMG ... increased by X% of EM" on a lunar reaction -> added to talent mult per EM ---
     for m in re.finditer(
@@ -245,7 +280,7 @@ def parse_effect_text(text: str) -> list[dict]:
     _TYPED = {**{e: e for e in ("pyro", "hydro", "anemo", "electro", "cryo", "geo", "dendro", "physical", "all")},
               **_REACTION_WORDS}
     _TYPED_RE = r"(hyperbloom|electro[- ]charged|superconduct|overloaded|vaporize|overload|burgeon|shattered|aggravate|burning|swirl|melt|bloom|spread|vape|pyro|hydro|anemo|electro|cryo|geo|dendro|physical|all)"
-    for m in re.finditer(_TYPED_RE + r"\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+    for m in re.finditer(_TYPED_RE + r"\s+dmg(?:\s+bonus)?\s+(?:is\s+)?(?:increas\w*\s+)?by\s+(\d+(?:\.\d+)?)\s*%(?!\s*of\s+(?:max\s+hp|elemental\s+mastery|atk|def))", t, re.I):
         prev = t[max(0, m.start() - 60):m.start()]
         if re.search(r"(hyper|lunar)\s*[- ]?$", prev[-12:], re.I):
             continue  # part of Hyperbloom / Lunar-Bloom etc.

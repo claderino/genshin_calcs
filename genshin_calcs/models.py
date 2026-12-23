@@ -19,6 +19,7 @@ class Effect:
     stat: str
     value: float
     scope: str = "self"
+    cap: float = 0.0  # optional cap for *_from_* derived stats
     target: str | None = None
     uptime: float = 1.0
     note: str = ""

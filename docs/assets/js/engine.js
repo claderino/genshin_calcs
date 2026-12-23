@@ -158,6 +158,38 @@
     const re3c = /elemental\s+mastery\s+of\s+(?:all\s+nearby\s+)?party\s+members[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+the\s+equip\w*\s+character'?s\s+max\s*hp/gi;
     while ((m = re3c.exec(t))) out.push({ stat: "em_from_hp", value: parseFloat(m[1]) / 100, scope: "team", note: "text: EM from Max HP (team)" });
 
+    // "X% All Elemental DMG Bonus"
+    { const re = /(\d+(?:\.\d+)?)\s*%\s*all\s+elemental\s+dmg\s+bonus/gi;
+      while ((m = re.exec(t))) out.push({ stat: "all_dmg%", value: parseFloat(m[1]) / 100, note: "text: All Elemental DMG Bonus" }); }
+    // future-tense stat buffs
+    { const re = new RegExp(STAT_WORDS_RE + "\s+will\s+be\s+increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", "gi");
+      while ((m = re.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff (future tense)", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; } }
+    // enemy DEF shred / ignore
+    { const re = /decreas\w*[^.]*?def(?:ense)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+      while ((m = re.exec(t))) out.push({ stat: "enemy_def_shred", value: parseFloat(m[1]) / 100, scope: "enemy", note: "text: DEF shred" }); }
+    { const re = /ignor\w*\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+opponent'?s\s+)?def(?:ense)?/gi;
+      while ((m = re.exec(t))) out.push({ stat: "enemy_def_shred", value: parseFloat(m[1]) / 100, scope: "enemy", note: "text: DEF ignore" }); }
+    // paired-element RES shred
+    { const re = /decreas\w*[^.]*?((?:(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s*(?:,|and|\/)\s*)+(?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical))\s+res[^.]*?by\s+(\d+(?:\.\d+)?)\s*%/gi;
+      while ((m = re.exec(t))) for (const el of m[1].match(/pyro|hydro|anemo|electro|cryo|geo|dendro|physical/gi)) out.push({ stat: "enemy_res_shred:" + el.toLowerCase(), value: parseFloat(m[2]) / 100, scope: "enemy", note: "text: RES shred (paired)" }); }
+    // DMG +X% of EM/ATK/DEF/Max HP (cap Y%)
+    { const re = /dmg[^.]{0,60}?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+|her\s+|his\s+)?(elemental\s+mastery|atk|attack|max\s+hp|def(?:ense)?)/gi;
+      while ((m = re.exec(t))) {
+        if (/attack|skill|burst|plunge|stele|resonance|befall|nail|slash|orb|flower|construct|wave/i.test(t.slice(Math.max(0, m.index - 60), m.index))) continue;
+        const base = ({ "elemental mastery": "em", "atk": "atk", "attack": "atk", "max hp": "hp", "defense": "def", "def": "def" })[m[2].toLowerCase().replace(/\s+/g, " ")] || "em";
+        const cm = /up?\s*to\s+(\d+(?:\.\d+)?)\s*%/.exec(t.slice(m.index + m[0].length, m.index + m[0].length + 80));
+        const eff = { stat: "all_dmg_from_" + base, value: parseFloat(m[1]) / 100, note: "text: DMG +X% of " + base };
+        if (cm) eff.cap = parseFloat(cm[1]) / 100;
+        out.push(eff);
+      } }
+    // ATK/ER from EM
+    { const re = /atk(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+)?elemental\s+mastery/gi;
+      while ((m = re.exec(t))) out.push({ stat: "atk_from_em", value: parseFloat(m[1]) / 100, note: "text: ATK from EM" }); }
+    { const re = /energy\s+recharge\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:the\s+wielder'?s\s+|their\s+)?elemental\s+mastery/gi;
+      while ((m = re.exec(t))) out.push({ stat: "er_from_em", value: parseFloat(m[1]) / 100, note: "text: ER from EM" }); }
+    // typed CRIT Rate
+    { const re = /(elemental\s+skill|elemental\s+burst|skill|burst)\s+crit\s+rate\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
+      while ((m = re.exec(t))) { const key = m[1].toLowerCase().includes("skill") ? "skill" : "burst"; out.push({ stat: key + "_cr", value: parseFloat(m[2]) / 100, note: "text: typed CRIT Rate" }); } }
     // "Base DMG ... increased by X% of ... Elemental Mastery" (lunar -> added to talent mult per EM)
     const reBE = /base\s+dmg[^.]*?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%\s*of\s+(?:\w+\s+)?elemental\s+mastery/gi;
     while ((m = reBE.exec(t))) {
@@ -223,8 +255,9 @@
     }
 
     const scopeAt = (pos, matched) => {
-      const ctx = (t.slice(Math.max(0, pos - 120), pos) + (matched || "")).toLowerCase();
-      return ctx.includes("party member") ? "team" : undefined;
+      const m = matched || "";
+      const ctx = (t.slice(Math.max(0, pos - 150), pos) + m + t.slice(pos + m.length, pos + m.length + 100)).toLowerCase();
+      return /party member|nearby|allies/.test(ctx) ? "team" : undefined;
     };
     const re8 = new RegExp(STAT_WORDS_RE + "\\s+(?:is\\s+)?increas\\w*\\s+by\\s+(?:an\\s+additional\\s+)?(\\d+(?:\\.\\d+)?)\\s*%(?!\\s*/\\s*\\d)", "gi");
     while ((m = re8.exec(t))) { const e = addStat(m[1], parseFloat(m[2]), true, "text: stat buff", [m.index, m.index + m[0].length]); const sc = scopeAt(m.index, m[0]); if (sc && e) e.scope = sc; }
@@ -268,7 +301,7 @@
   const effectFromDict = (d) => ({
     stat: String(d.stat), value: Number(d.value), scope: d.scope || "self",
     target: d.target ?? null, uptime: d.uptime ?? 1.0, note: d.note || "",
-    duration: d.duration != null ? Number(d.duration) : 0,
+    duration: d.duration != null ? Number(d.duration) : 0, cap: d.cap != null ? Number(d.cap) : 0,
   });
   const weaponFromDict = (d, level) => {
     d = d || {};
@@ -488,6 +521,12 @@
     if (s.atk_from_hp) atk += Math.min(s.atk_from_hp * hp, 4.0 * baseAtkTotal);
     if (s.atk_from_er) atk += Math.min(s.atk_from_er * Math.max(0, (s.er || 0) - 1.0), 0.80) * baseAtkTotal;
     if (s.em_from_hp) s.em = (s.em || 0) + s.em_from_hp * hp;
+    if (s.atk_from_em) atk += Math.min(s.atk_from_em * (s.em || 0), 0.80) * baseAtkTotal;
+    if (s.er_from_em) s.er = (s.er || 1.0) + s.er_from_em * (s.em || 0);
+    for (const base of ["em", "atk", "hp", "def"]) {
+      const k = "all_dmg_from_" + base;
+      if (s[k]) s["all_dmg%"] = (s["all_dmg%"] || 0) + s[k] * (base === "em" ? (s.em || 0) : base === "atk" ? atk : base === "hp" ? hp : def);
+    }
     s.hp = hp; s.def = def; s.atk = atk; s.base_atk = baseAtkTotal;
     s.cr = Math.min(1, s.cr || 0);
     return [s, enemyMods];

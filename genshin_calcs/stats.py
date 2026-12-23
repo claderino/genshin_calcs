@@ -23,7 +23,7 @@ FLAT_STATS = {"hp", "atk", "def", "em"} | {
     f"{r}_base_em" for r in C.LUNAR_REACTIONS
 }
 # derived stats that convert another stat into EM (e.g. Key of Khaj-Nisut)
-DERIVED_STATS = {"em_from_hp"}
+DERIVED_STATS = {"em_from_hp", "atk_from_em", "er_from_em", "all_dmg_from_em", "all_dmg_from_atk", "all_dmg_from_hp", "all_dmg_from_def"}
 
 
 def base_stats() -> dict:
@@ -218,8 +218,20 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
         atk += min(s["atk_from_er"] * er_excess, 0.80) * base_atk_total
     if s.get("em_from_hp"):
         s["em"] = s.get("em", 0.0) + s["em_from_hp"] * hp
+    if s.get("atk_from_em"):
+        atk += min(s["atk_from_em"] * s.get("em", 0.0), 0.80) * base_atk_total
+    if s.get("er_from_em"):
+        s["er"] = s.get("er", 1.0) + s["er_from_em"] * s.get("em", 0.0)
+    for base in ("em", "atk", "hp", "def"):
+        k = f"all_dmg_from_{base}"
+        if s.get(k):
+            pass  # resolved after final stats below
     s["hp"], s["def"], s["atk"] = hp, def_, atk
     s["base_atk"] = base_atk_total
+    for base, stat in (("em", s.get("em", 0.0)), ("atk", atk), ("hp", hp), ("def", def_)):
+        k = f"all_dmg_from_{base}"
+        if s.get(k):
+            s["all_dmg%"] = s.get("all_dmg%", 0.0) + s[k] * stat
     s["cr"] = min(1.0, s.get("cr", 0.0))
     return s, enemy_mods
 

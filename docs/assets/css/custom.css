@@ -77,7 +77,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .calc-layout { grid-template-columns: 1fr; } }
 
 /* character cards flow side-by-side, wrapping to a new row when out of space */
-#gc-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; align-items: start; }
+#gc-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 12px; align-items: start; }
 #gc-chars > * { min-width: 0; }
 #gc-chars .char-card { margin-bottom: 0; }
 
@@ -330,3 +330,40 @@ details summary:hover { color: var(--text); }
 #gc-report-card .result-char > summary { background: linear-gradient(90deg, var(--elem, #5b8def), transparent 78%); }
 #gc-report-card .chip.dmg { border-color: var(--elem, #5b8def); }
 #gc-report-card .chip { border-color: #2a3350; }
+
+/* ---------- team rotation node editor ---------- */
+#gc-rot-canvas {
+  position: relative; overflow: auto; border: 1px dashed var(--card-border-hi);
+  border-radius: 10px; background:
+    radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    rgba(11,14,21,0.5);
+  min-height: 210px; max-height: 420px; touch-action: none;
+}
+.rot-edges { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.rot-edge { fill: none; stroke: #8db9ff; stroke-width: 2; opacity: 0.85; }
+.rot-node {
+  position: absolute; width: 200px; z-index: 2;
+  background: var(--card); border: 1px solid var(--card-border); border-top: 3px solid var(--accent);
+  border-radius: 10px; box-shadow: var(--glow); overflow: visible;
+}
+.rot-node.linking { outline: 2px solid #f0b429; }
+.rot-node-head {
+  display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.05); border-radius: 9px 9px 0 0; cursor: grab;
+}
+.rot-node-head:active { cursor: grabbing; }
+.rot-drag { color: var(--text-dim); font-size: 12px; cursor: grab; user-select: none; }
+.rot-node-head select { padding: 3px 5px; font-size: 12px; }
+.rot-node-body { padding: 7px 8px; display: grid; gap: 6px; }
+.rot-node-body label.f { font-size: 11px; min-width: 0; }
+.rot-hold { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+.rot-hold input { width: auto; }
+.port {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; border-radius: 50%; font-size: 8px; line-height: 18px; text-align: center;
+  background: #0b0e15; border: 1px solid var(--card-border-hi); color: #8db9ff; cursor: pointer; z-index: 3;
+}
+.port:hover { border-color: #f0b429; color: #f0b429; }
+.port.out { right: -9px; }
+.port.in { left: -9px; }
+.rot-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 13px; text-align: center; padding: 0 30px; }

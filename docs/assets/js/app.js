@@ -52,29 +52,72 @@
         <button class="ghost small" id="gc-share" title="copy share link">share link</button>
       </div>
       <details class="teamrot-box" ${state.team_rotation.steps.length ? "open" : ""}>
-        <summary>Team rotation (optional — one shared timeline across characters; overrides per-character rotation timing)</summary>
+        <summary>Team rotation — node editor (optional; one shared timeline across characters, overrides per-character rotation timing. Click a node's right port, then another node's left port, to connect flow)</summary>
         <div class="row" style="margin:8px 0">
           <label class="f" style="max-width:140px">Total time (s)<input data-path="team_rotation.time" type="number" min="0" step="0.5" value="${state.team_rotation.time || 0}"></label>
-          <button class="ghost small" data-act="add-tstep">+ add step</button>
+          <button class="ghost small" data-act="add-tstep">+ add node</button>
+          <span style="font-size:11px;color:var(--text-dim);align-self:center">drag nodes by their header · ⠿ = drag · ▶ = flow out · ◀ = flow in</span>
         </div>
-        <div class="table-scroll"><table class="hits"><thead><tr><th>#</th><th>character</th><th>action (from that character's rotation)</th><th>time (s, 0=auto)</th><th></th></tr></thead>
-        <tbody>
-        ${state.team_rotation.steps.map((s, k) => {
-          const ch = state.characters.find((c) => c.name === s.character);
-          const acts = ch ? ch.rotation.actions.map((a) => a.name) : [];
-          return `<tr>
-            <td>${k + 1}</td>
-            <td><select data-path="team_rotation.steps.${k}.character">
-              ${state.characters.map((c) => `<option value="${esc(c.name)}" ${c.name === s.character ? "selected" : ""}>${esc(c.name || "?")}</option>`).join("")}
-            </select></td>
-            <td><input data-path="team_rotation.steps.${k}.action" list="tsacts-${k}" value="${esc(s.action)}">
-              <datalist id="tsacts-${k}">${acts.map((a) => `<option value="${esc(a)}">`).join("")}</datalist></td>
-            <td><input data-path="team_rotation.steps.${k}.time" type="number" min="0" step="0.1" value="${s.time || 0}" style="width:80px"></td>
-            <td><button class="danger small" data-act="del-tstep" data-i="${k}">✕</button></td>
-          </tr>`;
-        }).join("")}
-        </tbody></table></div>
+        ${rotCanvasHtml()}
       </details></div>`;
+  }
+
+  const ROT_NODE_W = 200, ROT_NODE_H = 118;
+  function rotEdgesHtml() {
+    const steps = state.team_rotation.steps;
+    steps.forEach((st, k) => F.ensureNodeMeta(st, k));
+    const byId = {}; steps.forEach((st) => (byId[st.id] = st));
+    const paths = [];
+    for (const st of steps) {
+      const t = st.next && byId[st.next];
+      if (!t) continue;
+      const x1 = st.x + ROT_NODE_W, y1 = st.y + ROT_NODE_H / 2;
+      const x2 = t.x, y2 = t.y + ROT_NODE_H / 2;
+      const mx = (x1 + x2) / 2;
+      paths.push(`<path class="rot-edge" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" marker-end="url(#rot-arrow)"/>`);
+    }
+    const w = Math.max(600, ...steps.map((st) => st.x + ROT_NODE_W + 40));
+    const h = Math.max(200, ...steps.map((st) => st.y + ROT_NODE_H + 40));
+    return `<svg class="rot-edges" width="${w}" height="${h}" style="width:${w}px;height:${h}px">
+      <defs><marker id="rot-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8db9ff"/></marker></defs>
+      ${paths.join("")}
+    </svg>`;
+  }
+
+  function rotCanvasHtml() {
+    const steps = state.team_rotation.steps;
+    steps.forEach((st, k) => F.ensureNodeMeta(st, k));
+    const h = Math.max(210, ...steps.map((st) => st.y + ROT_NODE_H + 30), 210);
+    const nodes = steps.map((st, k) => {
+      const ch = state.characters.find((c) => c.name === st.character);
+      const acts = ch ? ch.rotation.actions.map((a) => a.name) : [];
+      const col = ch ? (F.ELEMENT_COLORS[ch.element] || "#5b8def") : "#5b8def";
+      const base = st.action && st.action.startsWith("h") ? st.action.slice(1) : st.action;
+      const holdAlt = acts.includes("h" + base) ? "h" + base : null;
+      const tapAlt = st.action && st.action.startsWith("h") && acts.includes(st.action.slice(1)) ? st.action.slice(1) : null;
+      const showHold = !!(holdAlt || tapAlt);
+      return `<div class="rot-node" data-id="${esc(st.id)}" style="left:${st.x}px;top:${st.y}px;border-color:${col}">
+        <div class="rot-node-head" style="background:${col}26">
+          <span class="rot-drag" title="drag node">⠿</span>
+          <select data-path="team_rotation.steps.${k}.character" style="min-width:0;flex:1">
+            ${state.characters.map((c) => `<option value="${esc(c.name)}" ${c.name === st.character ? "selected" : ""}>${esc(c.name || "?")}</option>`).join("")}
+          </select>
+          <button class="danger small" data-act="del-tstep" data-i="${k}" title="delete node">✕</button>
+        </div>
+        <div class="rot-node-body">
+          <label class="f">action<input data-path="team_rotation.steps.${k}.action" list="tsacts-${k}" value="${esc(st.action)}" placeholder="E, Q, N2, CA…"></label>
+          <datalist id="tsacts-${k}">${acts.map((a) => `<option value="${esc(a)}">`).join("")}</datalist>
+          <div class="row" style="gap:6px">
+            ${showHold ? `<label class="rot-hold" title="tap / hold variant"><input type="checkbox" data-act="hold-step" data-i="${k}" ${st.action && st.action.startsWith("h") ? "checked" : ""}> hold</label>` : ""}
+            <label class="f" style="max-width:86px">time(s)<input data-path="team_rotation.steps.${k}.time" type="number" min="0" step="0.1" value="${st.time || 0}"></label>
+          </div>
+        </div>
+        <div class="port out" data-act="port-out" data-i="${k}" title="flow out — click, then a left port">▶</div>
+        <div class="port in" data-act="port-in" data-i="${k}" title="flow in">◀</div>
+      </div>`;
+    }).join("");
+    return `<div id="gc-rot-canvas" style="height:${h}px">${rotEdgesHtml()}${nodes}
+      ${steps.length === 0 ? `<div class="rot-empty">no nodes yet — click “+ add node”, pick a character and an action, then connect nodes with the ▶ / ◀ ports</div>` : ""}</div>`;
   }
 
   function mainsHtml(c, i) {
@@ -384,6 +427,7 @@
   document.addEventListener("change", (e) => {
     const p = e.target.dataset && e.target.dataset.path;
     if (!p) return;
+    if (/^team_rotation\.steps\.\d+\.character$/.test(p)) { render(); return; }
     const m = p.match(/^characters\.(\d+)\.name$/);
     if (!m) return;
     const i = Number(m[1]);
@@ -400,6 +444,31 @@
     }
   });
 
+  let pendingPort = null;
+
+  // node dragging (delegated so it survives re-renders)
+  document.addEventListener("mousedown", (e) => {
+    const head = e.target.closest && e.target.closest(".rot-node-head");
+    if (!head || e.target.closest("select,button,input")) return;
+    const nodeEl = head.closest(".rot-node");
+    const id = nodeEl.dataset.id;
+    const st = state.team_rotation.steps.find((x) => x.id === id);
+    if (!st) return;
+    e.preventDefault();
+    const rect = el("gc-rot-canvas").getBoundingClientRect();
+    const ox = e.clientX - rect.left - st.x, oy = e.clientY - rect.top - st.y;
+    const move = (ev) => {
+      st.x = Math.max(0, Math.round(ev.clientX - rect.left - ox));
+      st.y = Math.max(0, Math.round(ev.clientY - rect.top - oy));
+      nodeEl.style.left = st.x + "px"; nodeEl.style.top = st.y + "px";
+      const svg = document.querySelector("#gc-rot-canvas .rot-edges");
+      if (svg) svg.outerHTML = rotEdgesHtml();
+    };
+    const up = () => { document.removeEventListener("mousemove", move); document.removeEventListener("mouseup", up); };
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", up);
+  });
+
   document.addEventListener("click", (e) => {
     const act = e.target.dataset && e.target.dataset.act;
     if (!act) return;
@@ -412,8 +481,47 @@
     if (act === "del-action") { state.characters[i].rotation.actions.splice(a, 1); render(); }
     if (act === "add-hit") { state.characters[i].rotation.actions[a].hits.push({ kit: "", label: "", mult: 1, element: "physical", scaling: "atk", dmg_type: "other", reaction: "", reaction_uptime: 1 }); render(); }
     if (act === "del-hit") { state.characters[i].rotation.actions[a].hits.splice(j, 1); render(); }
-    if (act === "add-tstep") { state.team_rotation.steps.push({ character: state.characters[0] ? state.characters[0].name : "", action: "", time: 0 }); render(); }
-    if (act === "del-tstep") { state.team_rotation.steps.splice(i, 1); render(); }
+    if (act === "add-tstep") {
+      const n = state.team_rotation.steps.length;
+      const st = { character: state.characters[0] ? state.characters[0].name : "", action: "", time: 0 };
+      F.ensureNodeMeta(st, n);
+      st.x = 16 + (n * 216) % 840; st.y = 24 + Math.floor((n * 216) / 840) * 150;
+      state.team_rotation.steps.push(st);
+      // auto-chain to the previous node so flow is obvious
+      if (n > 0) state.team_rotation.steps[n - 1].next = st.id;
+      render();
+    }
+    if (act === "del-tstep") {
+      const removed = state.team_rotation.steps.splice(i, 1)[0];
+      state.team_rotation.steps.forEach((st) => { if (st.next === removed.id) st.next = null; });
+      render();
+    }
+    if (act === "port-out") {
+      if (pendingPort === i) { pendingPort = null; }
+      else { pendingPort = i; }
+      document.querySelectorAll(".rot-node").forEach((n) => n.classList.toggle("linking", false));
+      if (pendingPort != null) {
+        const eln = document.querySelector(`.rot-node[data-id="${state.team_rotation.steps[i].id}"]`);
+        if (eln) eln.classList.add("linking");
+      }
+    }
+    if (act === "port-in") {
+      if (pendingPort != null && pendingPort !== i) {
+        const from = state.team_rotation.steps[pendingPort], to = state.team_rotation.steps[i];
+        state.team_rotation.steps.forEach((st) => { if (st !== from && st.next === to.id) st.next = null; }); // one predecessor
+        from.next = to.id;
+        pendingPort = null;
+        render();
+      } else { pendingPort = null; document.querySelectorAll(".rot-node.linking").forEach((n) => n.classList.remove("linking")); }
+    }
+    if (act === "hold-step") {
+      const st = state.team_rotation.steps[i];
+      const ch = state.characters.find((c) => c.name === st.character);
+      const acts = ch ? ch.rotation.actions.map((a) => a.name) : [];
+      if (st.action && st.action.startsWith("h") && acts.includes(st.action.slice(1))) st.action = st.action.slice(1);
+      else if (acts.includes("h" + st.action)) st.action = "h" + st.action;
+      render();
+    }
   });
 
   document.addEventListener("DOMContentLoaded", () => {

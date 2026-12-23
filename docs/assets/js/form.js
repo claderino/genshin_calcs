@@ -161,12 +161,39 @@
     if (st.team_rotation && st.team_rotation.steps && st.team_rotation.steps.length) {
       out.team_rotation = {
         time: Number(st.team_rotation.time) || 0,
-        steps: st.team_rotation.steps.filter((s) => s.character && s.action).map((s) => ({
+        steps: F.orderedSteps(st.team_rotation.steps).filter((s) => s.character && s.action).map((s) => ({
           character: s.character, action: s.action, time: Number(s.time) || 0,
         })),
       };
     }
     return out;
+  };
+
+  // node-editor helpers: steps carry {id, x, y, next}; playback order follows `next` links
+  let uidCounter = 1;
+  F.nextNodeId = function () { return "n" + Date.now().toString(36) + (uidCounter++); };
+  F.ensureNodeMeta = function (s, k) {
+    if (!s.id) s.id = F.nextNodeId();
+    if (s.x == null) s.x = 16 + k * 216;
+    if (s.y == null) s.y = 24 + (k % 2) * 8;
+    if (s.next == null) s.next = null;
+    return s;
+  };
+  F.orderedSteps = function (steps) {
+    steps.forEach((s, k) => F.ensureNodeMeta(s, k));
+    const hasIncoming = new Set(steps.filter((s) => s.next).map((s) => s.next));
+    const starts = steps.filter((s) => !hasIncoming.has(s.id));
+    const ordered = [], visited = new Set();
+    const walk = (s) => {
+      let cur = s;
+      while (cur && !visited.has(cur.id)) {
+        visited.add(cur.id); ordered.push(cur);
+        cur = steps.find((x) => x.id === cur.next) || null;
+      }
+    };
+    starts.forEach(walk);
+    steps.forEach((s) => { if (!visited.has(s.id)) { visited.add(s.id); ordered.push(s); } });
+    return ordered;
   };
 
   function charFromYaml(c, db) {
@@ -273,7 +300,11 @@
       characters: (obj.characters || []).map((c) => charFromYaml(c, db)),
       team_rotation: {
         time: Number(tr.time || 0),
-        steps: (tr.steps || []).map((s) => ({ character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0) })),
+        steps: (tr.steps || []).map((s, k) => {
+          const st = { character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0) };
+          F.ensureNodeMeta(st, k);
+          return st;
+        }),
       },
     };
   };

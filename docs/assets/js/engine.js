@@ -34,6 +34,7 @@
   GC.emBonusAdditive = (em) => 5.0 * em / (em + 1200.0);
   GC.reactionBonusStat = (r) => r + "_dmg%";
   GC.reactionBaseStat = (r) => r + "_base%";
+  GC.reactionCritStats = (r) => [r + "_cr", r + "_cd"];
 
   GC.resonanceEffects = function (elements) {
     const counts = {};
@@ -266,6 +267,7 @@
       ...GC.ELEMENTS.map((e) => e + "_dmg%"),
       ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_dmg%"),
       ...Object.keys(GC.TRANSFORMATIVE_COEF).map((r) => r + "_base%"),
+      ...Object.keys(GC.TRANSFORMATIVE_COEF).flatMap((r) => [r + "_cr", r + "_cd"]),
       ...Object.keys(GC.AMPLIFYING).map((r) => r + "_dmg%"),
       ...Object.keys(GC.ADDITIVE_COEF).map((r) => r + "_dmg%"),
     ].forEach((k) => (s[k] = s[k] || 0));
@@ -423,6 +425,7 @@
       // flat EM damage considered transformative reaction DMG:
       // scales with base bonus + reaction bonus and RES, but not EM bonus / DEF / crit
       reactionAdd = p.mult * p.em * (1 + (p.baseBonus || 0)) * (1 + (p.rb || 0)) * p.resM * p.uptime;
+      if (p.reactionCrit) reactionAdd *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
       return { raw: p.mult * p.em, crit: 1, def: 1, res: p.resM, reaction_mult: 1, reaction_add: reactionAdd, total: reactionAdd };
     }
     const raw = p.scalingStat * p.mult * (1 + p.dmgBonus);
@@ -436,7 +439,9 @@
       reactionAdd = a * (1 + p.dmgBonus) * crit * p.defM * p.resM * p.uptime;
       total = body + reactionAdd;
     } else if (p.reaction && GC.TRANSFORMATIVE_COEF[p.reaction]) {
-      reactionAdd = transformativeDamage(p.reaction, p.em, p.resM, p.level, p.rb, p.baseBonus) * p.uptime;
+      let t = transformativeDamage(p.reaction, p.em, p.resM, p.level, p.rb, p.baseBonus);
+      if (p.reactionCrit) t *= critExpectation(p.reactionCrit[0], p.reactionCrit[1]);
+      reactionAdd = t * p.uptime;
       total = body + reactionAdd;
     } else total = body;
     return { raw, crit, def: p.defM, res: p.resM, reaction_mult: reactionMult, reaction_add: reactionAdd, total };
@@ -481,10 +486,16 @@
     const resM = resMultiplier(baseRes, resShred);
     const rb = hit.reaction ? stats[GC.reactionBonusStat(hit.reaction)] || 0 : 0;
     const baseBonus = hit.reaction ? stats[GC.reactionBaseStat(hit.reaction)] || 0 : 0;
+    let reactionCrit = null;
+    if (hit.reaction) {
+      const [crKey, cdKey] = GC.reactionCritStats(hit.reaction);
+      if (stats[crKey]) reactionCrit = [Math.min(1, stats.cr + stats[crKey]), stats.cd + (stats[cdKey] || 0)];
+    }
     const detail = hitDamage({
       scalingStat, mult, dmgBonus: db, cr: stats.cr, cd: stats.cd, defM, resM,
       reaction: hit.reaction, uptime: hit.reaction_uptime, triggerElement: hit.element,
       em: stats.em || 0, rb, level: char.level, emScaling: hit.scaling === "em", baseBonus,
+      reactionCrit,
     });
     return { label: hit.label || hit.kit, mult, element: hit.element, reaction: hit.reaction, total: detail.total, detail };
   };

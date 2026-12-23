@@ -85,6 +85,13 @@ Team DPS is then `total damage of all steps / team_rotation.time`, and the repor
 | `reaction` | `vaporize` `melt` `overload` `electrocharged` `superconduct` `swirl` `shattered` `bloom` `hyperbloom` `burgeon` `burning` `aggravate` `spread` |
 | `reaction_uptime` | fraction of the time the reaction triggers (default 1.0) |
 
+### Reaction crits (`<reaction>_cr` / `<reaction>_cd`)
+
+Transformative reactions normally cannot crit. Effects like Lauma A1 (Ascendant
+Gleam: "Lunar-Bloom DMG CRIT Rate +10%, CRIT DMG +20%") let them crit: set
+`lunarbloom_cr: 0.10` and `lunarbloom_cd: 0.20` (scope team). The reaction then
+uses the triggering character's CRIT Rate + `_cr` bonus and CRIT DMG + `_cd` bonus.
+
 ### Reaction base bonus (`<reaction>_base%`)
 
 Per the KQM damage formula, transformative reaction damage is

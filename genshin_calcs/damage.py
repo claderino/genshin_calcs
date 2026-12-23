@@ -80,7 +80,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
                reaction: str | None = None, reaction_uptime: float = 1.0,
                trigger_element: str = "physical", em: float = 0.0,
                reaction_bonus: float = 0.0, char_level: int = 90,
-               em_scaling: bool = False, base_bonus: float = 0.0) -> dict:
+               em_scaling: bool = False, base_bonus: float = 0.0,
+               reaction_crit: tuple | None = None) -> dict:
     """Expected damage of one hit, including its reaction if any.
 
     em_scaling=True means the hit's damage is `mult * EM` (flat EM-scaled
@@ -98,6 +99,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
         # flat EM damage that is considered transformative reaction DMG
         reaction_add = (mult * em * (1.0 + base_bonus) * (1.0 + reaction_bonus)
                         * res_m * reaction_uptime)
+        if reaction_crit:
+            reaction_add *= crit_expectation(reaction_crit[0], reaction_crit[1])
         return {"raw": mult * em, "crit": 1.0, "def": 1.0, "res": res_m,
                 "reaction_mult": 1.0, "reaction_add": reaction_add,
                 "total": reaction_add}
@@ -115,6 +118,8 @@ def hit_damage(scaling_stat: float, mult: float, dmg_bonus: float, cr: float, cd
     elif reaction in C.TRANSFORMATIVE_COEF:
         t = transformative_damage(reaction, em, res_m, char_level, reaction_bonus,
                                    base_bonus=base_bonus)
+        if reaction_crit:
+            t *= crit_expectation(reaction_crit[0], reaction_crit[1])
         reaction_add = t * reaction_uptime
         total = body + reaction_add
     else:

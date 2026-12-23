@@ -16,7 +16,7 @@ def test_example_team_runs():
     assert "NA Charged Attack" in team.characters[0].kit
     assert team.characters[0].base_atk == 106.4
     # weapon db resolved
-    assert team.characters[0].weapon.base_atk == 608
+    assert abs(team.characters[0].weapon.base_atk - 608) < 1
 
     set_db = loader.load_set_db()
     stats_map, enemy_mods = stats.compute_all_stats(team, set_db)

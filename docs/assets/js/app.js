@@ -221,6 +221,35 @@
     const enemy = team.settings.enemy;
     const card = el("gc-report-card");
     const share = (dps) => (result.team_dps > 0 ? (dps / result.team_dps) * 100 : 0);
+    const setsLine = (def) => {
+      if (!def || !def.artifacts || !def.artifacts.pieces || !def.artifacts.pieces.length) return "";
+      const counts = {};
+      def.artifacts.pieces.forEach((p) => { counts[p.set_name] = (counts[p.set_name] || 0) + 1; });
+      return Object.entries(counts)
+        .map(([sn, n]) => `${esc(sn)} <b>${n}pc</b>`).join(" + ");
+    };
+    const mainsLine = (def) => {
+      if (!def || !def.artifacts || !def.artifacts.pieces) return "";
+      const m = {};
+      def.artifacts.pieces.forEach((p) => { if (["sands", "goblet", "circlet"].includes(p.slot)) m[p.slot] = p.main_stat; });
+      const parts = [["sands", "S"], ["goblet", "G"], ["circlet", "C"]]
+        .filter(([slot]) => m[slot])
+        .map(([slot, tag]) => `${tag}: <b>${esc(m[slot])}</b>`);
+      return parts.join(" · ");
+    };
+    const rotLine = (def, c) => {
+      const acts = (def && def.rotation && def.rotation.length ? def.rotation : c.actions) || [];
+      const t = (c.rotation_time || (def && def.rotation_time) || acts.reduce((a, x) => a + (x.time || 0), 0));
+      // group consecutive same-name actions: 6x CA 1.4s
+      const parts = [];
+      acts.forEach((a) => {
+        const last = parts[parts.length - 1];
+        if (last && last.name === a.name) { last.n++; last.time = a.time; }
+        else parts.push({ name: a.name, n: 1, time: a.time });
+      });
+      const sum = parts.map((p) => (p.n > 1 ? `${p.n}× ${esc(p.name)} ${p.time.toFixed(1)}s` : `${esc(p.name)} ${p.time.toFixed(1)}s`)).join(" → ");
+      return `⏱ <b>${t.toFixed(1)}s</b> rotation${sum ? " — " + sum : ""}`;
+    };
     const chars = result.characters.map((c) => {
       const s = statsMap[c.character];
       const def = team.characters.find((t) => t.name === c.character);
@@ -231,11 +260,14 @@
       ].map(([k, v]) => `${k} <b>${v}</b>`).join("");
       const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0 && k === c.element + "_dmg%")
         .map(([, v]) => `${c.element} DMG <b>${pct(v)}</b>`).join("");
+      const sets = setsLine(def), mains = mainsLine(def), rot = rotLine(def, c);
       return `<div class="rep-char" style="--elem:${color}">
         <div class="rep-avatar">${esc(c.character[0] || "?")}</div>
         <div class="rep-main">
           <div class="rep-name">${esc(c.character)}<span class="cons">C${def ? def.constellation : 0}</span><span class="weap">${esc(def ? def.weapon.name : "")}</span></div>
           <div class="rep-stats">${stats}${dmg ? " · " + dmg : ""}</div>
+          ${sets || mains ? `<div class="rep-sets">${[sets, mains].filter(Boolean).join(" &nbsp;·&nbsp; ")}</div>` : ""}
+          <div class="rep-rot">${rot}</div>
         </div>
         <div class="rep-right">
           <div class="rep-cdps">${num(c.dps)}</div>

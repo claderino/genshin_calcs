@@ -74,7 +74,7 @@
   };
 
   F.defaultState = function () {
-    return { name: "my team", enemy: { level: 90, res_all: 0.10, res_shred: 0, def_shred: 0 }, characters: [F.defaultCharForm("Hu Tao")],
+    return { name: "my team", min_swap_time: 0, enemy: { level: 90, res_all: 0.10, res_shred: 0, def_shred: 0 }, characters: [F.defaultCharForm("Hu Tao")],
              team_rotation: { time: 0, steps: [] } };
   };
 
@@ -155,6 +155,7 @@
           res_shred: Number(st.enemy.res_shred) || 0,
           def_shred: Number(st.enemy.def_shred) || 0,
         },
+        min_swap_time: Number(st.min_swap_time) || 0,
       },
       characters: st.characters.map((c) => charToYaml(c, db)),
     };
@@ -163,6 +164,7 @@
         time: Number(st.team_rotation.time) || 0,
         steps: F.orderedSteps(st.team_rotation.steps).filter((s) => s.character && s.action).map((s) => ({
           character: s.character, action: s.action, time: Number(s.time) || 0,
+          ...(Number(s.count) > 1 ? { count: Number(s.count) } : {}),
         })),
       };
     }
@@ -293,15 +295,17 @@
     const s = obj.settings || {};
     const en = s.enemy || {};
     const res = typeof en.res === "object" && en.res !== null ? en.res.all ?? 0.10 : en.res ?? 0.10;
+    const minSwap = s.min_swap_time ?? 0;
     const tr = obj.team_rotation || {};
     return {
       name: obj.name || "my team",
+      min_swap_time: Number(minSwap) || 0,
       enemy: { level: en.level ?? 90, res_all: res, res_shred: en.res_shred ?? 0, def_shred: en.def_shred ?? 0 },
       characters: (obj.characters || []).map((c) => charFromYaml(c, db)),
       team_rotation: {
         time: Number(tr.time || 0),
         steps: (tr.steps || []).map((s, k) => {
-          const st = { character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0) };
+          const st = { character: String(s.character || ""), action: String(s.action || ""), time: Number(s.time || 0), count: Math.max(1, parseInt(s.count || 1, 10) || 1) };
           F.ensureNodeMeta(st, k);
           return st;
         }),

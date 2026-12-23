@@ -42,6 +42,7 @@
         <label class="f">Enemy RES (all, %)<input data-path="enemy.res_all" type="number" step="1" value="${state.enemy.res_all * 100}"></label>
         <label class="f">RES shred (%)<input data-path="enemy.res_shred" type="number" step="1" value="${(state.enemy.res_shred || 0) * 100}"></label>
         <label class="f">DEF shred (%)<input data-path="enemy.def_shred" type="number" step="1" value="${(state.enemy.def_shred || 0) * 100}"></label>
+        <label class="f">Min swap (s)<input data-path="min_swap_time" type="number" min="0" step="0.1" value="${state.min_swap_time || 0}" title="minimum seconds inserted between two different characters in the team rotation"></label>
       </div>
       <div class="calc-actions">
         <label class="f" style="min-width:200px">Example
@@ -96,19 +97,23 @@
       const holdAlt = acts.includes("h" + base) ? "h" + base : null;
       const tapAlt = st.action && st.action.startsWith("h") && acts.includes(st.action.slice(1)) ? st.action.slice(1) : null;
       const showHold = !!(holdAlt || tapAlt);
+      const actIcon = /^N/i.test(st.action || "") ? "🗡" : /^(E|hE|Q|hQ)/i.test(st.action || "") ? "✨" : /dash|walk|jump|swap/i.test(st.action || "") ? "💨" : "▶";
+      const isSpecial = /^(dash|walk|jump|swap)$/i.test(st.action || "");
       return `<div class="rot-node" data-id="${esc(st.id)}" style="left:${st.x}px;top:${st.y}px;border-color:${col}">
         <div class="rot-node-head" style="background:${col}26">
-          <span class="rot-drag" title="drag node">⠿</span>
+          <span class="rot-node-icon" style="background:${col}">${actIcon}</span>
           <select data-path="team_rotation.steps.${k}.character" style="min-width:0;flex:1">
             ${state.characters.map((c) => `<option value="${esc(c.name)}" ${c.name === st.character ? "selected" : ""}>${esc(c.name || "?")}</option>`).join("")}
           </select>
+          <span class="rot-drag" title="drag node">⠿</span>
           <button class="danger small" data-act="del-tstep" data-i="${k}" title="delete node">✕</button>
         </div>
         <div class="rot-node-body">
-          <label class="f">action<input data-path="team_rotation.steps.${k}.action" list="tsacts-${k}" value="${esc(st.action)}" placeholder="E, Q, N2, CA…"></label>
-          <datalist id="tsacts-${k}">${acts.map((a) => `<option value="${esc(a)}">`).join("")}</datalist>
+          <label class="f">action<input data-path="team_rotation.steps.${k}.action" list="tsacts-${k}" value="${esc(st.action)}" placeholder="E, Q, N2, CA, dash…"></label>
+          <datalist id="tsacts-${k}">${[...acts, "dash", "walk", "jump", "swap"].map((a) => `<option value="${esc(a)}">`).join("")}</datalist>
           <div class="row" style="gap:6px">
             ${showHold ? `<label class="rot-hold" title="tap / hold variant"><input type="checkbox" data-act="hold-step" data-i="${k}" ${st.action && st.action.startsWith("h") ? "checked" : ""}> hold</label>` : ""}
+            ${!isSpecial ? `<label class="f" style="max-width:64px">×<select data-path="team_rotation.steps.${k}.count">${[1,2,3,4,5,6,7,8,9,10].map((n) => `<option value="${n}" ${Number(st.count || 1) === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>` : ""}
             <label class="f" style="max-width:86px">time(s)<input data-path="team_rotation.steps.${k}.time" type="number" min="0" step="0.1" value="${st.time || 0}"></label>
           </div>
         </div>
@@ -226,6 +231,7 @@
         </label>
         ${ce ? `<span class="meta">${esc(elem)}${ce.base_atk ? " · base ATK " + ce.base_atk : ""}${ce.beta ? " · <b style='color:#ffb86b'>beta</b>" : ""}</span>` : ""}
         <span class="spacer"></span>
+        <span class="stat-preview" id="statprev-${i}" title="computed stats (weapon + artifacts + kit buffs)"></span>
         <button class="danger small" data-act="del-char" data-i="${i}">remove</button>
       </div>
       <div class="char-body">
@@ -261,6 +267,25 @@
         </fieldset>
       </div>
     </div>`;
+  }
+
+  let statPrevTimer = null;
+  function updateStatPreviews() {
+    try {
+      const db = DB();
+      const yaml = F.formStateToYaml(state, db);
+      const team = globalThis.GC.loadTeam(yaml, db);
+      const res = globalThis.GC.computeAllStats(team, db.sets);
+      const statsMap = res[0] || res;
+      state.characters.forEach((c, i) => {
+        const sp = el("statprev-" + i);
+        if (!sp) return;
+        const st = statsMap[c.name];
+        if (!st) { sp.textContent = ""; return; }
+        sp.innerHTML = ["hp", "atk"].map((k) => `${k.toUpperCase()} <b>${Math.round(st[k] || 0)}</b>`).join(" · ")
+          + ` · EM <b>${Math.round(st.em || 0)}</b> · ER <b>${pct(st.er || 0)}</b> · CR <b>${pct(st.cr || 0)}</b> · CD <b>${pct(st.cd || 0)}</b>`;
+      });
+    } catch (e) { /* preview is best-effort */ }
   }
 
   function render() {
@@ -400,7 +425,8 @@
       <div class="rep-body">${chars}</div>
       ${teamRotHtml}
       <div class="rep-foot"><span>genshin_calcs · KQM-standard theorycrafting</span><span>claderino.github.io/genshin_calcs</span></div>`;
-  }
+    updateStatPreviews();
+}
 
   // ---------- events ----------
   document.addEventListener("input", (e) => {
@@ -419,6 +445,7 @@
       if (pv) pv.innerHTML = labels.length ? "parsed: " + labels.map((l) => `<code>${esc(l)}</code>`).join(" ") : "no multipliers parsed yet";
     }
     if (p === "enemy.res_all") setPath("enemy.res_all", (Number(e.target.value) || 0) / 100);
+    clearTimeout(statPrevTimer); statPrevTimer = setTimeout(updateStatPreviews, 350);
     if (p === "enemy.res_shred") setPath("enemy.res_shred", (Number(e.target.value) || 0) / 100);
     if (p === "enemy.def_shred") setPath("enemy.def_shred", (Number(e.target.value) || 0) / 100);
   });

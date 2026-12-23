@@ -27,6 +27,10 @@ adventurer:
     - note: 'text: flat stat buff'
       stat: hp
       value: 1.0
+    '4':
+    - note: 'text: restores X% HP'
+      stat: heal_hp%
+      value: 0.3
   icon: UI_RelicIcon_10010_4
   name: Adventurer
   text:
@@ -150,6 +154,16 @@ celestial gift:
     - note: 'text: stat buff'
       stat: er
       value: 0.2
+    '4':
+    - duration: 20.0
+      note: 'text: Elemental DMG Bonus corresponding to own element (team)'
+      scope: team
+      stat: own_elem_dmg%
+      value: 0.2
+    - note: 'text: Elemental DMG Bonus corresponding to own element (team)'
+      scope: team
+      stat: own_elem_dmg%
+      value: 0.4
   icon: UI_RelicIcon_15045_4
   name: Celestial Gift
   text:
@@ -609,6 +623,16 @@ instructor:
       Mastery by 120 for 8s.
 lavawalker:
   beta: false
+  effects:
+    '2':
+    - note: 'text: self RES buff'
+      scope: self
+      stat: res:pyro
+      value: 0.4
+    '4':
+    - note: 'text: DMG vs opponents affected by pyro'
+      stat: dmg_vs_pyro_affected%
+      value: 0.35
   icon: UI_RelicIcon_14003_4
   name: Lavawalker
   text:
@@ -637,6 +661,10 @@ lucky dog:
     - note: 'text: flat stat buff'
       stat: def
       value: 100.0
+    '4':
+    - note: 'text: restores flat HP'
+      stat: heal_flat
+      value: 300.0
   icon: UI_RelicIcon_10011_4
   name: Lucky Dog
   text:
@@ -646,8 +674,15 @@ maiden beloved:
   beta: false
   effects:
     '2':
-    - stat: healing%
+    - note: 'text: healing effectiveness'
+      stat: healing%
       value: 0.15
+    '4':
+    - duration: 10.0
+      note: 'text: incoming healing buff'
+      scope: team
+      stat: incoming_healing%
+      value: 0.2
   icon: UI_RelicIcon_14004_4
   name: Maiden Beloved
   text:
@@ -657,6 +692,10 @@ maiden beloved:
 marechaussee hunter:
   beta: false
   effects:
+    '2':
+    - note: 'text: typed DMG bonus'
+      stat: ca_dmg%
+      value: 0.15
     '4':
     - duration: 5.0
       note: 'text: stat buff (future tense)'
@@ -671,6 +710,10 @@ marechaussee hunter:
 martial artist:
   beta: false
   effects:
+    '2':
+    - note: 'text: typed DMG bonus'
+      stat: ca_dmg%
+      value: 0.15
     '4':
     - duration: 8.0
       note: 'text: typed DMG'
@@ -746,6 +789,10 @@ nighttime whispers in the echoing woods:
 noblesse oblige:
   beta: false
   effects:
+    '2':
+    - note: 'text: typed DMG bonus'
+      stat: burst_dmg%
+      value: 0.2
     '4':
     - duration: 12.0
       note: 'text: stat buff'
@@ -850,30 +897,55 @@ paradise lost:
   text: '4pc: Bloom/Hyperbloom/Burgeon DMG +25% per stack, max 4 stacks.'
 prayers for destiny:
   beta: false
+  effects:
+    '1':
+    - note: 'text: affected by hydro for X% less time'
+      stat: aura_duration_down:hydro
+      value: 0.4
   icon: UI_RelicIcon_15010_3
   name: Prayers for Destiny
   text:
     '1': Affected by Hydro for 40% less time.
 prayers for illumination:
   beta: false
+  effects:
+    '1':
+    - note: 'text: affected by pyro for X% less time'
+      stat: aura_duration_down:pyro
+      value: 0.4
   icon: UI_RelicIcon_15009_3
   name: Prayers for Illumination
   text:
     '1': Affected by Pyro for 40% less time.
 prayers for wisdom:
   beta: false
+  effects:
+    '1':
+    - note: 'text: affected by electro for X% less time'
+      stat: aura_duration_down:electro
+      value: 0.4
   icon: UI_RelicIcon_15011_3
   name: Prayers for Wisdom
   text:
     '1': Affected by Electro for 40% less time.
 prayers to springtime:
   beta: false
+  effects:
+    '1':
+    - note: 'text: affected by cryo for X% less time'
+      stat: aura_duration_down:cryo
+      value: 0.4
   icon: UI_RelicIcon_15013_3
   name: Prayers to Springtime
   text:
     '1': Affected by Cryo for 40% less time.
 prayers to the firmament:
   beta: false
+  effects:
+    '1':
+    - note: 'text: affected by anemo for X% less time'
+      stat: aura_duration_down:anemo
+      value: 0.4
   icon: UI_RelicIcon_15012_3
   name: Prayers to the Firmament
   text:
@@ -928,6 +1000,11 @@ scholar:
     - note: 'text: stat buff'
       stat: er
       value: 0.2
+    '4':
+    - note: 'text: regenerates Energy'
+      scope: team
+      stat: energy_flat
+      value: 3.0
   icon: UI_RelicIcon_10012_4
   name: Scholar
   text:
@@ -936,6 +1013,23 @@ scholar:
       have a bow or a catalyst equipped. Can only occur once every 3s.
 scroll of the hero of cinder city:
   beta: false
+  effects:
+    '2':
+    - note: 'text: regenerates Energy'
+      scope: self
+      stat: energy_flat
+      value: 6.0
+    '4':
+    - duration: 15.0
+      note: 'text: Elemental DMG Bonus for reaction-involved types (team)'
+      scope: team
+      stat: reaction_elem_dmg%
+      value: 0.12
+    - duration: 20.0
+      note: 'text: Elemental DMG Bonus for reaction-involved types (team)'
+      scope: team
+      stat: reaction_elem_dmg%
+      value: 0.28
   icon: UI_RelicIcon_15037_4
   name: Scroll of the Hero of Cinder City
   text:
@@ -1053,6 +1147,12 @@ the exile:
     - note: 'text: stat buff'
       stat: er
       value: 0.2
+    '4':
+    - duration: 6.0
+      note: 'text: regenerates Energy'
+      scope: team
+      stat: energy_flat
+      value: 2.0
   icon: UI_RelicIcon_10009_4
   name: The Exile
   text:
@@ -1078,16 +1178,15 @@ thundering fury:
 thundersoother:
   beta: false
   effects:
-    2:
-    - stat: electro_dmg%
-      value: 0.15
-    4:
-    - stat: overload_dmg%
+    '2':
+    - note: 'text: self RES buff'
+      scope: self
+      stat: res:electro
       value: 0.4
-    - stat: electrocharged_dmg%
-      value: 0.4
-    - stat: superconduct_dmg%
-      value: 0.4
+    '4':
+    - note: 'text: DMG vs opponents affected by electro'
+      stat: dmg_vs_electro_affected%
+      value: 0.35
   icon: UI_RelicIcon_14002_4
   name: Thundersoother
   text:
@@ -1095,6 +1194,18 @@ thundersoother:
     '4': Increases DMG against opponents affected by Electro by 35%.
 tiny miracle:
   beta: false
+  effects:
+    '2':
+    - note: 'text: All Elemental RES buff'
+      scope: self
+      stat: all_res%
+      value: 0.2
+    '4':
+    - duration: 10.0
+      note: 'text: incoming elemental DMG grants RES (conditional)'
+      scope: self
+      stat: all_res%
+      value: 0.3
   icon: UI_RelicIcon_10004_4
   name: Tiny Miracle
   text:
@@ -1103,6 +1214,16 @@ tiny miracle:
       Can only occur once every 10s.
 traveling doctor:
   beta: false
+  effects:
+    '2':
+    - note: 'text: incoming healing buff'
+      scope: self
+      stat: incoming_healing%
+      value: 0.2
+    '4':
+    - note: 'text: restores X% HP'
+      stat: heal_hp%
+      value: 0.2
   icon: UI_RelicIcon_10013_4
   name: Traveling Doctor
   text:

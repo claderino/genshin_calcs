@@ -72,6 +72,51 @@ def parse_kit_text(text: str) -> dict:
     return out
 
 
+_INF_ELEM = r"(pyro|hydro|anemo|electro|cryo|geo|dendro)"
+_INFUSION_RE = re.compile(
+    r"(?:normal|charged|plunge|all)?\s*(?:attacks?|dmg|damage)?[^.\n]{0,90}?"
+    r"(?:converted to|infused with|infusion of|dealt as|transformed into)\s*" + _INF_ELEM + r"\b",
+    re.I)
+_DUR_RE = re.compile(r"for\s*(\d+(?:\.\d+)?)\s*s\b", re.I)
+
+def parse_infusions(text: str) -> dict:
+    """Scan talent/passive text for infusion effects, keyed by talent prefix.
+
+    {"E": {"element": "pyro", "duration": 9.0, "types": ["na", "ca"]}}
+    Lines like "Normal and Charged Attacks are infused with Pyro for 9s."
+    """
+    out: dict = {}
+    cur = "self"
+    for line in (text or "").splitlines():
+        m0 = _KIT_LINE.match(line)
+        first_tok = line.split(" ", 1)[0].upper() if line.strip() else ""
+        if first_tok in ("NA", "E", "Q", "CA", "A1", "A4", "P", "C1", "C2", "C3", "C4", "C5", "C6"):
+            cur = first_tok
+        elif m0:
+            first = m0.group("label").split(" ", 1)[0].upper()
+            if first in ("NA", "E", "Q", "CA", "A1", "A4", "P", "C1", "C2", "C3", "C4", "C5", "C6"):
+                cur = first
+        mi = _INFUSION_RE.search(line)
+        if not mi:
+            continue
+        elem = mi.group(1).lower()
+        if elem == "physical":
+            continue
+        low = line.lower()
+        types = []
+        if "plunge" in low: types.append("plunge")
+        if "charged" in low: types.append("ca")
+        if "normal" in low: types.append("na")
+        if not types:
+            types = ["na", "ca"] if "attack" in low else []
+        if not types:
+            continue
+        md = _DUR_RE.search(line)
+        dur = float(md.group(1)) if md else None
+        out[cur] = {"element": elem, "duration": dur, "types": types}
+    return out
+
+
 def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s.strip().lower())
 
@@ -98,6 +143,11 @@ def parse_effect_text(text: str) -> list[dict]:
         "Elemental Burst DMG by X% of Energy Recharge" -> burst_dmg_from_er
         "ATK Bonus based on/increased by X% of Max HP" -> atk_from_hp
         "ATK increased by X% of Energy Recharge"        -> atk_from_er
+        self RES buffs ("Pyro RES increased by 40%", "All Elemental RES increased by 20%")
+        DMG vs opponents affected by an element (Lavawalker/Thundersoother 4pc)
+        1pc Prayers auras ("Affected by Hydro for 40% less time")
+        flat Energy regen, reaction-involved Elemental DMG Bonus (team),
+        incoming healing / healing effectiveness, HP restores, typed "DMG +X%"
     Conditional effects are only picked up when unconditional; anything else
     is skipped (use the structured `effects:` field for those).
     """
@@ -360,6 +410,100 @@ def parse_effect_text(text: str) -> list[dict]:
         taken_spans.append(span)
         out.append({"stat": "em" if stat == "em" else stat.replace("%", ""),
                     "value": float(m.group(1)), "note": "text: flat stat"})
+
+    # --- self RES buffs: "Pyro RES increased by 40%", "All Elemental RES increased by 20%" ---
+    _SELF_RES = (r"(all\s+)?((?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?"
+                r"(?:elemental\s+)?res(?:istance)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%")
+    for m in re.finditer(_SELF_RES, t, re.I):
+        val = float(m.group(3)) / 100.0
+        if m.group(1) or not m.group(2):
+            out.append({"stat": "all_res%", "value": val, "scope": "self",
+                        "note": "text: All Elemental RES buff"})
+        else:
+            out.append({"stat": f"res:{m.group(2).strip().lower()}", "value": val, "scope": "self",
+                        "note": "text: self RES buff"})
+    for m in re.finditer(
+        r"increas\w*\s+(all\s+)?((?:pyro|hydro|anemo|electro|cryo|geo|dendro|physical)\s+)?"
+        r"(?:elemental\s+)?res(?:istance)?\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        val = float(m.group(3)) / 100.0
+        if m.group(1) or not m.group(2):
+            out.append({"stat": "all_res%", "value": val, "scope": "self",
+                        "note": "text: All Elemental RES buff"})
+        else:
+            out.append({"stat": f"res:{m.group(2).strip().lower()}", "value": val, "scope": "self",
+                        "note": "text: self RES buff"})
+    # --- DMG against opponents affected by an element (Lavawalker / Thundersoother 4pc) ---
+    for m in re.finditer(
+        r"(?:increas\w*\s+)?dmg\s+against\s+opponents\s+affected\s+by\s+"
+        r"(pyro|hydro|anemo|electro|cryo|geo|dendro)\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        el = m.group(1).lower()
+        out.append({"stat": f"dmg_vs_{el}_affected%", "value": float(m.group(2)) / 100.0,
+                    "note": f"text: DMG vs opponents affected by {el}"})
+    # --- 1pc "Prayers" auras: "Affected by Hydro for 40% less time" ---
+    for m in re.finditer(
+        r"affected\s+by\s+(pyro|hydro|anemo|electro|cryo|geo|dendro)\s+for\s+(\d+(?:\.\d+)?)\s*%\s*less\s+time",
+        t, re.I,
+    ):
+        el = m.group(1).lower()
+        out.append({"stat": f"aura_duration_down:{el}", "value": float(m.group(2)) / 100.0,
+                    "note": f"text: affected by {el} for X% less time"})
+    # --- flat Energy regen: "regenerates 6 Elemental Energy" / "gives 3 Energy to all party members" ---
+    for m in re.finditer(r"(?:regenerat\w*|gives?)\s+(\d+(?:\.\d+)?)\s+(?:elemental\s+)?energy\b", t, re.I):
+        ctx = t[max(0, m.start() - 120):m.end() + 120].lower()
+        scope = "team" if re.search(r"all\s+(?:nearby\s+)?party\s+members", ctx) else "self"
+        out.append({"stat": "energy_flat", "value": float(m.group(1)), "scope": scope,
+                    "note": "text: regenerates Energy"})
+    # --- reaction-involved Elemental DMG Bonus (team): "12% Elemental DMG Bonus for the
+    #     Elemental Types involved in the elemental reaction" / "...corresponding to..." ---
+    for m in re.finditer(
+        r"(\d+(?:\.\d+)?)\s*%\s*elemental\s+dmg\s+bonus\s+for\s+the\s+elemental\s+types?\s+involved",
+        t, re.I,
+    ):
+        out.append({"stat": "reaction_elem_dmg%", "value": float(m.group(1)) / 100.0, "scope": "team",
+                    "note": "text: Elemental DMG Bonus for reaction-involved types (team)"})
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*%\s*elemental\s+dmg\s+bonus\s+corresponding\s+to", t, re.I):
+        out.append({"stat": "own_elem_dmg%", "value": float(m.group(1)) / 100.0, "scope": "team",
+                    "note": "text: Elemental DMG Bonus corresponding to own element (team)"})
+    # --- conditional: "Incoming elemental DMG increases corresponding Elemental RES by 30%" ---
+    for m in re.finditer(
+        r"incoming\s+elemental\s+dmg[^.]*?res(?:istance)?[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        out.append({"stat": "all_res%", "value": float(m.group(1)) / 100.0, "scope": "self",
+                    "note": "text: incoming elemental DMG grants RES (conditional)"})
+    # --- incoming healing: "Increases incoming healing by 20%", "increases healing received by all party members by 20%" ---
+    for m in re.finditer(
+        r"increas\w*\s+(?:incoming\s+healing|healing\s+received)[^.]*?by\s+(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        scope = "team" if "party member" in t[max(0, m.start() - 80):m.end()].lower() else "self"
+        out.append({"stat": "incoming_healing%", "value": float(m.group(1)) / 100.0, "scope": scope,
+                    "note": "text: incoming healing buff"})
+    for m in re.finditer(r"incoming\s+healing\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%", t, re.I):
+        out.append({"stat": "incoming_healing%", "value": float(m.group(1)) / 100.0, "scope": "self",
+                    "note": "text: incoming healing buff"})
+    # --- healing effectiveness: "Character Healing Effectiveness +15%" ---
+    for m in re.finditer(
+        r"healing\s+effectiveness\s*(?:\+|(?:is\s+)?increas\w*\s+by)\s*(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        out.append({"stat": "healing%", "value": float(m.group(1)) / 100.0,
+                    "note": "text: healing effectiveness"})
+    # --- HP restore: "restores 20% HP" / "regenerates 30% Max HP" / "restores 300 HP" ---
+    for m in re.finditer(
+        r"(?:restores?|regenerat\w*)\s+(\d+(?:\.\d+)?)\s*%\s*(?:of\s+(?:the\s+)?)?(?:max\s+)?hp\b", t, re.I,
+    ):
+        out.append({"stat": "heal_hp%", "value": float(m.group(1)) / 100.0,
+                    "note": "text: restores X% HP"})
+    for m in re.finditer(r"(?:restores?|regenerat\w*)\s+(\d+(?:\.\d+)?)\s*hp\b", t, re.I):
+        out.append({"stat": "heal_flat", "value": float(m.group(1)), "note": "text: restores flat HP"})
+    # --- typed DMG in "+X%" order: "Elemental Burst DMG +20%", "Normal Attack DMG +35%" ---
+    for m in re.finditer(
+        r"(normal\s+attack|charged\s+attack|plunge\s+attack|plunge|elemental\s+skill|elemental\s+burst|skill|burst)"
+        r"\s+dmg\s*(?:bonus)?\s*\+\s*(\d+(?:\.\d+)?)\s*%", t, re.I,
+    ):
+        key = _TYPE_WORDS.get(_norm(m.group(1)))
+        if key:
+            out.append({"stat": key, "value": float(m.group(2)) / 100.0, "note": "text: typed DMG bonus"})
 
     _attach_durations(t, out)
     return out

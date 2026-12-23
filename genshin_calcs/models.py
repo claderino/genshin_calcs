@@ -161,10 +161,13 @@ class Action:
 @dataclass
 class RotationStep:
     """One step of a team-wide rotation: `character` performs the rotation
-    action named `action` for `time` seconds (0 => the action's own time)."""
+    action named `action` for `time` seconds (0 => the action's own time).
+    `count` repeats the action (e.g. N3 = 3 normal attacks). Special actions
+    dash/walk/jump/swap deal no damage and only consume time."""
     character: str
     action: str
     time: float = 0.0
+    count: int = 1
 
     @classmethod
     def from_dict(cls, d: dict) -> "RotationStep":
@@ -172,6 +175,7 @@ class RotationStep:
             character=str(d.get("character", "")),
             action=str(d.get("action", "")),
             time=float(d.get("time", 0.0)),
+            count=max(1, int(d.get("count", 1) or 1)),
         )
 
 
@@ -189,6 +193,7 @@ class Character:
     talents: dict = field(default_factory=lambda: {"na": 10, "skill": 10, "burst": 10})
     constellation: int = 0
     kit: dict = field(default_factory=dict)       # label -> multiplier at talent 10 (parsed kit text)
+    kit_infusions: dict = field(default_factory=dict)  # talent prefix -> {element, duration, types}
     kit_levels: dict = field(default_factory=dict)  # prefix -> label -> [mult per talent level 1..13]
     constellations: list = field(default_factory=list)  # [{name, desc, effects}]
     passive_effects: list = field(default_factory=list)  # parsed from passives[].desc
@@ -228,6 +233,7 @@ class Character:
             passive_effects=[Effect.from_dict(e) for e in (d.get("passive_effects") or [])],
             talent_boost={str(k): str(v) for k, v in (d.get("talent_boost") or {}).items()},
             kit_text=str(d.get("kit_text", "")),
+            kit_infusions=dict(d.get("kit_infusions") or {}),
             rotation=[Action.from_dict(a) for a in d.get("rotation", {}).get("actions", [])],
             rotation_time=float(d.get("rotation", {}).get("time", 0.0)),
             buffs=[Effect.from_dict(b) for b in d.get("buffs", [])],
@@ -269,6 +275,7 @@ class Settings:
     default_talents: list = field(default_factory=lambda: [10, 10, 10])
     weapon_level: int = 90
     enemy: Enemy = field(default_factory=Enemy)
+    min_swap_time: float = 0.0   # minimum seconds between switching characters in team_rotation
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "Settings":
@@ -280,6 +287,7 @@ class Settings:
             default_talents=[int(t) for t in talents],
             weapon_level=int(d.get("weapon_level", 90)),
             enemy=Enemy.from_dict(d.get("enemy")),
+            min_swap_time=float(d.get("min_swap_time", 0.0)),
         )
 
 

@@ -107,6 +107,18 @@ def load_team(path: str) -> Team:
         # parse pasted kit text into multipliers
         if char.kit_text and not char.kit:
             char.kit = kitparser.parse_kit_text(char.kit_text)
+        # parse infusions (e.g. Hu Tao E: NA/CA -> Pyro for 9s) from kit/passive/constellation text
+        inf = {}
+        if char.kit_text:
+            inf.update(kitparser.parse_infusions(char.kit_text))
+        for p in char.constellations or []:
+            pass
+        raw_inf = cd.get("kit_infusions") or {}
+        for src in [char.kit_text] + [p.get("desc", "") for p in (cd.get("passives") or [])] + [c.get("desc", "") for c in (cd.get("constellations") or [])]:
+            for k, v in kitparser.parse_infusions(src or "").items():
+                inf.setdefault(k, v)
+        inf.update(raw_inf)
+        char.kit_infusions = inf
         # parse pasted weapon passive text if no structured effects given
         if char.weapon.text and not char.weapon.effects:
             char.weapon.effects = [
@@ -137,6 +149,7 @@ def team_to_dict(team: Team) -> dict:
             "default_talents": team.settings.default_talents,
             "weapon_level": team.settings.weapon_level,
             "enemy": {"level": team.settings.enemy.level, "res": team.settings.enemy.res},
+            "min_swap_time": team.settings.min_swap_time,
         },
         "characters": [
             {

@@ -25,6 +25,7 @@ Fill in the form (or paste/load a team YAML below) and hit **Calculate DPS**. Ev
     <div class="panel">
       <div class="calc-actions">
         <button id="gc-calc">Calculate DPS</button>
+        <button class="ghost" id="gc-png">Download report PNG</button>
       </div>
       <div id="gc-output"></div>
       <details><summary style="cursor:pointer;color:var(--text-dim);font-size:13px;margin-top:10px">Raw text report (same as the CLI prints)</summary>
@@ -34,6 +35,9 @@ Fill in the form (or paste/load a team YAML below) and hit **Calculate DPS**. Ev
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<div id="gc-report-card"></div>
+
 <script src="assets/js/data.js"></script>
 <script src="assets/js/engine.js"></script>
 <script src="assets/js/form.js"></script>

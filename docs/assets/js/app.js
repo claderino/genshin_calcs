@@ -215,6 +215,44 @@
     el("gc-raw").textContent = out.text;
   }
 
+  // ---------- PNG report card ----------
+  function buildReportCard(out) {
+    const { team, statsMap, result } = out;
+    const enemy = team.settings.enemy;
+    const card = el("gc-report-card");
+    const share = (dps) => (result.team_dps > 0 ? (dps / result.team_dps) * 100 : 0);
+    const chars = result.characters.map((c) => {
+      const s = statsMap[c.character];
+      const def = team.characters.find((t) => t.name === c.character);
+      const color = F.ELEMENT_COLORS[c.element] || "#5b8def";
+      const stats = [
+        ["ATK", num(s.atk)], ["HP", num(s.hp)], ["DEF", num(s.def)],
+        ["CR", pct(s.cr)], ["CD", pct(s.cd)], ["EM", num(s.em || 0)], ["ER", pct(s.er || 0)],
+      ].map(([k, v]) => `${k} <b>${v}</b>`).join("");
+      const dmg = Object.entries(s).filter(([k, v]) => k.endsWith("_dmg%") && v > 0 && k === c.element + "_dmg%")
+        .map(([, v]) => `${c.element} DMG <b>${pct(v)}</b>`).join("");
+      return `<div class="rep-char" style="--elem:${color}">
+        <div class="rep-avatar">${esc(c.character[0] || "?")}</div>
+        <div class="rep-main">
+          <div class="rep-name">${esc(c.character)}<span class="cons">C${def ? def.constellation : 0}</span><span class="weap">${esc(def ? def.weapon.name : "")}</span></div>
+          <div class="rep-stats">${stats}${dmg ? " · " + dmg : ""}</div>
+        </div>
+        <div class="rep-right">
+          <div class="rep-cdps">${num(c.dps)}</div>
+          <div class="rep-share"><div style="width:${share(c.dps).toFixed(1)}%"></div></div>
+        </div>
+      </div>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="rep-head">
+        <div class="rep-title">${esc(team.name)}</div>
+        <div class="rep-sub">${team.settings.standard.toUpperCase()} standard · enemy Lv${enemy.level} · RES ${pct(enemy.res.all ?? 0.1)} · ${new Date().toISOString().slice(0, 10)}</div>
+        <div class="rep-dps"><span class="big">${num(result.team_dps)}</span><span class="lbl">team DPS</span></div>
+      </div>
+      <div class="rep-body">${chars}</div>
+      <div class="rep-foot"><span>genshin_calcs · KQM-standard theorycrafting</span><span>claderino.github.io/genshin_calcs</span></div>`;
+  }
+
   // ---------- events ----------
   document.addEventListener("input", (e) => {
     const p = e.target.dataset && e.target.dataset.path;
@@ -291,8 +329,23 @@
         el("gc-yaml").value = globalThis.jsYaml.dump(yaml);
         const out = globalThis.GC.run(yaml);
         renderResults(out);
+        buildReportCard(out);
       } catch (err) {
         el("gc-output").innerHTML = `<p class="gc-error">Error: ${esc(err.message || String(err))}</p>`;
+      }
+    });
+    el("gc-png").addEventListener("click", async () => {
+      const card = el("gc-report-card");
+      if (!card.innerHTML) { el("gc-calc").click(); }
+      if (!card.innerHTML) return;
+      try {
+        const canvas = await globalThis.html2canvas(card, { scale: 2, backgroundColor: "#14171f", useCORS: true });
+        const a = document.createElement("a");
+        a.download = `${(state.name || "team").replace(/[^\w-]+/g, "_")}_report.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      } catch (err) {
+        el("gc-output").innerHTML = `<p class="gc-error">PNG export failed: ${esc(err.message || String(err))} (is the html2canvas CDN reachable?)</p>`;
       }
     });
   });

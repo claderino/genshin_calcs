@@ -165,3 +165,36 @@ table.rot th { color: var(--text-dim); font-weight: 600; }
 .calc-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 #gc-yaml { min-height: 220px; font-size: 12px; }
 details.yaml-box summary { cursor: pointer; color: var(--text-dim); font-size: 13px; margin: 10px 0 6px; }
+
+/* ---------- PNG report card ---------- */
+#gc-report-card {
+  position: absolute; left: -10000px; top: 0;
+  width: 820px; background: #14171f; color: #e8ecf4;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid #2c3444;
+}
+.rep-head {
+  padding: 22px 26px 18px;
+  background: linear-gradient(120deg, #1d2740 0%, #241a38 60%, #1a2130 100%);
+  border-bottom: 1px solid #2c3444;
+}
+.rep-head .rep-title { font-size: 22px; font-weight: 800; letter-spacing: 0.4px; }
+.rep-head .rep-sub { font-size: 12px; color: #9aa4bb; margin-top: 3px; }
+.rep-dps { display: flex; align-items: baseline; gap: 14px; margin-top: 12px; }
+.rep-dps .big { font-size: 46px; font-weight: 800; background: linear-gradient(90deg, #7db1ff, #c39bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rep-dps .lbl { font-size: 13px; color: #9aa4bb; text-transform: uppercase; letter-spacing: 1.5px; }
+.rep-body { padding: 16px 26px 8px; }
+.rep-char { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: 1px solid #2c3444; border-left: 4px solid var(--elem, #5b8def); border-radius: 12px; margin-bottom: 10px; background: #1a1f2b; }
+.rep-avatar { width: 46px; height: 46px; border-radius: 10px; background: var(--elem, #5b8def); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #10131a; flex: none; }
+.rep-main { flex: 1; min-width: 0; }
+.rep-name { font-weight: 700; font-size: 15px; }
+.rep-name .cons { color: #ffd479; font-size: 12px; margin-left: 6px; }
+.rep-name .weap { color: #9aa4bb; font-weight: 400; font-size: 12px; margin-left: 8px; }
+.rep-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: #9aa4bb; margin-top: 3px; }
+.rep-stats b { color: #e8ecf4; font-weight: 600; }
+.rep-right { text-align: right; flex: none; }
+.rep-cdps { font-size: 20px; font-weight: 800; color: #9fc0ff; }
+.rep-share { width: 130px; height: 6px; background: #0e1118; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.rep-share > div { height: 100%; background: var(--elem, #5b8def); }
+.rep-foot { padding: 10px 26px 16px; font-size: 11px; color: #6b7488; display: flex; justify-content: space-between; }

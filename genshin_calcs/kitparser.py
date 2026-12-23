@@ -152,8 +152,10 @@ def parse_effect_text(text: str) -> list[dict]:
         out.append({"stat": f"{m.group(1).lower()}_dmg%",
                     "value": float(m.group(2)) / 100.0, "note": "text: DMG bonus"})
     # "All DMG" / "DMG increased by X%" without element -> all_dmg%
-    for m in re.finditer(r"(?:\+(\d+(?:\.\d+)?)\s*%\s*dmg(?:\s+bonus)?\b|dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%)", t, re.I):
-        raw = float(m.group(1) or m.group(2))
+    for m in re.finditer(r"(?:\+(\d+(?:\.\d+)?)\s*%\s*((?:crit)\s+)?dmg(?:\s+bonus)?\b|((?:crit)\s+)?dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?)\s*%)", t, re.I):
+        if m.group(2) or m.group(3):
+            continue  # CRIT DMG is handled by the stat-buff patterns, not all_dmg%
+        raw = float(m.group(1) or m.group(4))
         out.append({"stat": "all_dmg%", "value": raw / 100.0, "note": "text: DMG bonus"})
 
     # --- reaction & typed DMG: "increases Overloaded, Burning and Burgeon DMG by 40%" ---
@@ -186,4 +188,20 @@ def parse_effect_text(text: str) -> list[dict]:
         out.append({"stat": "em" if stat == "em" else stat.replace("%", ""),
                     "value": float(m.group(1)), "note": "text: flat stat"})
 
+    _attach_durations(t, out)
     return out
+
+
+def _attach_durations(t: str, out: list[dict]) -> None:
+    """Attach 'duration' (seconds) to effects whose sentence says 'for Ns'."""
+    for seg in re.split(r"(?<=[.!?])\s+", t):
+        m = re.search(r"for\s+(\d+(?:\.\d+)?)\s*s\b", seg, re.I)
+        if not m:
+            continue
+        dur = float(m.group(1))
+        for e in out:
+            if "duration" in e:
+                continue
+            v = e["value"]
+            if f"{v * 100:g}%" in seg or f"{v:g}%" in seg or f"{v:g}" in seg:
+                e["duration"] = dur

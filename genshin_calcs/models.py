@@ -22,6 +22,7 @@ class Effect:
     target: str | None = None
     uptime: float = 1.0
     note: str = ""
+    duration: float = 0.0   # parsed "for Ns"; converted to uptime at load time
 
     @classmethod
     def from_dict(cls, d: dict) -> "Effect":
@@ -31,6 +32,7 @@ class Effect:
             scope=str(d.get("scope", "self")),
             target=d.get("target"),
             uptime=float(d.get("uptime", 1.0)),
+            duration=float(d.get("duration", 0.0)),
             note=str(d.get("note", "")),
         )
 

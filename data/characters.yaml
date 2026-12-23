@@ -591,7 +591,8 @@ alhaitham:
       The pre-existing duration of the aforementioned effects will be cleared if you
       use Particular Field: Fetters of Phenomena again while they are in effect.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 15.0
+      note: 'text: DMG bonus'
       stat: dendro_dmg%
       value: 0.1
     name: Elucidation
@@ -3100,7 +3101,8 @@ beidou:
   - desc: Upon being attacked, Beidou's Normal Attacks gain an additional instance
       of 20% Electro DMG for 10s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: electro_dmg%
       value: 0.2
     name: Stunning Revenge
@@ -4619,7 +4621,8 @@ chevreuse:
       gain a 20% Pyro DMG Bonus and Electro DMG Bonus for 8s. Max 3 stacks. Each stack''s
       duration is counted independently.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: pyro_dmg%
       value: 0.2
     name: In Pursuit of Ending Evil
@@ -5420,7 +5423,8 @@ citlali:
       RES additionally decreased by 20% for 12s. You must first unlock the Ascension
       Talent "Mamaloaco''s Frigid Rain" to gain access to the above effect.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 12.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:hydro
       value: 0.2
@@ -9005,7 +9009,8 @@ emilie:
       Talent activation) hits opponents, those opponents' Dendro RES is decreased
       by 30% for 10s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred
       value: 0.3
@@ -9267,10 +9272,8 @@ escoffier:
 
       You must first unlock the Ascension Talent "Inspiration-Immersed Seasoning."'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.6
-    - note: 'text: stat buff'
+    - duration: 15.0
+      note: 'text: stat buff'
       stat: cd
       value: 0.6
     name: Pre-Dinner Dance for Your Taste Buds
@@ -9524,10 +9527,12 @@ eula:
       Each stack consumed will increase the duration of this effect by 6s up to a
       maximum of 18s.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 6.0
+      note: 'text: DMG bonus'
       stat: physical_dmg%
       value: 0.3
-    - note: 'text: DMG bonus'
+    - duration: 6.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.3
     name: Tidal Illusion
@@ -10333,7 +10338,8 @@ flins:
       Moonsign: Ascendant Gleam: While Flins is on the field, after his Electro attacks
       hit an opponent, that opponent''s Electro RES will be decreased by 25% for 7s.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 7.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:electro
       value: 0.25
@@ -11424,9 +11430,6 @@ gaming:
   - desc: 'Bestial Ascent''s Plunging Attack: Charmed Cloudstrider CRIT Rate increased
       by 20% and CRIT DMG increased by 40%, and its attack radius will be increased.'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.4
     - note: 'text: stat buff'
       stat: cr
       value: 0.2
@@ -11635,7 +11638,8 @@ ganyu:
       Charge Level 2 Frostflake Arrow, regardless if Frostflake Arrow itself or its
       Bloom hits the target.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 6.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:cryo
       value: 0.15
@@ -12221,7 +12225,8 @@ hu tao:
       herself, all nearby allies in the party (excluding Hu Tao herself) will have
       their CRIT Rate increased by 12% for 15s.
     effects:
-    - note: 'text: stat buff'
+    - duration: 15.0
+      note: 'text: stat buff'
       stat: cr
       value: 0.12
     name: Garden of Eternal Rest
@@ -12981,9 +12986,6 @@ illuga:
 
       You must first unlock the Ascension Talent "Torchforger''s Covenant."'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.3
     - note: 'text: stat buff'
       stat: cr
       value: 0.1
@@ -13519,13 +13521,12 @@ jahoda:
       full, nearby Moonsign characters in your party have their CRIT Rate increased
       by 5% and CRIT DMG increased by 40% for 20s.'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.4
-    - note: 'text: stat buff'
+    - duration: 20.0
+      note: 'text: stat buff'
       stat: cr
       value: 0.05
-    - note: 'text: stat buff'
+    - duration: 20.0
+      note: 'text: stat buff'
       stat: cd
       value: 0.4
     name: The Littlest Luck
@@ -15504,7 +15505,8 @@ keqing:
   - desc: For 10s after Keqing triggers an Electro-related Elemental Reaction, her
       ATK is increased by 25%.
     effects:
-    - note: 'text: stat buff'
+    - duration: 10.0
+      note: 'text: stat buff'
       stat: atk%
       value: 0.25
     name: Attunement
@@ -15519,7 +15521,8 @@ keqing:
       Effects triggered by Normal Attacks, Charged Attacks, Elemental Skills and Elemental
       Bursts are considered independent entities.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: electro_dmg%
       value: 0.06
     name: Tenacious Star
@@ -15795,9 +15798,6 @@ kinich:
 
       Additionally, Scalespiker Cannon''s CRIT DMG is increased by 100%.'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 1.0
     - note: 'text: stat buff'
       stat: cd
       value: 1.0
@@ -15808,7 +15808,8 @@ kinich:
       Additionally, the first Scalespiker Cannon Kinich fires after entering Nightsoul''s
       Blessing has increased AoE, and its DMG increases by 100%.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 6.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:dendro
       value: 0.3
@@ -16403,7 +16404,8 @@ klee:
       When Sparks ''n'' Splash is used, all party members will gain a 10% Pyro DMG
       Bonus for 25s.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 25.0
+      note: 'text: DMG bonus'
       stat: pyro_dmg%
       value: 0.1
     name: Blazing Delight
@@ -16621,9 +16623,6 @@ kujou sara:
   - desc: The Electro DMG of characters who have had their ATK increased by Tengu
       Juurai has its CRIT DMG increased by 60%.
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.6
     - note: 'text: stat buff'
       stat: cd
       value: 0.6
@@ -17913,9 +17912,6 @@ linnea:
       \ all Hydro and Geo characters in the party will be considered to have applied\
       \ their Elements in the reaction."
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.4
     - note: 'text: stat buff'
       stat: cd
       value: 0.4
@@ -18852,7 +18848,8 @@ lynette:
   - desc: When Lynette uses Enigmatic Feint's Enigma Thrust, she will gain an Anemo
       Infusion and 20% Anemo DMG Bonus for 6s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 6.0
+      note: 'text: DMG bonus'
       stat: anemo_dmg%
       value: 0.2
     name: Watchful Eye
@@ -19097,7 +19094,8 @@ lyney:
   - desc: After an opponent is hit by Lyney's Pyro Charged Attack, this opponent's
       Pyro RES will be decreased by 20% for 6s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 6.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:pyro
       value: 0.2
@@ -20466,9 +20464,6 @@ mitya:
       Additionally, Mitya regenerates 10 Elemental Energy when a Gradient Beacon is
       created. This effect can be triggered once every 8s.'
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.4
     - note: 'text: stat buff'
       stat: cd
       value: 0.4
@@ -20800,19 +20795,24 @@ mona:
 
       · Frozen duration is extended by 15%.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
     name: Prophecy of Submersion
@@ -21559,7 +21559,8 @@ navia:
   - desc: When As the Sunlit Sky's Singing Salute hits an opponent, that opponent's
       Geo RES will be decreased by 20% for 8s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 8.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:geo
       value: 0.2
@@ -22717,11 +22718,13 @@ nilou:
 
       You must first unlock the Ascension Talent "Court of Dancing Petals."'
     effects:
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:hydro
       value: 0.35
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:dendro
       value: 0.35
@@ -23851,7 +23854,8 @@ ororon:
 
       You must first unlock the Ascension Talent "Nightshade Synesthesia."'
     effects:
-    - note: 'text: stat buff'
+    - duration: 9.0
+      note: 'text: stat buff'
       stat: atk%
       value: 0.1
     name: Ode to Deep Springs
@@ -24096,9 +24100,6 @@ pingmo:
       opponnets equal to 360% of her ATK. This effect will be dispelled after Pingmo's
       Normal Attacks deal DMG to opponents 7 times.
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 1.0
     - note: 'text: stat buff'
       stat: cd
       value: 1.0
@@ -25851,7 +25852,8 @@ rosaria:
   - desc: When Rosaria deals a CRIT Hit, her ATK SPD increases by 10% and her Normal
       Attack DMG increases by 10% for 4s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 4.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.1
     name: Unholy Revelation
@@ -25877,7 +25879,8 @@ rosaria:
   - desc: Rites of Termination's attack decreases opponents' Physical RES by 20% for
       10s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:physical
       value: 0.2
@@ -26487,7 +26490,8 @@ sangonomiya kokomi:
       Kokomi gains a 40% Hydro DMG Bonus for 4s when her Normal and Charged Attacks
       heal, or would heal, any party member with 80% or more HP.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 4.0
+      note: 'text: DMG bonus'
       stat: hydro_dmg%
       value: 0.4
     name: Sango Isshin
@@ -27033,7 +27037,8 @@ sethos:
 
       · Using Secret Rite: Twilight Shadowpiercer.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: electro_dmg%
       value: 0.15
     name: Papyrus Scripture of Silent Secrets
@@ -27525,9 +27530,6 @@ shikanoin heizou:
       unleashed by 4%. When Heizou possesses Conviction, this Heartstopper Strike's
       CRIT DMG is increased by 32%.
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.32
     - note: 'text: stat buff'
       stat: cd
       value: 0.32
@@ -27791,7 +27793,8 @@ sigewinne:
       Syringing hits an opponent, that opponent''s Hydro RES will be decreased by
       35% for 8s.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 8.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:hydro
       value: 0.35
@@ -29636,7 +29639,8 @@ valeriy:
       10% for 7s. If the Electro DMG taken is Stellar-Conduct reaction DMG, that DMG
       instance''s CRIT DMG is also increased by 40%.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 7.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 1.0
     name: The Strength to Breach Enemy Lines
@@ -30305,7 +30309,8 @@ varka:
       Types involved in the reaction, all nearby party members gain a 20% Anemo DMG
       Bonus and the corresponding Elemental DMG Bonus for 10s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: anemo_dmg%
       value: 0.2
     name: '"For None May Take From Us Our Freedom of Song"'
@@ -30705,7 +30710,8 @@ venti:
       Opponents launched by Skyward Sonnet suffer an additional 12% Anemo RES and
       Physical RES decrease while airborne.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:anemo
       value: 0.12
@@ -30718,7 +30724,8 @@ venti:
   - desc: When Venti picks up an Elemental Orb or Particle, he receives a 25% Anemo
       DMG Bonus for 10s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: anemo_dmg%
       value: 0.25
     name: Hurricane of Freedom
@@ -31460,7 +31467,8 @@ vodyanitsa:
       · If the character''s HP is 40% or above: Vodyanitsa''s Max HP is increased
       by 20% for 6s. Max 3 stacks, and each stack''s duration is counted independently.'
     effects:
-    - note: 'text: stat buff'
+    - duration: 6.0
+      note: 'text: stat buff'
       stat: hp%
       value: 0.2
     name: Melancholic Voice Upon the Gentle Waters
@@ -32259,7 +32267,8 @@ xiangling:
   - desc: Opponents hit by Guoba's attacks have their Pyro RES reduced by 15% for
       6s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 6.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:pyro
       value: 0.15
@@ -33393,7 +33402,8 @@ xingqiu:
 
       Decreases the Hydro RES of opponents hit by sword rain attacks by 15% for 4s.'
     effects:
-    - note: 'text: RES shred'
+    - duration: 4.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:hydro
       value: 0.15
@@ -33627,7 +33637,8 @@ xinyan:
   - desc: Sweeping Fervor's swing DMG decreases opponent's Physical RES by 15% for
       12s.
     effects:
-    - note: 'text: RES shred'
+    - duration: 12.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:physical
       value: 0.15
@@ -34356,7 +34367,8 @@ yaoyao:
       gain 15% Dendro DMG Bonus for 8s and have 15 Stamina restored to them. This
       form of Stamina Restoration can only be triggered every 5s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 8.0
+      note: 'text: DMG bonus'
       stat: dendro_dmg%
       value: 0.15
     name: Adeptus' Tutelage
@@ -34829,7 +34841,8 @@ yoimiya:
       Additionally, when an opponent affected by Aurous Blaze is defeated within its
       duration, Yoimiya''s ATK is increased by 20% for 20s.'
     effects:
-    - note: 'text: stat buff'
+    - duration: 20.0
+      note: 'text: stat buff'
       stat: atk%
       value: 0.2
     name: Agate Ryuukin
@@ -34838,7 +34851,8 @@ yoimiya:
 
       This effect can be triggered even when Yoimiya is not the active character.'
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 6.0
+      note: 'text: DMG bonus'
       stat: pyro_dmg%
       value: 0.25
     name: A Procession of Bonfires
@@ -35103,9 +35117,6 @@ yumemizuki mizuki:
       and CRIT DMG fixed at 100%. Any Stellar Swirl reaction DMG dealt by these characters
       will also have its CRIT Rate and CRIT DMG increased by 10% and 20%, respectively.
     effects:
-    - note: 'text: DMG bonus'
-      stat: all_dmg%
-      value: 0.1
     - note: 'text: stat buff'
       stat: cd
       value: 0.1
@@ -35359,7 +35370,8 @@ yun jin:
   - desc: After Cliffbreaker's Banner is unleashed, all nearby party members' Normal
       Attack DMG is increased by 15% for 12s.
     effects:
-    - note: 'text: DMG bonus'
+    - duration: 12.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.15
     name: Myriad Mise-En-Scène
@@ -35371,7 +35383,8 @@ yun jin:
   - desc: When Yun Jin triggers Crystallize or Lunar-Crystallize reactions, her DEF
       is increased by 20% for 12s.
     effects:
-    - note: 'text: stat buff'
+    - duration: 12.0
+      note: 'text: stat buff'
       stat: def%
       value: 0.2
     name: Flower and a Fighter

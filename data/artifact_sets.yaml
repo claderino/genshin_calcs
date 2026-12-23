@@ -5,7 +5,8 @@ a day carved from rising winds:
     - stat: atk%
       value: 0.18
     '4':
-    - note: 'text: stat buff'
+    - duration: 6.0
+      note: 'text: stat buff'
       stat: atk%
       value: 0.25
   icon: UI_RelicIcon_15044_4
@@ -92,7 +93,8 @@ bloodstained chivalry:
     - stat: physical_dmg%
       value: 0.25
     '4':
-    - note: 'text: typed DMG'
+    - duration: 10.0
+      note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.5
   icon: UI_RelicIcon_15008_4
@@ -169,7 +171,8 @@ deepwood memories:
     - stat: dendro_dmg%
       value: 0.15
     '4':
-    - note: 'text: RES shred'
+    - duration: 8.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:dendro
       value: 0.3
@@ -399,10 +402,12 @@ glacier and snowfield:
     - stat: cryo_dmg%
       value: 0.15
     '4':
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: cryo_dmg%
       value: 0.3
-    - note: 'text: reaction DMG'
+    - duration: 10.0
+      note: 'text: reaction DMG'
       stat: superconduct_dmg%
       value: 1.0
     - note: 'text: reaction DMG'
@@ -451,10 +456,12 @@ heart of depth:
     - stat: hydro_dmg%
       value: 0.15
     '4':
-    - note: 'text: typed DMG'
+    - duration: 15.0
+      note: 'text: typed DMG'
       stat: na_dmg%
       value: 0.3
-    - note: 'text: typed DMG'
+    - duration: 15.0
+      note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.3
   icon: UI_RelicIcon_15016_4
@@ -575,10 +582,12 @@ martial artist:
   beta: false
   effects:
     '4':
-    - note: 'text: typed DMG'
+    - duration: 8.0
+      note: 'text: typed DMG'
       stat: na_dmg%
       value: 0.25
-    - note: 'text: typed DMG'
+    - duration: 8.0
+      note: 'text: typed DMG'
       stat: ca_dmg%
       value: 0.25
   icon: UI_RelicIcon_10006_4
@@ -614,7 +623,8 @@ nighttime whispers in the echoing woods:
     - stat: atk%
       value: 0.18
     '4':
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: geo_dmg%
       value: 0.2
   icon: UI_RelicIcon_15034_4
@@ -663,7 +673,8 @@ obsidian codex:
   beta: false
   effects:
     '4':
-    - note: 'text: stat buff'
+    - duration: 6.0
+      note: 'text: stat buff'
       stat: cr
       value: 0.4
   icon: UI_RelicIcon_15038_4
@@ -701,7 +712,8 @@ pale flame:
     - stat: physical_dmg%
       value: 0.25
     '4':
-    - note: 'text: stat buff'
+    - duration: 7.0
+      note: 'text: stat buff'
       stat: atk%
       value: 0.09
   icon: UI_RelicIcon_15018_4
@@ -819,7 +831,8 @@ shimenawa's reminiscence:
     - stat: atk%
       value: 0.18
     '4':
-    - note: 'text: DMG bonus'
+    - duration: 10.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.5
   icon: UI_RelicIcon_15019_4
@@ -877,7 +890,8 @@ tenacity of the millelith:
     - stat: hp%
       value: 0.2
     '4':
-    - note: 'text: stat buff'
+    - duration: 3.0
+      note: 'text: stat buff'
       stat: shield%
       value: 0.3
   icon: UI_RelicIcon_15017_4
@@ -987,11 +1001,13 @@ viridescent venerer:
     - stat: anemo_dmg%
       value: 0.15
     '4':
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred
       value: 0.4
-    - note: 'text: RES shred'
+    - duration: 10.0
+      note: 'text: RES shred'
       scope: enemy
       stat: enemy_res_shred:cryo
       value: 0.4
@@ -1011,7 +1027,8 @@ vourukasha's glow:
     - stat: hp%
       value: 0.2
     '4':
-    - note: 'text: DMG bonus'
+    - duration: 5.0
+      note: 'text: DMG bonus'
       stat: all_dmg%
       value: 0.8
   icon: UI_RelicIcon_15030_4

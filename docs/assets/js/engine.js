@@ -125,8 +125,11 @@
     while ((m = re4.exec(t))) out.push({ stat: m[2].toLowerCase() + "_dmg%", value: parseFloat(m[1]) / 100, note: "text: DMG bonus" });
     const re5 = new RegExp(ELEM_RE + "\\s+dmg(?:\\s+bonus)?\\s+(?:is\\s+)?(?:increas\\w*\\s+)?by\\s+(\\d+(?:\\.\\d+)?)\\s*%", "gi");
     while ((m = re5.exec(t))) out.push({ stat: m[1].toLowerCase() + "_dmg%", value: parseFloat(m[2]) / 100, note: "text: DMG bonus" });
-    const re6 = /(?:\+(\d+(?:\.\d+)?)\s*%\s*dmg(?:\s+bonus)?\b|dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?))\s*%/gi;
-    while ((m = re6.exec(t))) out.push({ stat: "all_dmg%", value: parseFloat(m[1] || m[2]) / 100, note: "text: DMG bonus" });
+    const re6 = /(?:\+(\d+(?:\.\d+)?)\s*%\s*((?:crit)\s+)?dmg(?:\s+bonus)?\b|((?:crit)\s+)?dmg(?:\s+bonus)?\s+(?:is\s+)?increas\w*\s+by\s+(\d+(?:\.\d+)?))\s*%/gi;
+    while ((m = re6.exec(t))) {
+      if (m[2] || m[3]) continue; // CRIT DMG handled by stat-buff patterns, not all_dmg%
+      out.push({ stat: "all_dmg%", value: parseFloat(m[1] || m[4]) / 100, note: "text: DMG bonus" });
+    }
 
     const re7 = /increas\w*\s+([A-Za-z][^.]*?)\s+dmg\s+by\s+(\d+(?:\.\d+)?)\s*%/gi;
     while ((m = re7.exec(t))) {
@@ -150,6 +153,18 @@
       const stat = STAT_WORDS[norm(m[2])] || m[2].toLowerCase();
       out.push({ stat: stat === "em" ? "em" : stat.replace("%", ""), value: parseFloat(m[1]), note: "text: flat stat" });
     }
+    // attach durations ("for Ns") to effects whose sentence contains them
+    for (const seg of t.split(/(?<=[.!?])\s+/)) {
+      const dm = seg.match(/for\s+(\d+(?:\.\d+)?)\s*s\b/i);
+      if (!dm) continue;
+      const dur = parseFloat(dm[1]);
+      for (const e of out) {
+        if (e.duration) continue;
+        const v = e.value;
+        const pctStr = (Math.round(v * 1e8) / 1e6) + "%";
+        if (seg.includes(pctStr) || seg.includes(v + "%") || seg.includes(String(v))) e.duration = dur;
+      }
+    }
     return out;
   };
 
@@ -157,6 +172,7 @@
   const effectFromDict = (d) => ({
     stat: String(d.stat), value: Number(d.value), scope: d.scope || "self",
     target: d.target ?? null, uptime: d.uptime ?? 1.0, note: d.note || "",
+    duration: d.duration != null ? Number(d.duration) : 0,
   });
   const weaponFromDict = (d, level) => {
     d = d || {};
@@ -342,6 +358,11 @@
     char.buffs.filter((b) => b.scope === "enemy").forEach((b) => { enemyMods[b.stat] = (enemyMods[b.stat] || 0) + b.value * b.uptime; });
 
     const s = artifactStats(char.artifacts);
+    // parsed "for Ns" durations -> uptime relative to the rotation length
+    const rot = char.rotation_time || team.team_rotation_time || 20;
+    selfEffects.forEach((e) => {
+      if (e.duration && e.uptime === 1) e.uptime = Math.min(1, e.duration / rot);
+    });
     selfEffects.forEach((e) => {
       if (e.scope === "enemy" || String(e.stat).startsWith("enemy_")) {
         enemyMods[e.stat] = (enemyMods[e.stat] || 0) + e.value * (e.uptime != null ? e.uptime : 1);

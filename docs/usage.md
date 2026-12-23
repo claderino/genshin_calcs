@@ -96,6 +96,15 @@ into the `(1 + base bonus)` term, NOT into `<reaction>_dmg%`. Use the stat
 coefficient is 4 (= 2x Bloom's 2), level multiplier 1446.85 at Lv90, and like all
 transformative reactions it does not crit and ignores DEF.
 
+### Trigger-dependent effects (uptime)
+
+Conditional passives ("...for 12s", "when X happens") are modeled with
+`uptime` = fraction of the rotation the effect is active. Effects parsed from
+description text get a `duration` (seconds) attached automatically and are
+converted to `uptime = duration / rotation_time` at load. You can always override
+`uptime` manually on any buff row (e.g. an effect that refreshes on every trigger
+should use uptime 1, not duration/rotation).
+
 ### Buff/effect fields
 
 `{stat, value, scope, target, uptime, note}` — `scope` is `self`, `team`

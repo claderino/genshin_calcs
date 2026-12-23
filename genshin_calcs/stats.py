@@ -155,6 +155,11 @@ def compute_stats(team: Team, char: Character, set_db: dict) -> tuple[dict, dict
     art_stats, _, art_effects = artifact_stats(char.artifacts, [])
     for k, v in art_stats.items():
         add(s, k, v)
+    # parsed "for Ns" durations -> uptime relative to the rotation length
+    rot = char.rotation_time or getattr(team, "team_rotation_time", 0.0) or 20.0
+    for eff in art_effects + self_effects:
+        if getattr(eff, "duration", 0.0) and eff.uptime == 1.0:
+            eff.uptime = min(1.0, eff.duration / rot)
     for eff in art_effects + self_effects:
         apply_effect(s, eff, enemy_mods)
 

@@ -46,6 +46,7 @@ def _resolve_character(d: dict, char_db: dict) -> dict:
         d.setdefault("ascension", asc)
         d.setdefault("kit_text", entry.get("kit_text", ""))
         d.setdefault("kit_levels", entry.get("kit_levels", {}))
+        d.setdefault("skill_descs", entry.get("skill_descs", {}))
         d.setdefault("constellations", entry.get("constellations", []))
         # parse passive/constellation descriptions into structured effects when missing
         from . import kitparser as _kp
@@ -116,6 +117,9 @@ def load_team(path: str) -> Team:
         raw_inf = cd.get("kit_infusions") or {}
         for src in [char.kit_text] + [p.get("desc", "") for p in (cd.get("passives") or [])] + [c.get("desc", "") for c in (cd.get("constellations") or [])]:
             for k, v in kitparser.parse_infusions(src or "").items():
+                inf.setdefault(k, v)
+        for prefix, desc in (cd.get("skill_descs") or {}).items():
+            for k, v in kitparser.parse_infusions(desc or "", default_key=prefix).items():
                 inf.setdefault(k, v)
         inf.update(raw_inf)
         char.kit_infusions = inf

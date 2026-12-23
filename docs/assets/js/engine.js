@@ -244,13 +244,14 @@
 
 
 
-      GC.parseInfusions = function (text) {
+      GC.parseInfusions = function (text, defaultKey) {
     const out = {};
     const PREFIXES = ["NA","E","Q","CA","A1","A4","P","C1","C2","C3","C4","C5","C6"];
-    const INF = new RegExp("(?:normal|charged|plunge|all)?\\s*(?:attacks?|dmg|damage)?.{0,90}?(?:converted to|infused with|infusion of|dealt as|transformed into)\\s*(pyro|hydro|anemo|electro|cryo|geo|dendro)\\b", "i");
-    const DUR = new RegExp("for\\s*(\\d+(?:\\.\\d+)*)\\s*s\\b", "i");
-    let cur = "self";
-    String(text || "").split(/\r?\n/).forEach((line) => {
+        const INF = new RegExp("(?:convert\\w*\\s+(?:attack\\s+)?(?:dmg|damage)?[\\s\\S]{0,50}?to|infus\\w*(?:\\s+with)?|dealt as|transformed into)\\s*(pyro|hydro|anemo|electro|cryo|geo|dendro)\\b", "i");
+const DUR = new RegExp("for\\s*(\\d+(?:\\.\\d+)*)\\s*s\\b", "i");
+    let cur = defaultKey || "self";
+    String(text || "").split(/\r?\n/).forEach((rawLine) => {
+      const line = rawLine.replace(/<[^>]*>/g, "");
       const tok = (line.trim().split(/\s+/, 1)[0] || "").toUpperCase();
       if (PREFIXES.includes(tok)) cur = tok;
       else { const m = line.match(KIT_LINE); if (m) { const f = m[1].split(" ")[0].toUpperCase(); if (PREFIXES.includes(f)) cur = f; } }
@@ -2285,6 +2286,7 @@ const REACTION_WORDS = {
 
 
         cd.kit_levels = cd.kit_levels ?? ce.kit_levels ?? {};
+        cd.skill_descs = cd.skill_descs ?? ce.skill_descs ?? {};
 
 
         cd.constellations = cd.constellations ?? ce.constellations ?? [];
@@ -2367,6 +2369,7 @@ const REACTION_WORDS = {
         const inf = {};
         [char.kit_text, ...(char.passives || []).map((pp) => pp.desc || ""), ...(char.constellations || []).map((cc) => cc.desc || "")]
           .forEach((src) => { Object.entries(GC.parseInfusions(src || "")).forEach(([k2, v]) => { if (!inf[k2]) inf[k2] = v; }); });
+        Object.entries(char.skill_descs || {}).forEach(([prefix, desc]) => { Object.entries(GC.parseInfusions(desc || "", prefix)).forEach(([k2, v]) => { if (!inf[k2]) inf[k2] = v; }); });
         char.kit_infusions = inf;
       }
 

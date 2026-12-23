@@ -100,7 +100,7 @@ def em_bonus_additive(em: float) -> float:
 #         x (1 + 6*EM/(EM+2000) + lunar reaction dmg%) + additive (Pale Hymn)
 #         x RES (x CRIT if enabled)
 # no DEF, no level multiplier, regular dmg% does NOT apply.
-LUNAR_REACTIONS = {"lunarbloom", "lunarcharged", "lunarcrystallize"}
+LUNAR_REACTIONS = {"lunarbloom", "lunarcharged", "lunarcrystallize", "stellarglimmer"}
 
 
 def reaction_crit_stats(reaction: str) -> tuple[str, str]:

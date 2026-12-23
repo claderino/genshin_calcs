@@ -160,7 +160,9 @@ def evaluate_team(team: Team, stats_map: dict, enemy_mods: dict) -> dict:
             action = next((a for a in char.rotation if a.name == step.action), None)
             if action is None:
                 raise ValueError(f"{char.name}: team_rotation references unknown action '{step.action}'")
-            per_char_actions[char.name].append(action)
+            cnt = max(1, int(getattr(step, "count", 1) or 1))
+            for _ in range(cnt):
+                per_char_actions[char.name].append(action)
         def infusion_for(char, action) -> dict | None:
             inf = char.kit_infusions or {}
             for key in [action.name] + [h.kit for h in action.hits if getattr(h, "kit", None)]:

@@ -130,7 +130,7 @@
   // dmg = Talent% x scaling x (1+baseBonus) x (1+EM bonus + reaction dmg%) x RES (x crit)
 
 
-  GC.LUNAR_REACTIONS = { lunarbloom: 1, lunarcharged: 1, lunarcrystallize: 1 };
+  GC.LUNAR_REACTIONS = { lunarbloom: 1, lunarcharged: 1, lunarcrystallize: 1, stellarglimmer: 1 };
 
 
 
@@ -2265,7 +2265,8 @@ const REACTION_WORDS = {
         if (SPECIAL.has(String(step.action || "").toLowerCase())) return;
         const action = char.rotation.find((a) => a.name === step.action);
         if (!action) throw new Error(`${char.name}: team_rotation references unknown action '${step.action}'`);
-        perChar[char.name].push(action);
+        const cnt = Math.max(1, parseInt(step.count || 1, 10) || 1);
+        for (let i = 0; i < cnt; i++) perChar[char.name].push(action);
       });
       const infusionFor = (char, action) => {
         const inf = char.kit_infusions || {};
